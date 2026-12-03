@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="ged-students" content="S001">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GED Ready Math, question 19, solve with the quadratic formula, walkthrough</title>
+<link rel="stylesheet" href="interactive-player.css?v=gr1">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script defer src="interactive-player.js?v=gr1"></script>
+</head>
+<body>
+<nav class="gr-topnav" aria-label="GED Ready walkthroughs">
+<a href="ged-ready-math-walkthrough-hub_2026-12-03.html">All 11 Walkthroughs</a>
+<span class="gr-spacer"></span>
+<a href="interactive_2026-12-03_ged-ready-q16-art-store-rent-per-square-foot.html">&larr; Prev: Q16</a>
+<span class="gr-off">Next &rarr;</span>
+</nav>
+<div id="iw-app"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  var T = {};
+  ['a','b','c','d','e','f'].forEach(function (k) {
+    T[k] = function (h) { return '<strong class="iw-term iw-term-' + k + '">' + h + '</strong>'; };
+  });
+  /* HTML stacked fraction with optional term colors on numerator / denominator */
+  function SF(num, den, nc, dc, label) {
+    return '<span class="iw-stack-frac" role="img" aria-label="' + (label || 'fraction') + '">' +
+      '<span class="iw-stack-num' + (nc ? ' iw-term iw-term-' + nc : '') + '">' + num + '</span>' +
+      '<span class="iw-stack-bar" aria-hidden="true"></span>' +
+      '<span class="iw-stack-den' + (dc ? ' iw-term iw-term-' + dc : '') + '">' + den + '</span></span>';
+  }
+
+  var TITLE_SHORT = 'solve with the quadratic formula';
+  /* Colors: a purple = a = 5, b blue = b = -4, d teal = c = -6, e amber = discriminant 136, c green = sqrt 34 / final */
+  var problemHtml =
+    '<div data-verbatim="problem">' +
+    '<p><strong>Question 19</strong></p>' +
+    '<p>Solve the equation for \\(x\\).</p>' +
+    '<p class="big" style="text-align:center"><span class="iw-expr">' + T.a('5') + 'x² ' + T.b('− 4') + 'x = ' + T.d('6') + '</span></p>' +
+    '</div>' +
+    '<p style="font-size:.85em;color:var(--muted)">Formula sheet: \\(x = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\\)</p>';
+
+  var slides = [
+    { kind: 'title', kicker: 'Interactive walkthrough', title: 'GED Ready Math, question 19, solve with the quadratic formula, walkthrough', accent: '#1a1a2e', whyBg: '#ececf3',
+      body: '<div class="iw-goal"><strong>The big idea:</strong> get the equation equal to 0, read ' + T.a('a') + ', ' + T.b('b') + ' and ' + T.d('c') + ', then plug them into the quadratic formula carefully.</div>',
+      why: 'The answer choices have square roots, which tells you factoring will not work. Use the formula.',
+      voice: 'GED Ready question 19. Get the equation equal to 0, read a, b, and c, then plug them into the quadratic formula carefully. Tap Next after each step.' },
+    { kind: 'step', kicker: 'Step 1', title: 'Make one side zero', num: 1, accent: '#0e6e7a', whyBg: '#e0f4f6',
+      body: '<p class="big">' + T.a('5') + 'x² ' + T.b('− 4') + 'x = ' + T.d('6') + '</p>' +
+        '<p class="big">' + T.a('5') + 'x² ' + T.b('− 4') + 'x ' + T.d('− 6') + ' = 0</p>',
+      why: 'The formula needs the form \\(ax^2 + bx + c = 0\\). Subtract ' + T.d('6') + ' from both sides, so ' + T.d('c') + ' is ' + T.d('−6') + ', not +6.',
+      voice: 'Step 1. Subtract 6 from both sides. 5x squared minus 4x minus 6 equals 0.',
+      work: T.a('5') + 'x² ' + T.b('− 4') + 'x ' + T.d('− 6') + ' = 0' },
+    { kind: 'step', kicker: 'Step 2', title: 'Read a, b, and c', num: 2, accent: '#7a3fb3', whyBg: '#f1e8fb',
+      body: '<div class="iw-chips"><span class="iw-chip">' + T.a('a = 5') + '</span><span class="iw-chip">' + T.b('b = −4') + '</span><span class="iw-chip">' + T.d('c = −6') + '</span></div>',
+      why: 'Keep the signs with the numbers. The minus in front of the 4 makes ' + T.b('b') + ' negative.',
+      voice: 'Step 2. a is 5. b is negative 4. c is negative 6.',
+      work: T.a('a = 5') + ', ' + T.b('b = −4') + ', ' + T.d('c = −6') },
+    { kind: 'step', kicker: 'Step 3', title: 'The part under the square root', num: 3, accent: '#a35a00', whyBg: '#fff1dc',
+      body: '<p class="big">' + T.b('b') + '² − 4' + T.a('a') + T.d('c') + ' = (' + T.b('−4') + ')² − 4(' + T.a('5') + ')(' + T.d('−6') + ')</p>' +
+        '<p class="big">= 16 − (−120) = 16 + 120 = ' + T.e('136') + '</p>',
+      why: '(−4)² = (−4)(−4) = +16, because a negative times a negative is positive. Then minus a negative 120 becomes plus 120.',
+      voice: 'Step 3. b squared minus 4 a c. Negative 4 squared is positive 16. 4 times 5 times negative 6 is negative 120. 16 minus negative 120 is 136.',
+      work: T.b('(−4)') + '² − 4(' + T.a('5') + ')(' + T.d('−6') + ') = ' + T.e('136') },
+    { kind: 'step', kicker: 'Step 4', title: 'Plug into the formula', num: 4, accent: '#1d4ed8', whyBg: '#e6eeff',
+      body: '<div class="iw-frac-work-row"><span>x =</span>' + SF('−(' + T.b('−4') + ') ± √' + T.e('136'), '2(' + T.a('5') + ')', null, null, 'negative negative 4 plus or minus root 136, over 2 times 5') + '<span class="iw-frac-eq">=</span>' + SF('4 ± √' + T.e('136'), '10', null, null, '4 plus or minus root 136 over 10') + '</div>',
+      why: '−' + T.b('b') + ' means the opposite of ' + T.b('b') + '. Since ' + T.b('b = −4') + ', the opposite is <strong>+4</strong>.',
+      voice: 'Step 4. Plug in. Negative b is the opposite of negative 4, which is positive 4. 2a is 10. So x equals 4 plus or minus the square root of 136, all over 10.',
+      work: 'x = ' + SF('4 ± √' + T.e('136'), '10', null, null, '4 plus or minus root 136 over 10') },
+    { kind: 'step', kicker: 'Step 5', title: 'Simplify the square root', num: 5, accent: '#0f7a3d', whyBg: '#e3f6ea',
+      body: '<p class="big">√' + T.e('136') + ' = √(4 × ' + T.c('34') + ') = 2√' + T.c('34') + '</p>' +
+        '<div class="iw-frac-work-row"><span>x =</span>' + SF('4 ± 2√' + T.c('34'), '10', null, null, '4 plus or minus 2 root 34 over 10') + '<span class="iw-frac-eq">=</span>' + SF('2 ± √' + T.c('34'), '5', null, null, '2 plus or minus root 34 over 5') + '</div>',
+      why: '4 is a perfect square inside 136, so it comes out as 2. Then every term on top and the 10 on the bottom share a factor of 2, so divide them all by 2.',
+      voice: 'Step 5. Simplify. The square root of 136 is 2 times the square root of 34. Divide every term by 2. x equals 2 plus or minus the square root of 34, over 5.',
+      work: 'x = ' + SF('2 ± √' + T.c('34'), '5', null, null, '2 plus or minus root 34 over 5') },
+    { kind: 'step', kicker: 'Step 6', title: 'Why the other choices are traps', num: 6, accent: '#b42318', whyBg: '#fde8e6',
+      body: '<ul style="margin:.4em 0;padding-left:1.2em;line-height:1.9">' +
+        '<li>A. \\(\\frac{-2 \\pm \\sqrt{26}}{5}\\) (two sign slips: kept −b as −4, and squared −4 as −16)</li>' +
+        '<li>B. \\(\\frac{-2 \\pm \\sqrt{34}}{5}\\) (used +' + T.b('b') + ' instead of −' + T.b('b') + ' on top)</li>' +
+        '<li>C. \\(\\frac{2 \\pm \\sqrt{26}}{5}\\) (squared −4 as −16: −16 + 120 = 104 = 4 × 26)</li>' +
+        '<li><strong>D. \\(\\frac{2 \\pm \\sqrt{34}}{5}\\)</strong> (correct)</li>' +
+        '</ul>',
+      why: 'The two sign traps: (−4)² is +16, and −' + T.b('b') + ' with ' + T.b('b = −4') + ' is +4.',
+      voice: 'Step 6. The traps. see squared negative 4 as negative 16. bee kept the sign of b on top. ay made both slips. dee is correct.',
+      work: 'traps: (' + T.b('−4') + ')² is +16; −' + T.b('b') + ' is +4' },
+    { kind: 'answer', kicker: 'Step 7 (check and answer)', title: 'Does it make sense?', num: 7, accent: '#0f7a3d', whyBg: '#e3f6ea',
+      body: '<p>√34 ≈ 5.83, so x ≈ \\(\\frac{2 + 5.83}{5}\\) ≈ 1.566. Check: 5(1.566)² − 4(1.566) ≈ 12.27 − 6.27 = 6. ✓</p>' +
+        '<div class="iw-answerbox">Question 19 answer:<div class="iw-forms"><span class="iw-chip iw-chip-ans iw-chip-hi">D. \\(x = \\dfrac{2 \\pm \\sqrt{34}}{5}\\)</span></div></div>',
+      why: 'A decimal check with a calculator confirms the answer satisfies the original equation, 5x² − 4x = 6.',
+      voice: 'Step 7. Check with a decimal. x is about 1.566, and 5x squared minus 4x comes out to 6. The answer is dee.',
+      work: '<span class="iw-chip iw-chip-ans iw-chip-sm">D</span>' }
+  ];
+
+  var CONFIG = {
+    problem: problemHtml, slides: slides, choiceMode: 'single', autoplay: true, muted: false,
+    choices: [
+      { id: 'A', label: '\\(x = \\dfrac{-2 \\pm \\sqrt{26}}{5}\\)', correct: false },
+      { id: 'B', label: '\\(x = \\dfrac{-2 \\pm \\sqrt{34}}{5}\\)', correct: false },
+      { id: 'C', label: '\\(x = \\dfrac{2 \\pm \\sqrt{26}}{5}\\)', correct: false },
+      { id: 'D', label: '\\(x = \\dfrac{2 \\pm \\sqrt{34}}{5}\\)', correct: true }
+    ],
+    buildNotes: '<p>Color roles: ' + T.a('a = 5') + ', ' + T.b('b = −4') + ', ' + T.d('c = −6') + ', ' + T.e('discriminant 136') + ', ' + T.c('√34') + '. Fraction rewrite chains flow left to right. Math checked in Python: discriminant 136 = 4 × 34; roots \\(\\frac{2 \\pm \\sqrt{34}}{5}\\) ≈ 1.566 and −0.766.</p>'
+  };
+
+  InteractiveWalkthrough.mount(document.getElementById('iw-app'), CONFIG);
+  /* Typeset the problem pane, choices and build notes once MathJax is ready (needed before the walkthrough opens) */
+  (function ts(tries) {
+    if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+      MathJax.startup.promise.then(function () {
+        return MathJax.typesetPromise([document.getElementById('iw-problem-panel'), document.getElementById('iw-build-notes')]);
+      }).catch(function () {});
+    } else if (tries < 50) { setTimeout(function () { ts(tries + 1); }, 200); }
+  })(0);
+});
+</script>
+</body>
+</html>

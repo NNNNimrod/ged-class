@@ -174,3 +174,7 @@ Non-button chips and step numbers elsewhere stay flat (no drop shadows / fake 3D
 13. Stage flat; problem/work may be raised; chips/numbers flat (§17)
 14. `audit.sh` → commit → push → confirm Pages 200
 18. **Colored fractions:** Prefer HTML stacked fractions (`.iw-stack-frac`) for colored num/den. Do not put `#hex` inside MathJax `\\color` (causes TeX macro-parameter errors).
+
+## 19. Typed (fill-in-the-blank) answers
+
+For a GED "type your answer in the box" item, use `choiceMode: 'numeric'` with `numericAnswer: '1.5'` (and optional `numericUnit`). The player shows a typed box plus **Check**, accepts only numbers, a decimal point, and a negative sign, and compares the value exactly (1.5 and 1.50 both count). Same gate as chips: no reveal before Check; after Check the box is marked ✓ or ✗ and the correct value is shown (like a missed chip); try-first collapses when the walkthrough opens. Added 2026-12-03 (player `?v=gr1`); existing chip pages are unchanged.

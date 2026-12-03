@@ -381,3 +381,31 @@ button.iw-work-line.iw-work-current:hover{border-color:var(--c3);background:var(
 .iw-stack-bar{display:block;width:100%;min-width:1.6em;height:0;border-top:2.5px solid var(--ink);margin:2px 0}
 .iw-stack-frac-text{font-size:.92em;max-width:11em;text-align:center}
 .iw-stack-frac-text .iw-stack-num,.iw-stack-frac-text .iw-stack-den{white-space:normal;text-align:center}
+
+
+/* Numeric fill-in-the-blank try-first (choiceMode 'numeric'); flat, border only */
+.iw-num-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
+.iw-num-input{font:inherit;font-size:1.05em;width:8.5em;padding:6px 10px;border:2px solid var(--line);
+  border-radius:8px;background:#fff;color:var(--ink);box-shadow:none}
+.iw-num-input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.iw-num-input.iw-num-right{border-color:var(--c3);background:var(--c3bg)}
+.iw-num-input.iw-num-wrong{border-color:var(--c2);background:var(--c2bg)}
+.iw-num-unit{color:var(--muted);font-size:.9em}
+.iw-num-mark{font-weight:800;font-size:1.1em}
+.iw-num-reveal{margin:6px 0 0;padding:6px 10px;border:2px dashed var(--c3);background:#f3faf5;border-radius:8px;font-size:.95em}
+
+/* Page-level nav strip (hub / prev / next) above the player; flat */
+.gr-topnav{max-width:1100px;margin:0 auto;padding:10px 14px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9em}
+.gr-topnav a{color:var(--c1);font-weight:700;text-decoration:none;border:2px solid var(--c1);border-radius:999px;padding:4px 12px;background:var(--bg)}
+.gr-topnav a:hover{background:var(--c1bg)}
+.gr-topnav .gr-spacer{flex:1}
+.gr-topnav span.gr-off{color:var(--muted);border:2px solid var(--line);border-radius:999px;padding:4px 12px}
+/* Diagrams in problem pane */
+.gr-fig{display:block;max-width:100%;height:auto;margin:8px auto}
+.gr-table{border-collapse:collapse;margin:8px 0;font-size:.85em;width:100%}
+.gr-table caption{font-weight:800;margin-bottom:4px}
+.gr-table th,.gr-table td{border:1px solid #8a8aa0;padding:3px 5px;text-align:center}
+.gr-table th{background:#ececf3}
+.gr-steps{margin:6px 0;padding-left:0;list-style:none}
+.gr-steps li{margin:2px 0}
+.iw-choice-label svg{display:block;max-width:100%;height:auto}

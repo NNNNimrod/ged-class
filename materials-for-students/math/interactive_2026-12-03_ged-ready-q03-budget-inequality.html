@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="ged-students" content="S001">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GED Ready Math, question 3, greatest number of caps within a budget, walkthrough</title>
+<link rel="stylesheet" href="interactive-player.css?v=gr1">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script defer src="interactive-player.js?v=gr1"></script>
+</head>
+<body>
+<nav class="gr-topnav" aria-label="GED Ready walkthroughs">
+<a href="ged-ready-math-walkthrough-hub_2026-12-03.html">All 11 Walkthroughs</a>
+<span class="gr-spacer"></span>
+<a href="interactive_2026-12-03_ged-ready-q02-sphere-surface-area.html">&larr; Prev: Q2</a>
+<a href="interactive_2026-12-03_ged-ready-q07-train-graph-average-speed.html">Next: Q7 &rarr;</a>
+</nav>
+<div id="iw-app"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  var T = {};
+  ['a','b','c','d','e','f'].forEach(function (k) {
+    T[k] = function (h) { return '<strong class="iw-term iw-term-' + k + '">' + h + '</strong>'; };
+  });
+  /* HTML stacked fraction with optional term colors on numerator / denominator */
+  function SF(num, den, nc, dc, label) {
+    return '<span class="iw-stack-frac" role="img" aria-label="' + (label || 'fraction') + '">' +
+      '<span class="iw-stack-num' + (nc ? ' iw-term iw-term-' + nc : '') + '">' + num + '</span>' +
+      '<span class="iw-stack-bar" aria-hidden="true"></span>' +
+      '<span class="iw-stack-den' + (dc ? ' iw-term iw-term-' + dc : '') + '">' + den + '</span></span>';
+  }
+
+  var TITLE_SHORT = 'greatest number of caps within a budget';
+  /* Colors: b blue = $6 per cap, d teal = $25 shipping fee, a purple = budget $1,000, f red = greatest, e amber = c (number of caps), c green = answer 162 */
+  var problemHtml =
+    '<div data-verbatim="problem">' +
+    '<p><strong>Question 3</strong></p>' +
+    '<p>Laura is the fund-raising manager for a local charity. She is ordering caps for an upcoming charity walk. The company that makes the caps charges ' + T.b('$6 per cap') + ' plus a ' + T.d('$25 shipping fee') + '. Laura has a ' + T.a('budget of $1,000') + '. What is the <em>' + T.f('greatest') + '</em> number of caps she can buy?</p>' +
+    '</div>';
+
+  var slides = [
+    { kind: 'title', kicker: 'Interactive walkthrough', title: 'GED Ready Math, question 3, greatest number of caps within a budget, walkthrough', accent: '#1a1a2e', whyBg: '#ececf3',
+      body: '<div class="iw-goal"><strong>The big idea:</strong> total cost = ' + T.b('cost per cap') + ' × number of caps + ' + T.d('shipping') + '. The total must stay at or under the ' + T.a('budget') + '.</div>' +
+        '<p>You will write an inequality, solve it, and then think about whole caps.</p>',
+      why: 'Budget problems are inequality problems: you can spend up to the budget, but not more.',
+      voice: 'GED Ready question 3. Total cost is cost per cap times the number of caps, plus shipping. The total must stay at or under the budget. Tap Next after each step.' },
+    { kind: 'step', kicker: 'Step 1', title: 'What is it asking?', num: 1, accent: '#b42318', whyBg: '#fde8e6',
+      body: '<p>It asks for the ' + T.f('greatest') + ' number of caps. That means the biggest whole number of caps that still fits the ' + T.a('budget') + '.</p>',
+      why: 'The word ' + T.f('greatest') + ' plus a money limit tells you to use \\(\\le\\) (at most), then pick the largest whole number that works.',
+      voice: 'Step 1. It asks for the greatest number of caps. That is the biggest whole number of caps that still fits the budget.',
+      work: 'Find: ' + T.f('greatest') + ' whole number of caps' },
+    { kind: 'step', kicker: 'Step 2', title: 'Givens', num: 2, accent: '#1d4ed8', whyBg: '#e6eeff',
+      body: '<div class="iw-chips">' +
+        '<span class="iw-chip">' + T.b('$6 per cap') + '</span>' +
+        '<span class="iw-chip">' + T.d('$25 shipping') + ' (paid once)</span>' +
+        '<span class="iw-chip">' + T.a('budget $1,000') + '</span>' +
+        '</div>' +
+        '<p style="text-align:center">Let ' + T.e('c') + ' = number of caps.</p>',
+      why: 'The ' + T.d('shipping fee') + ' is charged one time, not per cap. Only the ' + T.b('$6') + ' gets multiplied by the number of caps.',
+      voice: 'Step 2. Givens. 6 dollars per cap. 25 dollars shipping, paid once. Budget of 1 thousand dollars. Let c be the number of caps.',
+      work: T.e('c') + ' = caps; ' + T.b('6') + ', ' + T.d('25') + ', ' + T.a('1,000') },
+    { kind: 'step', kicker: 'Step 3', title: 'Write the inequality', num: 3, accent: '#7a3fb3', whyBg: '#f1e8fb',
+      body: '<p class="big">' + T.b('6') + T.e('c') + ' + ' + T.d('25') + ' ≤ ' + T.a('1,000') + '</p>',
+      why: '≤ means "at most." She can spend exactly $1,000 or less, but never more.',
+      voice: 'Step 3. Write the inequality. 6c plus 25 is less than or equal to 1 thousand.',
+      work: T.b('6') + T.e('c') + ' + ' + T.d('25') + ' ≤ ' + T.a('1,000') },
+    { kind: 'step', kicker: 'Step 4', title: 'Solve for c', num: 4, accent: '#0e6e7a', whyBg: '#e0f4f6',
+      body: '<p class="big">' + T.b('6') + T.e('c') + ' ≤ ' + T.a('1,000') + ' − ' + T.d('25') + ' = 975</p>' +
+        '<div class="iw-frac-work-row"><span>' + T.e('c') + ' ≤</span>' + SF('975', T.b('6'), null, null, '975 over 6') + '<span class="iw-frac-eq">=</span><span>162.5</span></div>',
+      why: 'Undo the + ' + T.d('25') + ' first (subtract), then undo the × ' + T.b('6') + ' (divide). Dividing by a positive number keeps the ≤ sign the same.',
+      voice: 'Step 4. Subtract 25 from both sides: 6c is at most 975. Divide by 6: c is at most 162.5.',
+      work: T.e('c') + ' ≤ 975 ÷ ' + T.b('6') + ' = 162.5' },
+    { kind: 'step', kicker: 'Step 5', title: 'Whole caps only: round down', num: 5, accent: '#b42318', whyBg: '#fde8e6',
+      body: '<p>You cannot buy half a cap. The ' + T.f('greatest') + ' whole number that is at most 162.5 is ' + T.c('162') + '.</p>' +
+        '<p class="big">162 caps: ' + T.b('6') + ' × 162 + ' + T.d('25') + ' = $997 ✓</p>' +
+        '<p class="big">163 caps: ' + T.b('6') + ' × 163 + ' + T.d('25') + ' = $1,003 ✗</p>',
+      why: 'Rounding up to 163 would break the ' + T.a('budget') + ' by $3. With a money limit, always round <strong>down</strong>.',
+      voice: 'Step 5. You cannot buy half a cap, so round down. 162 caps cost 997 dollars, which fits. 163 caps cost 1 thousand 3 dollars, which is over budget.',
+      work: T.c('162') + ' → $997 ✓; 163 → $1,003 ✗' },
+    { kind: 'step', kicker: 'Step 6', title: 'Why the other choices are traps', num: 6, accent: '#a35a00', whyBg: '#fff1dc',
+      body: '<ul style="margin:.4em 0;padding-left:1.2em;line-height:1.8">' +
+        '<li><strong>A. ' + T.c('162') + '</strong> (correct)</li>' +
+        '<li>B. 163 (rounded 162.5 up, which goes over the budget)</li>' +
+        '<li>C. 166 (forgot the ' + T.d('$25 shipping') + ': 1,000 ÷ 6 is about 166.7, rounded down)</li>' +
+        '<li>D. 167 (forgot the shipping and also rounded up)</li>' +
+        '</ul>',
+      why: 'Two separate traps: ignoring the one time ' + T.d('shipping fee') + ', and rounding up when the limit forces you to round down.',
+      voice: 'Step 6. The traps. bee rounded up. see forgot the shipping fee. dee forgot the shipping and rounded up. ay is correct.',
+      work: 'traps: round up, skip ' + T.d('shipping') },
+    { kind: 'answer', kicker: 'Step 7 (check and answer)', title: 'Does it make sense?', num: 7, accent: '#0f7a3d', whyBg: '#e3f6ea',
+      body: '<p>162 caps leave $3 left over, and $3 is not enough for another $6 cap. So 162 is the most she can buy.</p>' +
+        '<div class="iw-answerbox">Question 3 answer:<div class="iw-forms"><span class="iw-chip iw-chip-ans iw-chip-hi">A. ' + T.c('162') + ' caps</span></div></div>',
+      why: 'Leftover money smaller than the price of one more item is a quick sign you found the greatest number.',
+      voice: 'Step 7. 162 caps leave 3 dollars, not enough for another cap. The answer is choice A, 162.',
+      work: '<span class="iw-chip iw-chip-ans iw-chip-sm">A. ' + T.c('162') + '</span>' }
+  ];
+
+  var CONFIG = {
+    problem: problemHtml, slides: slides, choiceMode: 'single', autoplay: true, muted: false,
+    choices: [
+      { id: 'A', label: '162', correct: true },
+      { id: 'B', label: '163', correct: false },
+      { id: 'C', label: '166', correct: false },
+      { id: 'D', label: '167', correct: false }
+    ],
+    buildNotes: '<p>Color roles: ' + T.b('$6 per cap') + ', ' + T.d('$25 shipping') + ', ' + T.a('budget $1,000') + ', ' + T.f('greatest') + ', ' + T.e('c caps') + ', ' + T.c('answer 162') + '. Math checked in Python: (1,000 − 25) ÷ 6 = 162.5; 6(162) + 25 = 997; 6(163) + 25 = 1,003.</p>'
+  };
+
+  InteractiveWalkthrough.mount(document.getElementById('iw-app'), CONFIG);
+  /* Typeset the problem pane, choices and build notes once MathJax is ready (needed before the walkthrough opens) */
+  (function ts(tries) {
+    if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+      MathJax.startup.promise.then(function () {
+        return MathJax.typesetPromise([document.getElementById('iw-problem-panel'), document.getElementById('iw-build-notes')]);
+      }).catch(function () {});
+    } else if (tries < 50) { setTimeout(function () { ts(tries + 1); }, 200); }
+  })(0);
+});
+</script>
+</body>
+</html>

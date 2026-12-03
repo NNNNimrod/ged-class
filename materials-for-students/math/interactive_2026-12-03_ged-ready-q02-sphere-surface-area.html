@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="ged-students" content="S001">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GED Ready Math, question 2, surface area of a sphere, walkthrough</title>
+<link rel="stylesheet" href="interactive-player.css?v=gr1">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script defer src="interactive-player.js?v=gr1"></script>
+</head>
+<body>
+<nav class="gr-topnav" aria-label="GED Ready walkthroughs">
+<a href="ged-ready-math-walkthrough-hub_2026-12-03.html">All 11 Walkthroughs</a>
+<span class="gr-spacer"></span>
+<span class="gr-off">&larr; Prev</span>
+<a href="interactive_2026-12-03_ged-ready-q03-budget-inequality.html">Next: Q3 &rarr;</a>
+</nav>
+<div id="iw-app"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  var T = {};
+  ['a','b','c','d','e','f'].forEach(function (k) {
+    T[k] = function (h) { return '<strong class="iw-term iw-term-' + k + '">' + h + '</strong>'; };
+  });
+  /* HTML stacked fraction with optional term colors on numerator / denominator */
+  function SF(num, den, nc, dc, label) {
+    return '<span class="iw-stack-frac" role="img" aria-label="' + (label || 'fraction') + '">' +
+      '<span class="iw-stack-num' + (nc ? ' iw-term iw-term-' + nc : '') + '">' + num + '</span>' +
+      '<span class="iw-stack-bar" aria-hidden="true"></span>' +
+      '<span class="iw-stack-den' + (dc ? ' iw-term iw-term-' + dc : '') + '">' + den + '</span></span>';
+  }
+
+  var TITLE_SHORT = 'surface area of a sphere';
+  /* Colors: d teal = diameter 16, b blue = radius 8, a purple = surface area, e amber = r squared 64, f red = nearest square inch, c green = answer 804 */
+  var problemHtml =
+    '<div data-verbatim="problem">' +
+    '<p><strong>Question 2</strong></p>' +
+    '<p>A disco ball is shaped like a sphere with a ' + T.d('diameter of 16 inches') + '. To the ' + T.f('nearest square inch') + ', what is the ' + T.a('surface area') + ' of the disco ball?</p>' +
+    '</div>' +
+    "<svg class=\"gr-fig\" viewBox=\"0 0 240 230\" width=\"230\" role=\"img\" aria-label=\"Sphere with diameter 16 inches\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif\"><circle cx=\"120\" cy=\"112\" r=\"88\" fill=\"#f4f6fb\" stroke=\"#1a1a2e\" stroke-width=\"2\"/><path d=\"M32 112 A88 22 0 0 0 208 112\" fill=\"none\" stroke=\"#1a1a2e\" stroke-width=\"1.4\"/><path d=\"M32 112 A88 22 0 0 1 208 112\" fill=\"none\" stroke=\"#4a4a5a\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"32\" y1=\"112\" x2=\"208\" y2=\"112\" stroke=\"#0e6e7a\" stroke-width=\"3\"/><text x=\"120\" y=\"82\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0e6e7a\">diameter = 16 in</text><circle cx=\"120\" cy=\"112\" r=\"3.5\" fill=\"#1a1a2e\"/></svg>" +
+    '<p style="font-size:.85em;color:var(--muted)">Formula sheet: \\(SA = 4\\pi r^2\\), use \\(\\pi \\approx 3.14\\)</p>';
+
+  var slides = [
+    { kind: 'title', kicker: 'Interactive walkthrough', title: 'GED Ready Math, question 2, surface area of a sphere, walkthrough', accent: '#1a1a2e', whyBg: '#ececf3',
+      body: '<div class="iw-goal"><strong>The big idea:</strong> the sphere formula uses the ' + T.b('radius') + ', but the problem gives the ' + T.d('diameter') + '. Cut the diameter in half first.</div>' +
+        '<p>You will find the ' + T.b('radius') + ', square it, and multiply by 4 and by \\(\\pi\\).</p>',
+      why: 'Most mistakes on sphere and circle problems come from using the diameter where the formula wants the radius.',
+      voice: 'GED Ready question 2. The sphere formula uses the radius, but the problem gives the diameter. Cut the diameter in half first. Tap Next after each step.' },
+    { kind: 'step', kicker: 'Step 1', title: 'What is it asking?', num: 1, accent: '#7a3fb3', whyBg: '#f1e8fb',
+      body: '<p>It wants the ' + T.a('surface area') + ' of a sphere, rounded to the ' + T.f('nearest square inch') + '.</p>' +
+        '<p>Surface area is the outside skin of the ball, so the units are square inches.</p>',
+      why: 'Surface area covers the outside. Volume would fill the inside. The words <strong>square inch</strong> tell you it is area, not volume.',
+      voice: 'Step 1. What is it asking? The surface area of a sphere, rounded to the nearest square inch.',
+      work: 'Find: ' + T.a('surface area') + ', ' + T.f('nearest square inch') },
+    { kind: 'step', kicker: 'Step 2', title: 'Givens: diameter, then radius', num: 2, accent: '#0e6e7a', whyBg: '#e0f4f6',
+      body: "<svg class=\"gr-fig\" viewBox=\"0 0 240 230\" width=\"260\" role=\"img\" aria-label=\"Sphere with diameter 16 inches and radius 8 inches\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif\"><circle cx=\"120\" cy=\"112\" r=\"88\" fill=\"#f4f6fb\" stroke=\"#1a1a2e\" stroke-width=\"2\"/><path d=\"M32 112 A88 22 0 0 0 208 112\" fill=\"none\" stroke=\"#1a1a2e\" stroke-width=\"1.4\"/><path d=\"M32 112 A88 22 0 0 1 208 112\" fill=\"none\" stroke=\"#4a4a5a\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"32\" y1=\"112\" x2=\"208\" y2=\"112\" stroke=\"#0e6e7a\" stroke-width=\"3\"/><text x=\"120\" y=\"82\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0e6e7a\">diameter = 16 in</text><circle cx=\"120\" cy=\"112\" r=\"3.5\" fill=\"#1a1a2e\"/><line x1=\"120\" y1=\"116\" x2=\"208\" y2=\"116\" stroke=\"#1d4ed8\" stroke-width=\"3\"/><text x=\"164.0\" y=\"162\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1d4ed8\">radius = 8 in</text><line x1=\"164.0\" y1=\"149\" x2=\"164.0\" y2=\"120\" stroke=\"#1d4ed8\" stroke-width=\"1.2\"/></svg>" +
+        '<p class="big">' + T.b('radius') + ' = ' + T.d('diameter') + ' ÷ 2 = ' + T.d('16') + ' ÷ 2 = ' + T.b('8') + ' inches</p>',
+      why: 'The ' + T.d('diameter') + ' goes all the way across through the center. The ' + T.b('radius') + ' goes from the center to the edge, so it is half as long.',
+      voice: 'Step 2. The diameter is 16 inches. The radius is half of that. 16 divided by 2 is 8 inches.',
+      work: T.b('r') + ' = ' + T.d('16') + ' ÷ 2 = ' + T.b('8') },
+    { kind: 'step', kicker: 'Step 3', title: 'Plan: use the formula sheet', num: 3, accent: '#1d4ed8', whyBg: '#e6eeff',
+      body: '<p class="big">\\(SA = 4\\pi r^2\\)</p>' +
+        '<p style="text-align:center">Put in ' + T.b('r = 8') + ' and \\(\\pi \\approx 3.14\\).</p>',
+      why: 'The GED formula sheet gives this formula. You do not need to memorize it, but you do need to plug in the ' + T.b('radius') + '.',
+      voice: 'Step 3. The plan. Surface area equals 4 times pi times r squared. Put in 8 for r and 3.14 for pi.',
+      work: '\\(SA = 4\\pi r^2\\)' },
+    { kind: 'step', kicker: 'Step 4', title: 'Square the radius first', num: 4, accent: '#a35a00', whyBg: '#fff1dc',
+      body: '<p class="big">' + T.b('8') + '² = ' + T.b('8') + ' × ' + T.b('8') + ' = ' + T.e('64') + '</p>',
+      why: 'Order of operations: exponents come before multiplication. Square the ' + T.b('radius') + ' before you multiply by 4 and \\(\\pi\\).',
+      voice: 'Step 4. Square the radius first. 8 squared is 8 times 8, which is 64.',
+      work: T.b('8') + '² = ' + T.e('64') },
+    { kind: 'step', kicker: 'Step 5', title: 'Multiply and round', num: 5, accent: '#0f7a3d', whyBg: '#e3f6ea',
+      body: '<p class="big">' + T.a('SA') + ' = 4 × 3.14 × ' + T.e('64') + '</p>' +
+        '<p class="big">4 × 3.14 = 12.56</p>' +
+        '<p class="big">12.56 × ' + T.e('64') + ' = 803.84</p>' +
+        '<p style="text-align:center">Rounded to the ' + T.f('nearest square inch') + ': ' + T.c('804') + ' square inches</p>',
+      why: '803.84 has 8 in the tenths place, which is 5 or more, so round up to ' + T.c('804') + '.',
+      voice: 'Step 5. Multiply. 4 times 3.14 is 12.56. 12.56 times 64 is 803.84. Round to the nearest whole number: 804 square inches.',
+      work: T.a('SA') + ' = 803.84 ≈ ' + T.c('804') },
+    { kind: 'step', kicker: 'Step 6', title: 'Why the other choices are traps', num: 6, accent: '#b42318', whyBg: '#fde8e6',
+      body: '<ul style="margin:.4em 0;padding-left:1.2em;line-height:1.8">' +
+        '<li>A. 201 (only \\(\\pi r^2\\): the area of one flat circle, forgot the 4)</li>' +
+        '<li>B. 402 (used \\(2\\pi r^2\\) instead of \\(4\\pi r^2\\))</li>' +
+        '<li><strong>C. ' + T.c('804') + '</strong> (correct: \\(4\\pi r^2\\) with ' + T.b('r = 8') + ')</li>' +
+        '<li>D. 3,215 (used the ' + T.d('diameter 16') + ' as the radius)</li>' +
+        '</ul>',
+      why: 'Choice D is the classic trap: 4 × 3.14 × 16² is about 3,215. It is 4 times too big, because doubling the radius makes the surface area 4 times bigger.',
+      voice: 'Step 6. The traps. Choice ay forgot the 4. Choice bee used 2 instead of 4. Choice dee used the diameter as the radius, which makes the answer 4 times too big. Choice see is correct.',
+      work: 'trap D: used ' + T.d('16') + ' as r' },
+    { kind: 'answer', kicker: 'Step 7 (check and answer)', title: 'Does it make sense?', num: 7, accent: '#0f7a3d', whyBg: '#e3f6ea',
+      body: '<p>Estimate: \\(\\pi\\) is about 3, so \\(4 \\times 3 \\times 64 = 768\\). That is close to ' + T.c('804') + ', so the answer is reasonable.</p>' +
+        '<div class="iw-answerbox">Question 2 answer:<div class="iw-forms"><span class="iw-chip iw-chip-ans iw-chip-hi">C. ' + T.c('804') + ' square inches</span></div></div>',
+      why: 'A quick estimate with \\(\\pi \\approx 3\\) catches big slips, like using the diameter.',
+      voice: 'Step 7. Check with an estimate. 4 times 3 times 64 is 768, close to 804. The answer is see, 804 square inches.',
+      work: '<span class="iw-chip iw-chip-ans iw-chip-sm">C. ' + T.c('804') + '</span>' }
+  ];
+
+  var CONFIG = {
+    problem: problemHtml, slides: slides, choiceMode: 'single', autoplay: true, muted: false,
+    choices: [
+      { id: 'A', label: '201', correct: false },
+      { id: 'B', label: '402', correct: false },
+      { id: 'C', label: '804', correct: true },
+      { id: 'D', label: '3,215', correct: false }
+    ],
+    buildNotes: '<p>Color roles: ' + T.d('diameter 16') + ', ' + T.b('radius 8') + ', ' + T.a('surface area') + ', ' + T.e('r squared 64') + ', ' + T.f('nearest square inch') + ', ' + T.c('answer 804') + '. Diagrams are original SVG drawings. Math checked in Python: 4 × 3.14 × 64 = 803.84.</p>'
+  };
+
+  InteractiveWalkthrough.mount(document.getElementById('iw-app'), CONFIG);
+  /* Typeset the problem pane, choices and build notes once MathJax is ready (needed before the walkthrough opens) */
+  (function ts(tries) {
+    if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+      MathJax.startup.promise.then(function () {
+        return MathJax.typesetPromise([document.getElementById('iw-problem-panel'), document.getElementById('iw-build-notes')]);
+      }).catch(function () {});
+    } else if (tries < 50) { setTimeout(function () { ts(tries + 1); }, 200); }
+  })(0);
+});
+</script>
+</body>
+</html>

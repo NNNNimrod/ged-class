@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="ged-students" content="S001">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GED Ready Math, question 10, height of a cone from its volume, walkthrough</title>
+<link rel="stylesheet" href="interactive-player.css?v=gr1">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script defer src="interactive-player.js?v=gr1"></script>
+</head>
+<body>
+<nav class="gr-topnav" aria-label="GED Ready walkthroughs">
+<a href="ged-ready-math-walkthrough-hub_2026-12-03.html">All 11 Walkthroughs</a>
+<span class="gr-spacer"></span>
+<a href="interactive_2026-12-03_ged-ready-q09-find-the-error-linear-equation.html">&larr; Prev: Q9</a>
+<a href="interactive_2026-12-03_ged-ready-q12-quadratic-solution-set.html">Next: Q12 &rarr;</a>
+</nav>
+<div id="iw-app"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  var T = {};
+  ['a','b','c','d','e','f'].forEach(function (k) {
+    T[k] = function (h) { return '<strong class="iw-term iw-term-' + k + '">' + h + '</strong>'; };
+  });
+  /* HTML stacked fraction with optional term colors on numerator / denominator */
+  function SF(num, den, nc, dc, label) {
+    return '<span class="iw-stack-frac" role="img" aria-label="' + (label || 'fraction') + '">' +
+      '<span class="iw-stack-num' + (nc ? ' iw-term iw-term-' + nc : '') + '">' + num + '</span>' +
+      '<span class="iw-stack-bar" aria-hidden="true"></span>' +
+      '<span class="iw-stack-den' + (dc ? ' iw-term iw-term-' + dc : '') + '">' + den + '</span></span>';
+  }
+
+  var TITLE_SHORT = 'height of a cone from its volume';
+  /* Colors: d teal = diameter 3, b blue = radius 1.5, c green = volume 12, a purple = height h, e amber = r squared 2.25, f red = nearest inch */
+  var problemHtml =
+    '<div data-verbatim="problem">' +
+    '<p><strong>Question 10</strong></p>' +
+    '<p>A cone has a ' + T.d('diameter of 3 inches') + '. The cone holds ' + T.c('12 cubic inches') + ' of water. To the ' + T.f('nearest inch') + ', what is the ' + T.a('height') + ' of the cone?</p>' +
+    '</div>' +
+    "<svg class=\"gr-fig\" viewBox=\"0 0 222 243\" width=\"200\" role=\"img\" aria-label=\"Cone with diameter 3 inches and unknown height h\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif\"><path d=\"M50.0 203.4 L101.0 30 L152.0 203.4\" fill=\"#f4f6fb\" stroke=\"#1a1a2e\" stroke-width=\"2\"/><ellipse cx=\"101.0\" cy=\"203.4\" rx=\"51.0\" ry=\"12\" fill=\"#eef1f8\" stroke=\"#1a1a2e\" stroke-width=\"2\"/><line x1=\"101.0\" y1=\"30\" x2=\"101.0\" y2=\"203.4\" stroke=\"#7a3fb3\" stroke-width=\"2.6\" stroke-dasharray=\"6 4\"/><text x=\"160.0\" y=\"116.7\" font-size=\"14\" font-weight=\"800\" fill=\"#7a3fb3\">h = ?</text><line x1=\"107.0\" y1=\"112.7\" x2=\"157.0\" y2=\"112.7\" stroke=\"#7a3fb3\" stroke-width=\"1\"/><line x1=\"50.0\" y1=\"227.4\" x2=\"152.0\" y2=\"227.4\" stroke=\"#0e6e7a\" stroke-width=\"3\"/><line x1=\"50.0\" y1=\"220.4\" x2=\"50.0\" y2=\"234.4\" stroke=\"#0e6e7a\" stroke-width=\"2\"/><line x1=\"152.0\" y1=\"220.4\" x2=\"152.0\" y2=\"234.4\" stroke=\"#0e6e7a\" stroke-width=\"2\"/><text x=\"101.0\" y=\"243.4\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#0e6e7a\">diameter = 3 in</text><circle cx=\"101.0\" cy=\"203.4\" r=\"3\" fill=\"#1a1a2e\"/></svg>" +
+    '<p style="font-size:.85em;color:var(--muted)">Formula sheet: \\(V = \\frac{1}{3}\\pi r^2 h\\), use \\(\\pi \\approx 3.14\\)</p>';
+
+  var slides = [
+    { kind: 'title', kicker: 'Interactive walkthrough', title: 'GED Ready Math, question 10, height of a cone from its volume, walkthrough', accent: '#1a1a2e', whyBg: '#ececf3',
+      body: '<div class="iw-goal"><strong>The big idea:</strong> put everything you know into the cone formula, then solve for the one thing you do not know, the ' + T.a('height') + '.</div>' +
+        '<p>Watch out: the formula uses the ' + T.b('radius') + ', and the problem gives the ' + T.d('diameter') + '.</p>',
+      why: 'Working backward from a volume is the same formula as usual. You just solve for a different letter.',
+      voice: 'GED Ready question 10. Put everything you know into the cone formula, then solve for the height. The formula uses the radius, and the problem gives the diameter. Tap Next after each step.' },
+    { kind: 'step', kicker: 'Step 1', title: 'Givens: diameter, then radius', num: 1, accent: '#0e6e7a', whyBg: '#e0f4f6',
+      body: "<svg class=\"gr-fig\" viewBox=\"0 0 222 243\" width=\"220\" role=\"img\" aria-label=\"Cone with diameter 3 inches, radius 1.5 inches, and unknown height h\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif\"><path d=\"M50.0 203.4 L101.0 30 L152.0 203.4\" fill=\"#f4f6fb\" stroke=\"#1a1a2e\" stroke-width=\"2\"/><ellipse cx=\"101.0\" cy=\"203.4\" rx=\"51.0\" ry=\"12\" fill=\"#eef1f8\" stroke=\"#1a1a2e\" stroke-width=\"2\"/><line x1=\"101.0\" y1=\"30\" x2=\"101.0\" y2=\"203.4\" stroke=\"#7a3fb3\" stroke-width=\"2.6\" stroke-dasharray=\"6 4\"/><text x=\"160.0\" y=\"116.7\" font-size=\"14\" font-weight=\"800\" fill=\"#7a3fb3\">h = ?</text><line x1=\"107.0\" y1=\"112.7\" x2=\"157.0\" y2=\"112.7\" stroke=\"#7a3fb3\" stroke-width=\"1\"/><line x1=\"50.0\" y1=\"227.4\" x2=\"152.0\" y2=\"227.4\" stroke=\"#0e6e7a\" stroke-width=\"3\"/><line x1=\"50.0\" y1=\"220.4\" x2=\"50.0\" y2=\"234.4\" stroke=\"#0e6e7a\" stroke-width=\"2\"/><line x1=\"152.0\" y1=\"220.4\" x2=\"152.0\" y2=\"234.4\" stroke=\"#0e6e7a\" stroke-width=\"2\"/><text x=\"101.0\" y=\"243.4\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#0e6e7a\">diameter = 3 in</text><circle cx=\"101.0\" cy=\"203.4\" r=\"3\" fill=\"#1a1a2e\"/><line x1=\"101.0\" y1=\"203.4\" x2=\"152.0\" y2=\"203.4\" stroke=\"#1d4ed8\" stroke-width=\"3\"/><text x=\"158.0\" y=\"208.4\" font-size=\"12\" font-weight=\"800\" fill=\"#1d4ed8\">r = 1.5 in</text></svg>" +
+        '<p class="big">' + T.b('r') + ' = ' + T.d('3') + ' ÷ 2 = ' + T.b('1.5') + ' inches</p>' +
+        '<p style="text-align:center">Volume ' + T.c('V = 12') + ', height ' + T.a('h = ?') + '</p>',
+      why: 'The ' + T.b('radius') + ' is half the ' + T.d('diameter') + '. This is the step most people skip.',
+      voice: 'Step 1. The diameter is 3 inches, so the radius is 1.5 inches. The volume is 12, and the height is unknown.',
+      work: T.b('r') + ' = ' + T.d('3') + ' ÷ 2 = ' + T.b('1.5') + '; ' + T.c('V = 12') },
+    { kind: 'step', kicker: 'Step 2', title: 'Plug into the formula', num: 2, accent: '#1d4ed8', whyBg: '#e6eeff',
+      body: '<p class="big">\\(V = \\frac{1}{3}\\pi r^2 h\\)</p>' +
+        '<p class="big">' + T.c('12') + ' = \\(\\frac{1}{3}\\) × 3.14 × ' + T.b('1.5') + '² × ' + T.a('h') + '</p>' +
+        '<p class="big">' + T.b('1.5') + '² = 1.5 × 1.5 = ' + T.e('2.25') + '</p>',
+      why: 'Square the radius before multiplying. ' + T.b('1.5') + '² is 1.5 × 1.5 = ' + T.e('2.25') + ', not 1.5 × 2 = 3.',
+      voice: 'Step 2. Plug in. 12 equals one third times 3.14 times 1.5 squared times h. 1.5 squared is 1.5 times 1.5, which is 2.25.',
+      work: T.c('12') + ' = \\(\\frac{1}{3}\\)(3.14)(' + T.e('2.25') + ')' + T.a('h') },
+    { kind: 'step', kicker: 'Step 3', title: 'Clear the one third', num: 3, accent: '#7a3fb3', whyBg: '#f1e8fb',
+      body: '<p>Multiply both sides by 3:</p>' +
+        '<p class="big">3 × ' + T.c('12') + ' = 3.14 × ' + T.e('2.25') + ' × ' + T.a('h') + '</p>' +
+        '<p class="big">36 = 7.065 × ' + T.a('h') + '</p>',
+      why: 'Multiplying by 3 undoes the \\(\\frac{1}{3}\\). Then 3.14 × 2.25 = 7.065 is the area of the circle at the bottom.',
+      voice: 'Step 3. Multiply both sides by 3 to clear the one third. 36 equals 7.065 times h.',
+      work: '36 = 7.065' + T.a('h') },
+    { kind: 'step', kicker: 'Step 4', title: 'Divide and round', num: 4, accent: '#a35a00', whyBg: '#fff1dc',
+      body: '<div class="iw-frac-work-row"><span>' + T.a('h') + ' =</span>' + SF('36', '7.065', null, null, '36 over 7.065') + '<span class="iw-frac-eq">≈</span><span>5.1</span></div>' +
+        '<p style="text-align:center">To the ' + T.f('nearest inch') + ': ' + T.a('h') + ' ≈ <strong>5 inches</strong></p>',
+      why: '5.1 has a 1 in the tenths place, which is less than 5, so round down to 5.',
+      voice: 'Step 4. Divide. 36 divided by 7.065 is about 5.1. To the nearest inch, the height is 5 inches.',
+      work: T.a('h') + ' = 36 ÷ 7.065 ≈ 5.1 ≈ <strong>5</strong>' },
+    { kind: 'step', kicker: 'Step 5', title: 'Why the other choices are traps', num: 5, accent: '#b42318', whyBg: '#fde8e6',
+      body: '<ul style="margin:.4em 0;padding-left:1.2em;line-height:1.8">' +
+        '<li>A. 1 (used the ' + T.d('diameter 3') + ' as the radius: 36 ÷ 28.26 ≈ 1.3)</li>' +
+        '<li>B. 4 (doubled the radius instead of squaring it: 1.5 × 2 = 3, then 36 ÷ 9.42 ≈ 3.8)</li>' +
+        '<li><strong>C. 5</strong> (correct)</li>' +
+        '<li>D. 8 (forgot to square the radius: 36 ÷ 4.71 ≈ 7.6)</li>' +
+        '</ul>',
+      why: 'Every wrong choice comes from a radius slip. Halve the ' + T.d('diameter') + ', then square with 1.5 × 1.5.',
+      voice: 'Step 5. The traps. ay used the diameter as the radius. bee doubled the radius instead of squaring it. dee forgot to square the radius. see is correct.',
+      work: 'traps: radius slips' },
+    { kind: 'answer', kicker: 'Step 6 (check and answer)', title: 'Does it make sense?', num: 6, accent: '#0f7a3d', whyBg: '#e3f6ea',
+      body: '<p>Check with ' + T.a('h = 5') + ': \\(\\frac{1}{3}\\) × 3.14 × ' + T.e('2.25') + ' × 5 ≈ 11.8, which is close to ' + T.c('12') + '. ✓</p>' +
+        '<div class="iw-answerbox">Question 10 answer:<div class="iw-forms"><span class="iw-chip iw-chip-ans iw-chip-hi">C. 5 inches</span></div></div>',
+      why: 'The check is close to 12 but not exact because the height was rounded. That is expected.',
+      voice: 'Step 6. Check with a height of 5. The volume comes out about 11.8, close to 12. The answer is see, 5 inches.',
+      work: '<span class="iw-chip iw-chip-ans iw-chip-sm">C. 5</span>' }
+  ];
+
+  var CONFIG = {
+    problem: problemHtml, slides: slides, choiceMode: 'single', autoplay: true, muted: false,
+    choices: [
+      { id: 'A', label: '1', correct: false },
+      { id: 'B', label: '4', correct: false },
+      { id: 'C', label: '5', correct: true },
+      { id: 'D', label: '8', correct: false }
+    ],
+    buildNotes: '<p>Color roles: ' + T.d('diameter 3') + ', ' + T.b('radius 1.5') + ', ' + T.c('volume 12') + ', ' + T.a('height h') + ', ' + T.e('r squared 2.25') + ', ' + T.f('nearest inch') + '. Cone diagram is an original proportional SVG (radius 1.5 to height about 5.1). Math checked in Python: 36 ÷ 7.065 = 5.096.</p>'
+  };
+
+  InteractiveWalkthrough.mount(document.getElementById('iw-app'), CONFIG);
+  /* Typeset the problem pane, choices and build notes once MathJax is ready (needed before the walkthrough opens) */
+  (function ts(tries) {
+    if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+      MathJax.startup.promise.then(function () {
+        return MathJax.typesetPromise([document.getElementById('iw-problem-panel'), document.getElementById('iw-build-notes')]);
+      }).catch(function () {});
+    } else if (tries < 50) { setTimeout(function () { ts(tries + 1); }, 200); }
+  })(0);
+});
+</script>
+</body>
+</html>

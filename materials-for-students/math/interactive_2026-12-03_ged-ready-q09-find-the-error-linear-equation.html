@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="ged-students" content="S001">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GED Ready Math, question 9, find the error in solving an equation, walkthrough</title>
+<link rel="stylesheet" href="interactive-player.css?v=gr1">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script defer src="interactive-player.js?v=gr1"></script>
+</head>
+<body>
+<nav class="gr-topnav" aria-label="GED Ready walkthroughs">
+<a href="ged-ready-math-walkthrough-hub_2026-12-03.html">All 11 Walkthroughs</a>
+<span class="gr-spacer"></span>
+<a href="interactive_2026-12-03_ged-ready-q08-graph-linear-equation.html">&larr; Prev: Q8</a>
+<a href="interactive_2026-12-03_ged-ready-q10-cone-height-from-volume.html">Next: Q10 &rarr;</a>
+</nav>
+<div id="iw-app"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  var T = {};
+  ['a','b','c','d','e','f'].forEach(function (k) {
+    T[k] = function (h) { return '<strong class="iw-term iw-term-' + k + '">' + h + '</strong>'; };
+  });
+  /* HTML stacked fraction with optional term colors on numerator / denominator */
+  function SF(num, den, nc, dc, label) {
+    return '<span class="iw-stack-frac" role="img" aria-label="' + (label || 'fraction') + '">' +
+      '<span class="iw-stack-num' + (nc ? ' iw-term iw-term-' + nc : '') + '">' + num + '</span>' +
+      '<span class="iw-stack-bar" aria-hidden="true"></span>' +
+      '<span class="iw-stack-den' + (dc ? ' iw-term iw-term-' + dc : '') + '">' + den + '</span></span>';
+  }
+
+  var TITLE_SHORT = 'find the error in solving an equation';
+  /* Colors: a purple = factor 3, b blue = x terms, c green = 6, e amber = 2x (right side), f red = the error (5x), d teal = constants 18 and 8 */
+  var problemHtml =
+    '<div data-verbatim="problem">' +
+    '<p><strong>Question 9</strong></p>' +
+    '<p>Ray made an error while solving the following equation.</p>' +
+    '<ul class="gr-steps">' +
+    '<li>Equation: ' + T.a('3') + '(' + T.b('x') + ' + ' + T.c('6') + ') = x + 8 + x</li>' +
+    '<li>Step 1: 3x + ' + T.d('18') + ' = ' + T.e('2x') + ' + ' + T.d('8') + '</li>' +
+    '<li>Step 2: ' + T.f('5x') + ' + 18 = 8</li>' +
+    '<li>Step 3: 5x = −10</li>' +
+    '<li>Step 4: x = −2</li>' +
+    '</ul>' +
+    '<p>In which step did Ray make an error?</p>' +
+    '</div>';
+
+  var distSvg = InteractiveWalkthrough.distributeArrows({
+    factorHtml: '3', factorClass: 'iw-term-a',
+    terms: [ { html: 'x', termClass: 'iw-term-b' }, { html: '6', termClass: 'iw-term-c' } ]
+  });
+
+  var slides = [
+    { kind: 'title', kicker: 'Interactive walkthrough', title: 'GED Ready Math, question 9, find the error in solving an equation, walkthrough', accent: '#1a1a2e', whyBg: '#ececf3',
+      body: '<div class="iw-goal"><strong>The big idea:</strong> redo each step yourself and compare. The first step that does not match is the error.</div>' +
+        '<p>Check Step 1, then Step 2, and so on. Stop at the first mistake.</p>',
+      why: 'Later steps can follow correctly from a wrong line, so the error is the <strong>first</strong> step that breaks the rules.',
+      voice: 'GED Ready question 9. Redo each step yourself and compare. The first step that does not match is the error. Tap Next after each step.' },
+    { kind: 'step', kicker: 'Step 1', title: 'Check Step 1: distribute the 3', num: 1, accent: '#7a3fb3', whyBg: '#f1e8fb',
+      body: '<p class="iw-distribute-caption">Branching arrows = distribute</p>' + distSvg +
+        '<p class="big">' + T.a('3') + '(' + T.b('x') + ' + ' + T.c('6') + ') = ' + T.a('3') + '·' + T.b('x') + ' + ' + T.a('3') + '·' + T.c('6') + ' = 3x + ' + T.d('18') + '</p>' +
+        '<p style="text-align:center">Right side: x + 8 + x = ' + T.e('2x') + ' + ' + T.d('8') + '</p>' +
+        '<p style="text-align:center">Step 1: 3x + ' + T.d('18') + ' = ' + T.e('2x') + ' + ' + T.d('8') + ' <span class="iw-inline-ok">✓ correct</span></p>',
+      why: 'The ' + T.a('3') + ' multiplies both terms inside the parentheses. On the right, the two x terms combine: x + x = ' + T.e('2x') + '.',
+      voice: 'Step 1. Distribute the 3. 3 times x is 3x and 3 times 6 is 18. On the right, x plus x is 2x. So Step 1 is 3x plus 18 equals 2x plus 8. That is correct.',
+      work: '3x + ' + T.d('18') + ' = ' + T.e('2x') + ' + ' + T.d('8') + ' ✓' },
+    { kind: 'step', kicker: 'Step 2', title: 'Check Step 2: move the x terms', num: 2, accent: '#b42318', whyBg: '#fde8e6',
+      body: '<p>To get the x terms on one side, <strong>subtract</strong> ' + T.e('2x') + ' from both sides:</p>' +
+        '<p class="big">3x − ' + T.e('2x') + ' + 18 = 8 → x + 18 = 8</p>' +
+        '<p style="text-align:center">Ray wrote ' + T.f('5x') + ' + 18 = 8. He <strong>added</strong> ' + T.e('2x') + ' to 3x instead of subtracting it. <span class="iw-inline-bad">✗ error</span></p>',
+      why: 'Whatever you do to one side, you must do to the other. Removing ' + T.e('2x') + ' from the right means subtracting it from the left, so 3x − 2x = x, not ' + T.f('5x') + '.',
+      voice: 'Step 2. To move the x terms, subtract 2x from both sides. 3x minus 2x is x, so you get x plus 18 equals 8. Ray wrote 5x. He added instead of subtracting. This is the error.',
+      work: 'should be x + 18 = 8, not ' + T.f('5x') + ' ✗' },
+    { kind: 'step', kicker: 'Step 3', title: 'Steps 3 and 4 just follow along', num: 3, accent: '#0e6e7a', whyBg: '#e0f4f6',
+      body: '<p>From Ray\'s Step 2, ' + T.f('5x') + ' + 18 = 8:</p>' +
+        '<p class="big">5x = 8 − 18 = −10 (Step 3 follows)</p>' +
+        '<p class="big">x = −10 ÷ 5 = −2 (Step 4 follows)</p>',
+      why: 'Steps 3 and 4 do correct algebra on a wrong line. The question asks where the error was <strong>made</strong>, which is Step 2.',
+      voice: 'Step 3. Steps 3 and 4 do correct algebra, starting from the wrong line. So the error was made in Step 2.',
+      work: 'Steps 3, 4: correct moves on a wrong line' },
+    { kind: 'step', kicker: 'Step 4', title: 'Finish it correctly', num: 4, accent: '#1d4ed8', whyBg: '#e6eeff',
+      body: '<p class="big">x + 18 = 8 → x = 8 − 18 = −10</p>' +
+        '<p style="text-align:center">Check: ' + T.a('3') + '(−10 + ' + T.c('6') + ') = 3(−4) = −12, and −10 + 8 + (−10) = −12. ✓</p>',
+      why: 'Plugging the answer back into the original equation proves x = −10 is right, and x = −2 is not: 3(4) = 12 but −2 + 8 − 2 = 4.',
+      voice: 'Step 4. Finish it correctly. x plus 18 equals 8, so x is negative 10. Check: both sides equal negative 12.',
+      work: 'x = −10 ✓' },
+    { kind: 'answer', kicker: 'Step 5 (answer)', title: 'Which step?', num: 5, accent: '#0f7a3d', whyBg: '#e3f6ea',
+      body: '<ul style="margin:.4em 0;padding-left:1.2em;line-height:1.8">' +
+        '<li>A. Step 1 (correct distributing and combining)</li>' +
+        '<li><strong>B. Step 2</strong> (added ' + T.e('2x') + ' instead of subtracting)</li>' +
+        '<li>C. Step 3 (correct move from Step 2)</li>' +
+        '<li>D. Step 4 (correct move from Step 3)</li>' +
+        '</ul>' +
+        '<div class="iw-answerbox">Question 9 answer:<div class="iw-forms"><span class="iw-chip iw-chip-ans iw-chip-hi">B. Step 2</span></div></div>',
+      why: 'Find the first broken step. Everything after it can look fine and still be wrong.',
+      voice: 'Step 5. The answer is bee, Step 2.',
+      work: '<span class="iw-chip iw-chip-ans iw-chip-sm">B. Step 2</span>' }
+  ];
+
+  var CONFIG = {
+    problem: problemHtml, slides: slides, choiceMode: 'single', autoplay: true, muted: false,
+    choices: [
+      { id: 'A', label: 'Step 1', correct: false },
+      { id: 'B', label: 'Step 2', correct: true },
+      { id: 'C', label: 'Step 3', correct: false },
+      { id: 'D', label: 'Step 4', correct: false }
+    ],
+    buildNotes: '<p>Color roles: ' + T.a('factor 3') + ', ' + T.b('x inside') + ', ' + T.c('6 inside') + ', ' + T.d('constants 18 and 8') + ', ' + T.e('2x') + ', ' + T.f('error 5x') + '. Distribute step uses branching arrows (distributeArrows helper). Math checked in Python: correct solution x = −10.</p>'
+  };
+
+  InteractiveWalkthrough.mount(document.getElementById('iw-app'), CONFIG);
+  /* Typeset the problem pane, choices and build notes once MathJax is ready (needed before the walkthrough opens) */
+  (function ts(tries) {
+    if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+      MathJax.startup.promise.then(function () {
+        return MathJax.typesetPromise([document.getElementById('iw-problem-panel'), document.getElementById('iw-build-notes')]);
+      }).catch(function () {});
+    } else if (tries < 50) { setTimeout(function () { ts(tries + 1); }, 200); }
+  })(0);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="ged-students" content="S001">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GED Ready Math, question 16, art store rent per square foot, walkthrough</title>
+<link rel="stylesheet" href="interactive-player.css?v=gr1">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script defer src="interactive-player.js?v=gr1"></script>
+</head>
+<body>
+<nav class="gr-topnav" aria-label="GED Ready walkthroughs">
+<a href="ged-ready-math-walkthrough-hub_2026-12-03.html">All 11 Walkthroughs</a>
+<span class="gr-spacer"></span>
+<a href="interactive_2026-12-03_ged-ready-q15-art-store-earnings-inequality.html">&larr; Prev: Q15</a>
+<a href="interactive_2026-12-03_ged-ready-q19-quadratic-formula.html">Next: Q19 &rarr;</a>
+</nav>
+<div id="iw-app"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  var T = {};
+  ['a','b','c','d','e','f'].forEach(function (k) {
+    T[k] = function (h) { return '<strong class="iw-term iw-term-' + k + '">' + h + '</strong>'; };
+  });
+  /* HTML stacked fraction with optional term colors on numerator / denominator */
+  function SF(num, den, nc, dc, label) {
+    return '<span class="iw-stack-frac" role="img" aria-label="' + (label || 'fraction') + '">' +
+      '<span class="iw-stack-num' + (nc ? ' iw-term iw-term-' + nc : '') + '">' + num + '</span>' +
+      '<span class="iw-stack-bar" aria-hidden="true"></span>' +
+      '<span class="iw-stack-den' + (dc ? ' iw-term iw-term-' + dc : '') + '">' + den + '</span></span>';
+  }
+
+  var TITLE_SHORT = 'art store rent per square foot';
+  /* Colors: a purple = $13,750 rent, b blue = 1,250 square feet, c green = answer 11, e amber = dollars per square foot */
+  var problemHtml =
+    '<div data-verbatim="problem">' +
+    '<p><strong>Question 16</strong></p>' +
+    '<p>Anne owns an art supply store. Anne is analyzing the store\'s expenses and income because she wants to increase the store\'s profits. The expenses include renting ' + T.b('1,250 square feet') + ' of space for ' + T.a('$13,750') + ' per month. The store has only one employee, who is paid $8.00 per hour plus 8% commission. Much of the store\'s income comes from the sales of blank painting canvases and frames. The table shows the prices of the canvases and frames sold at the store.</p>' +
+    '<table class="gr-table"><caption>Art Store Prices</caption>' +
+    '<thead><tr><th>Dimensions (inches)</th><th>Canvas Price</th><th>Frame Price</th></tr></thead><tbody>' +
+    '<tr><td>8 by 10</td><td>$6.43</td><td>$25.48</td></tr>' +
+    '<tr><td>16 by 20</td><td>$11.65</td><td>$49.48</td></tr>' +
+    '<tr><td>18 by 24</td><td>$18.47</td><td>$61.98</td></tr>' +
+    '<tr><td>24 by 36</td><td>$22.80</td><td>$89.98</td></tr>' +
+    '</tbody></table>' +
+    '<p>Type your answer in the box. You may use numbers, a decimal point (.), and/or a negative sign (-) in your answer.</p>' +
+    '<p>What is the rental cost, in ' + T.e('dollars per square foot') + ', that Anne pays for the art store\'s space?</p>' +
+    '</div>';
+
+  var slides = [
+    { kind: 'title', kicker: 'Interactive walkthrough', title: 'GED Ready Math, question 16, art store rent per square foot, walkthrough', accent: '#1a1a2e', whyBg: '#ececf3',
+      body: '<div class="iw-goal"><strong>The big idea:</strong> "' + T.e('dollars per square foot') + '" means dollars ÷ square feet.</div>' +
+        '<p>Find the two numbers in the story, then divide in the right order.</p>',
+      why: 'The word <strong>per</strong> is a division sign in disguise. The unit order (dollars first) tells you what goes on top.',
+      voice: 'GED Ready question 16. Dollars per square foot means dollars divided by square feet. Tap Next after each step.' },
+    { kind: 'step', kicker: 'Step 1', title: 'Find the givens', num: 1, accent: '#7a3fb3', whyBg: '#f1e8fb',
+      body: '<div class="iw-chips"><span class="iw-chip">rent: ' + T.a('$13,750') + ' per month</span><span class="iw-chip">space: ' + T.b('1,250 square feet') + '</span></div>' +
+        '<p>The price table and the employee pay are not needed for this question.</p>',
+      why: 'Scenario questions give extra facts. Pick out only the rent and the size of the space.',
+      voice: 'Step 1. The rent is 13 thousand 750 dollars a month. The space is 1 thousand 250 square feet. Nothing else is needed.',
+      work: T.a('$13,750') + ', ' + T.b('1,250 sq ft') },
+    { kind: 'step', kicker: 'Step 2', title: 'Set up the division', num: 2, accent: '#a35a00', whyBg: '#fff1dc',
+      body: '<div class="iw-frac-work-row"><span>' + T.e('cost per square foot') + ' =</span>' + SF('$13,750', '1,250 square feet', 'a', 'b', '13,750 dollars over 1,250 square feet') + '</div>',
+      why: 'Dollars on top, square feet on the bottom, because the answer is ' + T.e('dollars per square foot') + '.',
+      voice: 'Step 2. Put the dollars on top and the square feet on the bottom: 13 thousand 750 divided by 1 thousand 250.',
+      work: T.a('13,750') + ' ÷ ' + T.b('1,250') },
+    { kind: 'step', kicker: 'Step 3', title: 'Divide', num: 3, accent: '#0f7a3d', whyBg: '#e3f6ea',
+      body: '<p class="big">' + T.a('13,750') + ' ÷ ' + T.b('1,250') + ' = ' + T.c('11') + '</p>' +
+        '<p style="text-align:center">Check by multiplying: ' + T.b('1,250') + ' × ' + T.c('11') + ' = ' + T.a('13,750') + ' ✓</p>',
+      why: 'Without a calculator, cancel a zero from each number: 1,375 ÷ 125. Then 125 × 11 = 1,375.',
+      voice: 'Step 3. 13 thousand 750 divided by 1 thousand 250 is 11. Check: 1 thousand 250 times 11 is 13 thousand 750.',
+      work: '= ' + T.c('11') + ' (' + T.b('1,250') + ' × ' + T.c('11') + ' = ' + T.a('13,750') + ')' },
+    { kind: 'step', kicker: 'Step 4', title: 'Common slips', num: 4, accent: '#b42318', whyBg: '#fde8e6',
+      body: '<ul style="margin:.4em 0;padding-left:1.2em;line-height:1.8">' +
+        '<li>0.09 (divided upside down: square feet ÷ dollars)</li>' +
+        '<li>12 or 10 (a slip in long division; multiply back to check: 1,250 × 12 = 15,000, and 1,250 × 10 = 12,500)</li>' +
+        '<li>$11.00 typed with a dollar sign (the box only takes numbers, so type 11)</li>' +
+        '</ul>',
+      why: 'Multiplying your answer by the ' + T.b('square feet') + ' should give back the ' + T.a('rent') + ' exactly. If it does not, redo the division.',
+      voice: 'Step 4. Common slips. Dividing upside down gives about 0.09. One long division slip can give 12 or 10, so multiply back to check. Type only the number.',
+      work: 'check: × ' + T.b('1,250') + ' gives ' + T.a('13,750') },
+    { kind: 'answer', kicker: 'Step 5 (answer)', title: 'Rental cost per square foot', num: 5, accent: '#0f7a3d', whyBg: '#e3f6ea',
+      body: '<div class="iw-answerbox">Question 16 answer:<div class="iw-forms"><span class="iw-chip iw-chip-ans iw-chip-hi">' + T.c('11') + ' ' + T.e('dollars per square foot') + '</span></div></div>',
+      why: 'A unit rate tells you the cost for one unit, here one square foot of space each month.',
+      voice: 'Step 5. Anne pays 11 dollars per square foot.',
+      work: '<span class="iw-chip iw-chip-ans iw-chip-sm">' + T.c('11') + '</span>' }
+  ];
+
+  var CONFIG = {
+    problem: problemHtml, slides: slides, choiceMode: 'numeric', numericAnswer: '11', numericUnit: 'dollars per square foot',
+    autoplay: true, muted: false,
+    buildNotes: '<p>Color roles: ' + T.a('rent $13,750') + ', ' + T.b('1,250 square feet') + ', ' + T.e('dollars per square foot') + ', ' + T.c('answer 11') + '. Typed answer uses the numeric try-first box (exact value 11, also accepts 11.0). Math checked in Python: 13,750 ÷ 1,250 = 11.</p>'
+  };
+
+  InteractiveWalkthrough.mount(document.getElementById('iw-app'), CONFIG);
+  /* Typeset the problem pane, choices and build notes once MathJax is ready (needed before the walkthrough opens) */
+  (function ts(tries) {
+    if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+      MathJax.startup.promise.then(function () {
+        return MathJax.typesetPromise([document.getElementById('iw-problem-panel'), document.getElementById('iw-build-notes')]);
+      }).catch(function () {});
+    } else if (tries < 50) { setTimeout(function () { ts(tries + 1); }, 200); }
+  })(0);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="ged-students" content="S001">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GED Ready Math, question 12, solution set of a quadratic equation, walkthrough</title>
+<link rel="stylesheet" href="interactive-player.css?v=gr1">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script defer src="interactive-player.js?v=gr1"></script>
+</head>
+<body>
+<nav class="gr-topnav" aria-label="GED Ready walkthroughs">
+<a href="ged-ready-math-walkthrough-hub_2026-12-03.html">All 11 Walkthroughs</a>
+<span class="gr-spacer"></span>
+<a href="interactive_2026-12-03_ged-ready-q10-cone-height-from-volume.html">&larr; Prev: Q10</a>
+<a href="interactive_2026-12-03_ged-ready-q14-rational-expression-climbing-time.html">Next: Q14 &rarr;</a>
+</nav>
+<div id="iw-app"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  var T = {};
+  ['a','b','c','d','e','f'].forEach(function (k) {
+    T[k] = function (h) { return '<strong class="iw-term iw-term-' + k + '">' + h + '</strong>'; };
+  });
+  /* HTML stacked fraction with optional term colors on numerator / denominator */
+  function SF(num, den, nc, dc, label) {
+    return '<span class="iw-stack-frac" role="img" aria-label="' + (label || 'fraction') + '">' +
+      '<span class="iw-stack-num' + (nc ? ' iw-term iw-term-' + nc : '') + '">' + num + '</span>' +
+      '<span class="iw-stack-bar" aria-hidden="true"></span>' +
+      '<span class="iw-stack-den' + (dc ? ' iw-term iw-term-' + dc : '') + '">' + den + '</span></span>';
+  }
+
+  var TITLE_SHORT = 'solution set of a quadratic equation';
+  /* Colors: a purple = 6 on the right, b blue = factor (x + 5), c green = factor (x - 2), e amber = -10 constant, d teal = 3 (middle) */
+  var problemHtml =
+    '<div data-verbatim="problem">' +
+    '<p><strong>Question 12</strong></p>' +
+    '<p>What is the solution set of the equation <span class="iw-expr">x² + ' + T.d('3') + 'x − 4 = ' + T.a('6') + '</span>?</p>' +
+    '</div>';
+
+  var slides = [
+    { kind: 'title', kicker: 'Interactive walkthrough', title: 'GED Ready Math, question 12, solution set of a quadratic equation, walkthrough', accent: '#1a1a2e', whyBg: '#ececf3',
+      body: '<div class="iw-goal"><strong>The big idea:</strong> to solve by factoring, one side must be <strong>0</strong>. Move the ' + T.a('6') + ' first, then factor.</div>',
+      why: 'The zero product rule only works with 0: if two numbers multiply to 0, one of them must be 0. It does not work with 6.',
+      voice: 'GED Ready question 12. To solve by factoring, one side must be 0. Move the 6 first, then factor. Tap Next after each step.' },
+    { kind: 'step', kicker: 'Step 1', title: 'Make one side zero', num: 1, accent: '#7a3fb3', whyBg: '#f1e8fb',
+      body: '<p class="big">x² + 3x − 4 = ' + T.a('6') + '</p>' +
+        '<p class="big">x² + 3x − 4 − ' + T.a('6') + ' = 0</p>' +
+        '<p class="big">x² + ' + T.d('3') + 'x ' + T.e('− 10') + ' = 0</p>',
+      why: 'Subtract ' + T.a('6') + ' from both sides. −4 − 6 = ' + T.e('−10') + '.',
+      voice: 'Step 1. Subtract 6 from both sides. Negative 4 minus 6 is negative 10. So x squared plus 3x minus 10 equals 0.',
+      work: 'x² + ' + T.d('3') + 'x ' + T.e('− 10') + ' = 0' },
+    { kind: 'step', kicker: 'Step 2', title: 'Factor', num: 2, accent: '#1d4ed8', whyBg: '#e6eeff',
+      body: '<p>Find two numbers that <strong>multiply</strong> to ' + T.e('−10') + ' and <strong>add</strong> to ' + T.d('3') + ':</p>' +
+        '<p class="big">5 × (−2) = ' + T.e('−10') + ' and 5 + (−2) = ' + T.d('3') + '</p>' +
+        '<p class="big">' + T.b('(x + 5)') + T.c('(x − 2)') + ' = 0</p>',
+      why: 'Try factor pairs of 10: 1 and 10, 2 and 5. Only 5 and −2 add to positive ' + T.d('3') + '.',
+      voice: 'Step 2. Find two numbers that multiply to negative 10 and add to 3. Those are 5 and negative 2. So the equation factors as x plus 5, times x minus 2, equals 0.',
+      work: T.b('(x + 5)') + T.c('(x − 2)') + ' = 0' },
+    { kind: 'step', kicker: 'Step 3', title: 'Set each factor to zero', num: 3, accent: '#0f7a3d', whyBg: '#e3f6ea',
+      body: '<p class="big">' + T.b('x + 5') + ' = 0 → x = −5</p>' +
+        '<p class="big">' + T.c('x − 2') + ' = 0 → x = 2</p>' +
+        '<p style="text-align:center">Solution set: {−5, 2}</p>',
+      why: 'If a product is 0, at least one factor is 0. So each factor gives one solution.',
+      voice: 'Step 3. Set each factor to 0. x plus 5 equals 0 gives negative 5. x minus 2 equals 0 gives 2.',
+      work: 'x = −5 or x = 2' },
+    { kind: 'step', kicker: 'Step 4', title: 'Check both answers', num: 4, accent: '#a35a00', whyBg: '#fff1dc',
+      body: '<p class="big">x = −5: 25 − 15 − 4 = ' + T.a('6') + ' ✓</p>' +
+        '<p class="big">x = 2: 4 + 6 − 4 = ' + T.a('6') + ' ✓</p>',
+      why: 'Always check in the <strong>original</strong> equation, the one that equals ' + T.a('6') + '.',
+      voice: 'Step 4. Check. Negative 5: 25 minus 15 minus 4 is 6. And 2: 4 plus 6 minus 4 is 6. Both work.',
+      work: 'both give ' + T.a('6') + ' ✓' },
+    { kind: 'step', kicker: 'Step 5', title: 'Why the other choices are traps', num: 5, accent: '#b42318', whyBg: '#fde8e6',
+      body: '<ul style="margin:.4em 0;padding-left:1.2em;line-height:1.8">' +
+        '<li><strong>A. {−5, 2}</strong> (correct)</li>' +
+        '<li>B. {−2, −1} (added the ' + T.a('6') + ' instead of subtracting: x² + 3x + 2 = 0)</li>' +
+        '<li>C. {2, 7} (factored x² + 3x − 4 = (x + 4)(x − 1) and set each factor equal to ' + T.a('6') + ')</li>' +
+        '<li>D. {5, 10} (factored with the wrong signs, (x − 4)(x + 1), and set each factor equal to ' + T.a('6') + ')</li>' +
+        '</ul>',
+      why: 'C and D skip Step 1. Setting factors equal to ' + T.a('6') + ' does not work, because two numbers can multiply to 6 in many ways.',
+      voice: 'Step 5. The traps. bee added 6 instead of subtracting. see and dee set each factor equal to 6, which does not work. ay is correct.',
+      work: 'traps: factors = ' + T.a('6') },
+    { kind: 'answer', kicker: 'Step 6 (answer)', title: 'The solution set', num: 6, accent: '#0f7a3d', whyBg: '#e3f6ea',
+      body: '<div class="iw-answerbox">Question 12 answer:<div class="iw-forms"><span class="iw-chip iw-chip-ans iw-chip-hi">A. {−5, 2}</span></div></div>',
+      why: 'Get 0 on one side, factor, set each factor to 0, and check in the original.',
+      voice: 'Step 6. The answer is choice A, negative 5 and 2.',
+      work: '<span class="iw-chip iw-chip-ans iw-chip-sm">A. {−5, 2}</span>' }
+  ];
+
+  var CONFIG = {
+    problem: problemHtml, slides: slides, choiceMode: 'single', autoplay: true, muted: false,
+    choices: [
+      { id: 'A', label: '\\(\\{-5,\\ 2\\}\\)', correct: true },
+      { id: 'B', label: '\\(\\{-2,\\ -1\\}\\)', correct: false },
+      { id: 'C', label: '\\(\\{2,\\ 7\\}\\)', correct: false },
+      { id: 'D', label: '\\(\\{5,\\ 10\\}\\)', correct: false }
+    ],
+    buildNotes: '<p>Color roles: ' + T.a('6 on the right') + ', ' + T.d('3 (sum)') + ', ' + T.e('−10 (product)') + ', ' + T.b('(x + 5)') + ', ' + T.c('(x − 2)') + '. Math checked in Python: roots of x² + 3x − 10 are −5 and 2; distractor paths for B, C and D verified.</p>'
+  };
+
+  InteractiveWalkthrough.mount(document.getElementById('iw-app'), CONFIG);
+  /* Typeset the problem pane, choices and build notes once MathJax is ready (needed before the walkthrough opens) */
+  (function ts(tries) {
+    if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+      MathJax.startup.promise.then(function () {
+        return MathJax.typesetPromise([document.getElementById('iw-problem-panel'), document.getElementById('iw-build-notes')]);
+      }).catch(function () {});
+    } else if (tries < 50) { setTimeout(function () { ts(tries + 1); }, 200); }
+  })(0);
+});
+</script>
+</body>
+</html>

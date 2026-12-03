@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="ged-students" content="S001">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GED Ready Math, question 14, rational expression for climbing time, walkthrough</title>
+<link rel="stylesheet" href="interactive-player.css?v=gr1">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script defer src="interactive-player.js?v=gr1"></script>
+</head>
+<body>
+<nav class="gr-topnav" aria-label="GED Ready walkthroughs">
+<a href="ged-ready-math-walkthrough-hub_2026-12-03.html">All 11 Walkthroughs</a>
+<span class="gr-spacer"></span>
+<a href="interactive_2026-12-03_ged-ready-q12-quadratic-solution-set.html">&larr; Prev: Q12</a>
+<a href="interactive_2026-12-03_ged-ready-q15-art-store-earnings-inequality.html">Next: Q15 &rarr;</a>
+</nav>
+<div id="iw-app"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  var T = {};
+  ['a','b','c','d','e','f'].forEach(function (k) {
+    T[k] = function (h) { return '<strong class="iw-term iw-term-' + k + '">' + h + '</strong>'; };
+  });
+  /* HTML stacked fraction with optional term colors on numerator / denominator */
+  function SF(num, den, nc, dc, label) {
+    return '<span class="iw-stack-frac" role="img" aria-label="' + (label || 'fraction') + '">' +
+      '<span class="iw-stack-num' + (nc ? ' iw-term iw-term-' + nc : '') + '">' + num + '</span>' +
+      '<span class="iw-stack-bar" aria-hidden="true"></span>' +
+      '<span class="iw-stack-den' + (dc ? ' iw-term iw-term-' + dc : '') + '">' + den + '</span></span>';
+  }
+
+  var TITLE_SHORT = 'rational expression for climbing time';
+  /* Colors: b blue = first part (1,000 feet, rate x), c green = second part (5,000 feet), a purple = second rate 2x - 10, e amber = hours (time) */
+  var problemHtml =
+    '<div data-verbatim="problem">' +
+    '<p><strong>Question 14</strong></p>' +
+    '<p>A mountaineer climbed ' + T.b('1,000 feet') + ' at a rate of ' + T.b('\\(x\\) feet per hour') + '. He climbed an additional ' + T.c('5,000 feet') + ' at a different rate. This rate was ' + T.a('10 feet per hour less than') + ' ' + T.a('twice the first rate') + '. Which expression represents the number of ' + T.e('hours') + ' the mountaineer climbed?</p>' +
+    '</div>';
+
+  var slides = [
+    { kind: 'title', kicker: 'Interactive walkthrough', title: 'GED Ready Math, question 14, rational expression for climbing time, walkthrough', accent: '#1a1a2e', whyBg: '#ececf3',
+      body: '<div class="iw-goal"><strong>The big idea:</strong> ' + T.e('time') + ' = distance ÷ rate. Find the time for each part of the climb, then add the two times.</div>',
+      why: 'When a trip has two parts at two different speeds, each part gets its own time. You add times, never rates.',
+      voice: 'GED Ready question 14. Time equals distance divided by rate. Find the time for each part of the climb, then add the two times. Tap Next after each step.' },
+    { kind: 'step', kicker: 'Step 1', title: 'What is it asking?', num: 1, accent: '#a35a00', whyBg: '#fff1dc',
+      body: '<p>The total number of ' + T.e('hours') + ', written as an expression with \\(x\\) in it.</p>' +
+        '<p class="big">' + T.e('total time') + ' = ' + T.e('time for part 1') + ' + ' + T.e('time for part 2') + '</p>',
+      why: 'Distance = rate × time, so time = distance ÷ rate. If you climb 600 feet at 200 feet per hour, it takes 600 ÷ 200 = 3 hours.',
+      voice: 'Step 1. It wants the total hours. Total time is the time for part 1 plus the time for part 2.',
+      work: T.e('time') + ' = distance ÷ rate' },
+    { kind: 'step', kicker: 'Step 2', title: 'Part 1', num: 2, accent: '#1d4ed8', whyBg: '#e6eeff',
+      body: '<p>Distance ' + T.b('1,000 feet') + ', rate ' + T.b('\\(x\\) feet per hour') + ':</p>' +
+        '<p class="big">' + T.e('time 1') + ' = ' + SF('1,000', 'x', 'b', 'b', '1,000 over x') + '</p>',
+      why: 'Distance goes on top, rate goes on the bottom.',
+      voice: 'Step 2. Part 1. 1 thousand feet at x feet per hour takes 1 thousand over x hours.',
+      work: T.e('time 1') + ' = ' + SF('1,000', 'x', 'b', 'b', '1,000 over x') },
+    { kind: 'step', kicker: 'Step 3', title: 'Translate the second rate', num: 3, accent: '#7a3fb3', whyBg: '#f1e8fb',
+      body: '<p>' + T.a('"twice the first rate"') + ' → 2x</p>' +
+        '<p>' + T.a('"10 feet per hour less than"') + ' that → subtract 10</p>' +
+        '<p class="big">second rate = ' + T.a('2x − 10') + '</p>',
+      why: '"10 less than twice x" means start with 2x, then take away 10. The 10 comes off the rate, so it belongs with the 2x.',
+      voice: 'Step 3. Twice the first rate is 2x. 10 feet per hour less than that is 2x minus 10.',
+      work: 'rate 2 = ' + T.a('2x − 10') },
+    { kind: 'step', kicker: 'Step 4', title: 'Part 2', num: 4, accent: '#0f7a3d', whyBg: '#e3f6ea',
+      body: '<p>Distance ' + T.c('5,000 feet') + ', rate ' + T.a('2x − 10') + ':</p>' +
+        '<p class="big">' + T.e('time 2') + ' = ' + SF('5,000', '2x − 10', 'c', 'a', '5,000 over 2x minus 10') + '</p>',
+      why: 'The whole rate ' + T.a('2x − 10') + ' goes in the denominator, not just the 2x.',
+      voice: 'Step 4. Part 2. 5 thousand feet at 2x minus 10 feet per hour takes 5 thousand over the quantity 2x minus 10 hours.',
+      work: T.e('time 2') + ' = ' + SF('5,000', '2x − 10', 'c', 'a', '5,000 over 2x minus 10') },
+    { kind: 'step', kicker: 'Step 5', title: 'Add the two times', num: 5, accent: '#a35a00', whyBg: '#fff1dc',
+      body: '<div class="iw-frac-work-col">' +
+        '<span>' + SF('1,000', 'x', 'b', 'b', '1,000 over x') + '</span><span class="iw-frac-op">+</span><span>' + SF('5,000', '2x − 10', 'c', 'a', '5,000 over 2x minus 10') + '</span>' +
+        '</div><p style="text-align:center">This is choice <strong>C</strong>.</p>',
+      why: 'You cannot add fractions with different denominators by adding tops and bottoms. Leaving it as a sum is exactly what choice C shows.',
+      voice: 'Step 5. Add the two times: 1 thousand over x, plus 5 thousand over 2x minus 10. That is choice see.',
+      work: T.e('total') + ' = ' + SF('1,000', 'x', 'b', 'b', '1,000 over x') + ' + ' + SF('5,000', '2x − 10', 'c', 'a', '5,000 over 2x minus 10') },
+    { kind: 'step', kicker: 'Step 6', title: 'Why the other choices are traps', num: 6, accent: '#b42318', whyBg: '#fde8e6',
+      body: '<ul style="margin:.4em 0;padding-left:1.2em;line-height:1.9">' +
+        '<li>A. \\(\\frac{6{,}000}{3x - 10}\\) (added the distances and added the rates; rates for different parts cannot be added)</li>' +
+        '<li>B. \\(6{,}000(3x - 10)\\) (multiplied distance by rate, which is not time)</li>' +
+        '<li><strong>C.</strong> (correct: each part\'s distance ÷ its own rate, then add)</li>' +
+        '<li>D. \\(\\frac{1{,}000}{x} + \\frac{5{,}000}{2x} - 10\\) (the 10 was taken off the hours instead of the rate)</li>' +
+        '</ul>',
+      why: 'A looks neat but is wrong: the climber spends different amounts of time at each rate, so you cannot just combine the rates.',
+      voice: 'Step 6. The traps. ay added the distances and the rates, which you cannot do. bee multiplied instead of dividing. dee subtracted 10 hours instead of 10 feet per hour. see is correct.',
+      work: 'traps: adding rates, ' + T.a('10') + ' in wrong place' },
+    { kind: 'answer', kicker: 'Step 7 (check and answer)', title: 'Does it make sense?', num: 7, accent: '#0f7a3d', whyBg: '#e3f6ea',
+      body: '<p>Try \\(x = 100\\): part 1 takes \\(\\frac{1{,}000}{100} = 10\\) hours; the second rate is 190, so part 2 takes \\(\\frac{5{,}000}{190} \\approx 26.3\\) hours. Total ≈ 36.3 hours. Choice A would give only about 20.7 hours, which is too short.</p>' +
+        '<div class="iw-answerbox">Question 14 answer:<div class="iw-forms"><span class="iw-chip iw-chip-ans iw-chip-hi">C. \\(\\frac{1{,}000}{x} + \\frac{5{,}000}{2x - 10}\\)</span></div></div>',
+      why: 'Plugging in a friendly number turns the expressions into real times you can compare.',
+      voice: 'Step 7. Try x equals 100. Part 1 takes 10 hours, part 2 takes about 26.3 hours, about 36.3 hours in all. The answer is see.',
+      work: '<span class="iw-chip iw-chip-ans iw-chip-sm">C</span>' }
+  ];
+
+  var CONFIG = {
+    problem: problemHtml, slides: slides, choiceMode: 'single', autoplay: true, muted: false,
+    choices: [
+      { id: 'A', label: '\\(\\dfrac{6{,}000}{3x - 10}\\)', correct: false },
+      { id: 'B', label: '\\(6{,}000(3x - 10)\\)', correct: false },
+      { id: 'C', label: '\\(\\dfrac{1{,}000}{x} + \\dfrac{5{,}000}{2x - 10}\\)', correct: true },
+      { id: 'D', label: '\\(\\dfrac{1{,}000}{x} + \\dfrac{5{,}000}{2x} - 10\\)', correct: false }
+    ],
+    buildNotes: '<p>Color roles: ' + T.b('part 1: 1,000 feet at x') + ', ' + T.c('part 2: 5,000 feet') + ', ' + T.a('second rate 2x − 10') + ', ' + T.e('hours (time)') + '. Adding two fractions is shown top to bottom. Math checked in Python with x = 100: C ≈ 36.3, A ≈ 20.7, D = 25.</p>'
+  };
+
+  InteractiveWalkthrough.mount(document.getElementById('iw-app'), CONFIG);
+  /* Typeset the problem pane, choices and build notes once MathJax is ready (needed before the walkthrough opens) */
+  (function ts(tries) {
+    if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+      MathJax.startup.promise.then(function () {
+        return MathJax.typesetPromise([document.getElementById('iw-problem-panel'), document.getElementById('iw-build-notes')]);
+      }).catch(function () {});
+    } else if (tries < 50) { setTimeout(function () { ts(tries + 1); }, 200); }
+  })(0);
+});
+</script>
+</body>
+</html>

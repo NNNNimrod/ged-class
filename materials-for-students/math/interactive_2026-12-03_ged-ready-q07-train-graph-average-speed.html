@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="ged-students" content="S001">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GED Ready Math, question 7, average speed from a graph, walkthrough</title>
+<link rel="stylesheet" href="interactive-player.css?v=gr1">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script defer src="interactive-player.js?v=gr1"></script>
+</head>
+<body>
+<nav class="gr-topnav" aria-label="GED Ready walkthroughs">
+<a href="ged-ready-math-walkthrough-hub_2026-12-03.html">All 11 Walkthroughs</a>
+<span class="gr-spacer"></span>
+<a href="interactive_2026-12-03_ged-ready-q03-budget-inequality.html">&larr; Prev: Q3</a>
+<a href="interactive_2026-12-03_ged-ready-q08-graph-linear-equation.html">Next: Q8 &rarr;</a>
+</nav>
+<div id="iw-app"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  var T = {};
+  ['a','b','c','d','e','f'].forEach(function (k) {
+    T[k] = function (h) { return '<strong class="iw-term iw-term-' + k + '">' + h + '</strong>'; };
+  });
+  /* HTML stacked fraction with optional term colors on numerator / denominator */
+  function SF(num, den, nc, dc, label) {
+    return '<span class="iw-stack-frac" role="img" aria-label="' + (label || 'fraction') + '">' +
+      '<span class="iw-stack-num' + (nc ? ' iw-term iw-term-' + nc : '') + '">' + num + '</span>' +
+      '<span class="iw-stack-bar" aria-hidden="true"></span>' +
+      '<span class="iw-stack-den' + (dc ? ' iw-term iw-term-' + dc : '') + '">' + den + '</span></span>';
+  }
+
+  var TITLE_SHORT = 'average speed from a graph';
+  /* Colors: a purple = average speed, b blue = time (30 to 40 minutes, 10 minutes), d teal = distance (15 miles), f red = points (30, 15) and (40, 0), c green = answer 1.5, e amber = miles per minute */
+  var problemHtml =
+    '<div data-verbatim="problem">' +
+    '<p><strong>Question 7</strong></p>' +
+    '<p>A transit company operates commuter trains to help people get to the city each day. Each train travels on a straight route to and from the farthest station, stopping at other stations along the route.</p>' +
+    '<p>The graph shows the ' + T.d('distance') + ' \\(y\\) miles the train is from the station after ' + T.b('\\(x\\) minutes') + '.</p>' +
+    "<svg class=\"gr-fig\" viewBox=\"0 0 320 300\" width=\"300\" role=\"img\" aria-label=\"Line graph titled Commuter Train Distance. Time in minutes from 0 to 80 on the x axis, distance from the station in miles from 0 to 30 on the y axis. Points at (0,0), (10,15), (20,20), (30,15), (40,0), (50,15), (60,20), (70,15), (80,0).\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"300\" fill=\"#fff\"/><text x=\"180.0\" y=\"18\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#1a1a2e\">Commuter Train Distance</text><line x1=\"52.0\" y1=\"30\" x2=\"52.0\" y2=\"242\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"52.0\" y=\"257\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1a1a2e\">0</text><line x1=\"80.4\" y1=\"30\" x2=\"80.4\" y2=\"242\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"80.4\" y=\"257\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1a1a2e\">10</text><line x1=\"108.9\" y1=\"30\" x2=\"108.9\" y2=\"242\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"108.9\" y=\"257\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1a1a2e\">20</text><line x1=\"137.3\" y1=\"30\" x2=\"137.3\" y2=\"242\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"137.3\" y=\"257\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1a1a2e\">30</text><line x1=\"165.8\" y1=\"30\" x2=\"165.8\" y2=\"242\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"165.8\" y=\"257\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1a1a2e\">40</text><line x1=\"194.2\" y1=\"30\" x2=\"194.2\" y2=\"242\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"194.2\" y=\"257\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1a1a2e\">50</text><line x1=\"222.7\" y1=\"30\" x2=\"222.7\" y2=\"242\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"222.7\" y=\"257\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1a1a2e\">60</text><line x1=\"251.1\" y1=\"30\" x2=\"251.1\" y2=\"242\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"251.1\" y=\"257\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1a1a2e\">70</text><line x1=\"279.6\" y1=\"30\" x2=\"279.6\" y2=\"242\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"279.6\" y=\"257\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1a1a2e\">80</text><line x1=\"308.0\" y1=\"30\" x2=\"308.0\" y2=\"242\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><line x1=\"52\" y1=\"242.0\" x2=\"308\" y2=\"242.0\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><line x1=\"52\" y1=\"211.7\" x2=\"308\" y2=\"211.7\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"46\" y=\"215.2\" text-anchor=\"end\" font-size=\"10\" fill=\"#1a1a2e\">5</text><line x1=\"52\" y1=\"181.4\" x2=\"308\" y2=\"181.4\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"46\" y=\"184.9\" text-anchor=\"end\" font-size=\"10\" fill=\"#1a1a2e\">10</text><line x1=\"52\" y1=\"151.1\" x2=\"308\" y2=\"151.1\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"46\" y=\"154.6\" text-anchor=\"end\" font-size=\"10\" fill=\"#1a1a2e\">15</text><line x1=\"52\" y1=\"120.9\" x2=\"308\" y2=\"120.9\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"46\" y=\"124.4\" text-anchor=\"end\" font-size=\"10\" fill=\"#1a1a2e\">20</text><line x1=\"52\" y1=\"90.6\" x2=\"308\" y2=\"90.6\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"46\" y=\"94.1\" text-anchor=\"end\" font-size=\"10\" fill=\"#1a1a2e\">25</text><line x1=\"52\" y1=\"60.3\" x2=\"308\" y2=\"60.3\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"46\" y=\"63.8\" text-anchor=\"end\" font-size=\"10\" fill=\"#1a1a2e\">30</text><line x1=\"52\" y1=\"30.0\" x2=\"308\" y2=\"30.0\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><line x1=\"52\" y1=\"242\" x2=\"308\" y2=\"242\" stroke=\"#1a1a2e\" stroke-width=\"1.6\"/><line x1=\"52\" y1=\"30\" x2=\"52\" y2=\"242\" stroke=\"#1a1a2e\" stroke-width=\"1.6\"/><text x=\"180.0\" y=\"276\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#1a1a2e\">Time (minutes)</text><text x=\"310\" y=\"257\" text-anchor=\"end\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1a1a2e\">x</text><text transform=\"translate(16 136.0) rotate(-90)\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#1a1a2e\">Distance from the Station (miles)</text><text x=\"52\" y=\"26\" text-anchor=\"middle\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1a1a2e\">y</text><path d=\"M52.0 242.0 C56.7 226.9 71.0 171.3 80.4 151.1 C89.9 131.0 99.4 120.9 108.9 120.9 C118.4 120.9 127.9 131.0 137.3 151.1 C146.8 171.3 156.3 242.0 165.8 242.0 C175.3 242.0 184.7 171.3 194.2 151.1 C203.7 131.0 213.2 120.9 222.7 120.9 C232.1 120.9 241.6 131.0 251.1 151.1 C260.6 171.3 274.8 226.9 279.6 242.0\" fill=\"none\" stroke=\"#1a1a2e\" stroke-width=\"2.2\"/><circle cx=\"52.0\" cy=\"242.0\" r=\"3.6\" fill=\"#1a1a2e\"/><circle cx=\"80.4\" cy=\"151.1\" r=\"3.6\" fill=\"#1a1a2e\"/><circle cx=\"108.9\" cy=\"120.9\" r=\"3.6\" fill=\"#1a1a2e\"/><circle cx=\"137.3\" cy=\"151.1\" r=\"3.6\" fill=\"#1a1a2e\"/><circle cx=\"165.8\" cy=\"242.0\" r=\"3.6\" fill=\"#1a1a2e\"/><circle cx=\"194.2\" cy=\"151.1\" r=\"3.6\" fill=\"#1a1a2e\"/><circle cx=\"222.7\" cy=\"120.9\" r=\"3.6\" fill=\"#1a1a2e\"/><circle cx=\"251.1\" cy=\"151.1\" r=\"3.6\" fill=\"#1a1a2e\"/><circle cx=\"279.6\" cy=\"242.0\" r=\"3.6\" fill=\"#1a1a2e\"/></svg>" +
+    '<p>Type your answer in the box. You may use numbers, a decimal point (.), and/or a negative sign (-) in your answer.</p>' +
+    '<p>Based on the graph, what was the ' + T.a('average speed') + ', in ' + T.e('miles per minute') + ', of the train during the interval of ' + T.b('30 to 40 minutes') + '?</p>' +
+    '</div>';
+
+  var slides = [
+    { kind: 'title', kicker: 'Interactive walkthrough', title: 'GED Ready Math, question 7, average speed from a graph, walkthrough', accent: '#1a1a2e', whyBg: '#ececf3',
+      body: '<div class="iw-goal"><strong>The big idea:</strong> ' + T.a('average speed') + ' = ' + T.d('distance traveled') + ' ÷ ' + T.b('time it took') + '.</div>' +
+        '<p>Read two points off the graph, find how far the train went and how long it took, then divide.</p>',
+      why: 'Speed is always distance divided by time. The units, ' + T.e('miles per minute') + ', tell you the order: miles on top, minutes on the bottom.',
+      voice: 'GED Ready question 7. Average speed equals distance traveled divided by the time it took. Tap Next after each step.' },
+    { kind: 'step', kicker: 'Step 1', title: 'What is it asking?', num: 1, accent: '#7a3fb3', whyBg: '#f1e8fb',
+      body: '<p>The ' + T.a('average speed') + ' in ' + T.e('miles per minute') + ', only between ' + T.b('30 and 40 minutes') + '.</p>',
+      why: '"Per" means "divided by." ' + T.e('Miles per minute') + ' means miles ÷ minutes.',
+      voice: 'Step 1. It wants the average speed in miles per minute, only between 30 and 40 minutes. Per means divided by.',
+      work: 'Find: ' + T.a('speed') + ' in ' + T.e('mi per min') + ', ' + T.b('30 to 40 min') },
+    { kind: 'step', kicker: 'Step 2', title: 'Read the two points', num: 2, accent: '#b42318', whyBg: '#fde8e6',
+      body: "<svg class=\"gr-fig\" viewBox=\"0 0 320 322\" width=\"340\" role=\"img\" aria-label=\"Line graph titled Commuter Train Distance. Time in minutes from 0 to 80 on the x axis, distance from the station in miles from 0 to 30 on the y axis. Points at (0,0), (10,15), (20,20), (30,15), (40,0), (50,15), (60,20), (70,15), (80,0).\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"322\" fill=\"#fff\"/><text x=\"180.0\" y=\"18\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#1a1a2e\">Commuter Train Distance</text><line x1=\"52.0\" y1=\"30\" x2=\"52.0\" y2=\"242\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"52.0\" y=\"257\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1a1a2e\">0</text><line x1=\"80.4\" y1=\"30\" x2=\"80.4\" y2=\"242\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"80.4\" y=\"257\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1a1a2e\">10</text><line x1=\"108.9\" y1=\"30\" x2=\"108.9\" y2=\"242\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"108.9\" y=\"257\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1a1a2e\">20</text><line x1=\"137.3\" y1=\"30\" x2=\"137.3\" y2=\"242\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"137.3\" y=\"257\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1a1a2e\">30</text><line x1=\"165.8\" y1=\"30\" x2=\"165.8\" y2=\"242\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"165.8\" y=\"257\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1a1a2e\">40</text><line x1=\"194.2\" y1=\"30\" x2=\"194.2\" y2=\"242\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"194.2\" y=\"257\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1a1a2e\">50</text><line x1=\"222.7\" y1=\"30\" x2=\"222.7\" y2=\"242\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"222.7\" y=\"257\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1a1a2e\">60</text><line x1=\"251.1\" y1=\"30\" x2=\"251.1\" y2=\"242\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"251.1\" y=\"257\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1a1a2e\">70</text><line x1=\"279.6\" y1=\"30\" x2=\"279.6\" y2=\"242\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"279.6\" y=\"257\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1a1a2e\">80</text><line x1=\"308.0\" y1=\"30\" x2=\"308.0\" y2=\"242\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><line x1=\"52\" y1=\"242.0\" x2=\"308\" y2=\"242.0\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><line x1=\"52\" y1=\"211.7\" x2=\"308\" y2=\"211.7\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"46\" y=\"215.2\" text-anchor=\"end\" font-size=\"10\" fill=\"#1a1a2e\">5</text><line x1=\"52\" y1=\"181.4\" x2=\"308\" y2=\"181.4\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"46\" y=\"184.9\" text-anchor=\"end\" font-size=\"10\" fill=\"#1a1a2e\">10</text><line x1=\"52\" y1=\"151.1\" x2=\"308\" y2=\"151.1\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"46\" y=\"154.6\" text-anchor=\"end\" font-size=\"10\" fill=\"#1a1a2e\">15</text><line x1=\"52\" y1=\"120.9\" x2=\"308\" y2=\"120.9\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"46\" y=\"124.4\" text-anchor=\"end\" font-size=\"10\" fill=\"#1a1a2e\">20</text><line x1=\"52\" y1=\"90.6\" x2=\"308\" y2=\"90.6\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"46\" y=\"94.1\" text-anchor=\"end\" font-size=\"10\" fill=\"#1a1a2e\">25</text><line x1=\"52\" y1=\"60.3\" x2=\"308\" y2=\"60.3\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><text x=\"46\" y=\"63.8\" text-anchor=\"end\" font-size=\"10\" fill=\"#1a1a2e\">30</text><line x1=\"52\" y1=\"30.0\" x2=\"308\" y2=\"30.0\" stroke=\"#d4d4e0\" stroke-width=\"1\"/><line x1=\"52\" y1=\"242\" x2=\"308\" y2=\"242\" stroke=\"#1a1a2e\" stroke-width=\"1.6\"/><line x1=\"52\" y1=\"30\" x2=\"52\" y2=\"242\" stroke=\"#1a1a2e\" stroke-width=\"1.6\"/><text x=\"180.0\" y=\"298\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#1a1a2e\">Time (minutes)</text><text x=\"310\" y=\"257\" text-anchor=\"end\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1a1a2e\">x</text><text transform=\"translate(16 136.0) rotate(-90)\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#1a1a2e\">Distance from the Station (miles)</text><text x=\"52\" y=\"26\" text-anchor=\"middle\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" fill=\"#1a1a2e\">y</text><path d=\"M52.0 242.0 C56.7 226.9 71.0 171.3 80.4 151.1 C89.9 131.0 99.4 120.9 108.9 120.9 C118.4 120.9 127.9 131.0 137.3 151.1 C146.8 171.3 156.3 242.0 165.8 242.0 C175.3 242.0 184.7 171.3 194.2 151.1 C203.7 131.0 213.2 120.9 222.7 120.9 C232.1 120.9 241.6 131.0 251.1 151.1 C260.6 171.3 274.8 226.9 279.6 242.0\" fill=\"none\" stroke=\"#1a1a2e\" stroke-width=\"2.2\"/><line x1=\"137.3\" y1=\"151.1\" x2=\"137.3\" y2=\"242.0\" stroke=\"#0e6e7a\" stroke-width=\"3\" stroke-dasharray=\"5 3\"/><line x1=\"137.3\" y1=\"241.0\" x2=\"165.8\" y2=\"241.0\" stroke=\"#1d4ed8\" stroke-width=\"4\"/><path d=\"M137.3 262 v6 H165.8 v-6\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"151.6\" y=\"282\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#1d4ed8\">10 min</text><text x=\"133.3\" y=\"196.6\" text-anchor=\"end\" font-size=\"11\" font-weight=\"800\" fill=\"#0e6e7a\">15 mi</text><circle cx=\"52.0\" cy=\"242.0\" r=\"3.6\" fill=\"#1a1a2e\"/><circle cx=\"80.4\" cy=\"151.1\" r=\"3.6\" fill=\"#1a1a2e\"/><circle cx=\"108.9\" cy=\"120.9\" r=\"3.6\" fill=\"#1a1a2e\"/><circle cx=\"137.3\" cy=\"151.1\" r=\"5\" fill=\"#b42318\"/><circle cx=\"165.8\" cy=\"242.0\" r=\"5\" fill=\"#b42318\"/><circle cx=\"194.2\" cy=\"151.1\" r=\"3.6\" fill=\"#1a1a2e\"/><circle cx=\"222.7\" cy=\"120.9\" r=\"3.6\" fill=\"#1a1a2e\"/><circle cx=\"251.1\" cy=\"151.1\" r=\"3.6\" fill=\"#1a1a2e\"/><circle cx=\"279.6\" cy=\"242.0\" r=\"3.6\" fill=\"#1a1a2e\"/><text x=\"143.3\" y=\"145.1\" font-size=\"10\" font-weight=\"800\" fill=\"#b42318\">(30, 15)</text></svg>" +
+        '<p style="text-align:center">At ' + T.b('30 minutes') + ': ' + T.f('(30, 15)') + ', the train is ' + T.d('15 miles') + ' from the station.</p>' +
+        '<p style="text-align:center">At ' + T.b('40 minutes') + ': ' + T.f('(40, 0)') + ', the train is back at the station, ' + T.d('0 miles') + '.</p>',
+      why: 'Find 30 on the time axis, go straight up to the curve, then look left to read the distance. Do the same for 40.',
+      voice: 'Step 2. Read the two points. At 30 minutes the train is 15 miles from the station. At 40 minutes it is back at the station, 0 miles away.',
+      work: T.f('(30, 15)') + ' and ' + T.f('(40, 0)') },
+    { kind: 'step', kicker: 'Step 3', title: 'Distance and time for the interval', num: 3, accent: '#0e6e7a', whyBg: '#e0f4f6',
+      body: '<p class="big">' + T.d('distance') + ' = 15 − 0 = ' + T.d('15 miles') + '</p>' +
+        '<p class="big">' + T.b('time') + ' = 40 − 30 = ' + T.b('10 minutes') + '</p>',
+      why: 'The train went from 15 miles out back to 0, so it traveled ' + T.d('15 miles') + '. Speed is never negative, so use the size of the change.',
+      voice: 'Step 3. The distance traveled is 15 minus 0, which is 15 miles. The time is 40 minus 30, which is 10 minutes.',
+      work: T.d('15 mi') + ', ' + T.b('10 min') },
+    { kind: 'step', kicker: 'Step 4', title: 'Divide distance by time', num: 4, accent: '#a35a00', whyBg: '#fff1dc',
+      body: '<div class="iw-frac-work-row"><span>' + T.a('speed') + ' =</span>' + SF('15 miles', '10 minutes', 'd', 'b', '15 miles over 10 minutes') + '<span class="iw-frac-eq">=</span>' + T.c('1.5') + '<span>' + T.e('miles per minute') + '</span></div>',
+      why: 'Do not stop at 15. That is the distance, not the speed. You still have to divide by the ' + T.b('10 minutes') + '.',
+      voice: 'Step 4. Divide. 15 miles divided by 10 minutes is 1.5 miles per minute.',
+      work: T.d('15') + ' ÷ ' + T.b('10') + ' = ' + T.c('1.5') },
+    { kind: 'step', kicker: 'Step 5', title: 'Common slips', num: 5, accent: '#1d4ed8', whyBg: '#e6eeff',
+      body: '<ul style="margin:.4em 0;padding-left:1.2em;line-height:1.8">' +
+        '<li>15 (that is the ' + T.d('distance') + ', you still need to divide by the time)</li>' +
+        '<li>−1.5 (that is the slope; speed is the size, so it is positive)</li>' +
+        '<li>0.67 (time ÷ distance is upside down: it should be miles on top)</li>' +
+        '</ul>',
+      why: 'Check your units: ' + T.e('miles per minute') + ' means miles ÷ minutes. That fixes the order every time.',
+      voice: 'Step 5. Common slips. 15 is the distance, not the speed. Negative 1.5 is the slope, but speed is positive. And dividing time by distance is upside down.',
+      work: 'not 15, not −1.5' },
+    { kind: 'answer', kicker: 'Step 6 (check and answer)', title: 'Does it make sense?', num: 6, accent: '#0f7a3d', whyBg: '#e3f6ea',
+      body: '<p>At ' + T.c('1.5') + ' miles each minute, 10 minutes covers 1.5 × 10 = ' + T.d('15 miles') + '. That matches the graph.</p>' +
+        '<div class="iw-answerbox">Question 7 answer:<div class="iw-forms"><span class="iw-chip iw-chip-ans iw-chip-hi">' + T.c('1.5') + ' ' + T.e('miles per minute') + '</span></div></div>',
+      why: 'Multiply speed × time to get back the distance. If it matches the graph, your speed is right.',
+      voice: 'Step 6. Check. 1.5 miles each minute for 10 minutes is 15 miles. That matches the graph. The answer is 1.5.',
+      work: '<span class="iw-chip iw-chip-ans iw-chip-sm">' + T.c('1.5') + '</span>' }
+  ];
+
+  var CONFIG = {
+    problem: problemHtml, slides: slides, choiceMode: 'numeric', numericAnswer: '1.5', numericUnit: 'miles per minute',
+    autoplay: true, muted: false,
+    buildNotes: '<p>Color roles: ' + T.a('average speed') + ', ' + T.d('distance 15 miles') + ', ' + T.b('time 10 minutes') + ', ' + T.f('points') + ', ' + T.e('miles per minute') + ', ' + T.c('answer 1.5') + '. Typed answer uses the numeric try-first box (exact value 1.5, also accepts 1.50). Graph is an original SVG drawing. Math checked in Python: (15 − 0) ÷ (40 − 30) = 1.5.</p>'
+  };
+
+  InteractiveWalkthrough.mount(document.getElementById('iw-app'), CONFIG);
+  /* Typeset the problem pane, choices and build notes once MathJax is ready (needed before the walkthrough opens) */
+  (function ts(tries) {
+    if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+      MathJax.startup.promise.then(function () {
+        return MathJax.typesetPromise([document.getElementById('iw-problem-panel'), document.getElementById('iw-build-notes')]);
+      }).catch(function () {});
+    } else if (tries < 50) { setTimeout(function () { ts(tries + 1); }, 200); }
+  })(0);
+});
+</script>
+</body>
+</html>

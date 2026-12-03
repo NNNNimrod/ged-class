@@ -9,6 +9,9 @@
  *   slides: array of slide objects
  *   choices: optional [{id, label, correct}] — choose-first gate (MC or FIB chips)
  *   choiceMode: 'single' (default) | 'multi' — multi = pick all correct chips then Check
+ *             | 'numeric' — typed fill-in-the-blank box + Check (uses numericAnswer)
+ *   numericAnswer: for choiceMode 'numeric', the exact correct value as a string (e.g. '1.5')
+ *   numericUnit: optional short unit label shown after the box (e.g. 'miles per minute')
  *   buildNotes: HTML/string shown in Build notes below nav (not in Why it works)
  *   requireChoice: if true (default when choices present), gate until Show walkthrough
  *
@@ -157,10 +160,13 @@
     this.problemHtml = resolveProblem(config || {});
     this.choices = (config && config.choices) || [];
     this.choiceMode = (config && config.choiceMode) || 'single';
+    this.numericAnswer = config && config.numericAnswer != null ? String(config.numericAnswer) : null;
+    this.numericUnit = (config && config.numericUnit) || '';
+    this._isNumeric = this.choiceMode === 'numeric' && this.numericAnswer != null;
     this.buildNotes = (config && config.buildNotes) || '';
     this.requireChoice = config && config.requireChoice != null
       ? !!config.requireChoice
-      : this.choices.length > 0;
+      : (this.choices.length > 0 || this._isNumeric);
     this.i = 0;
     this.autoplay = config.autoplay !== false;
     this.muted = !!config.muted;
@@ -277,9 +283,70 @@
     });
   };
 
+  InteractiveWalkthrough.prototype._hasTryFirst = function () {
+    return this.choices.length > 0 || !!this._isNumeric;
+  };
+
+  /** Parse a typed GED answer: digits, one decimal point, optional leading minus. */
+  function parseNumericEntry(str) {
+    var t = String(str == null ? '' : str).replace(/\s+/g, '').replace(/^\u2212/, '-');
+    if (!/^-?(\d+\.?\d*|\.\d+)$/.test(t)) return null;
+    var v = parseFloat(t);
+    return isNaN(v) ? null : v;
+  }
+
+  InteractiveWalkthrough.prototype._renderNumeric = function () {
+    var self = this;
+    this.choiceMount.hidden = false;
+    var prompt = el('p', { className: 'iw-choice-prompt', text: 'Try first: type your answer in the box, then Check.' });
+    this.numInput = el('input', {
+      type: 'text', id: 'iw-num-input', className: 'iw-num-input',
+      inputmode: 'decimal', autocomplete: 'off', spellcheck: 'false',
+      'aria-label': 'Your answer' + (this.numericUnit ? ' in ' + this.numericUnit : ''),
+      placeholder: 'Your answer'
+    });
+    this.numInput.addEventListener('input', function () {
+      if (self._checked) return;
+      self.gateFeedback.innerHTML = '';
+      self.gateFeedback.className = '';
+    });
+    this.numInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); self._checkAnswers(); }
+    });
+    this.numMark = el('span', { className: 'iw-num-mark', 'aria-hidden': 'true' });
+    var row = el('div', { className: 'iw-num-row' }, [
+      this.numInput,
+      this.numericUnit ? el('span', { className: 'iw-num-unit', text: this.numericUnit }) : null,
+      this.numMark
+    ]);
+    this.numReveal = el('div', { className: 'iw-num-reveal', hidden: 'hidden' });
+    this.choiceMount.appendChild(prompt);
+    this.choiceMount.appendChild(row);
+    this.choiceMount.appendChild(this.numReveal);
+    this.btnCheck = el('button', {
+      type: 'button', className: 'iw-pill iw-pill-check', text: 'Check',
+      onclick: function () { self._checkAnswers(); }
+    });
+    this.choiceMount.appendChild(this.btnCheck);
+  };
+
+  /** After Check (numeric): mark the box right or wrong and show the correct value (like a missed chip). */
+  InteractiveWalkthrough.prototype._applyNumericMarks = function (ok) {
+    if (!this.numInput) return;
+    this.numInput.disabled = true;
+    this.numInput.classList.add(ok ? 'iw-num-right' : 'iw-num-wrong');
+    this.numMark.textContent = ok ? '✓' : '✗';
+    this.numMark.className = 'iw-num-mark ' + (ok ? 'iw-inline-ok' : 'iw-inline-bad');
+    this.numReveal.hidden = false;
+    this.numReveal.innerHTML = ok
+      ? '<span class="iw-inline-ok">✓ correct:</span> <strong>' + this.numericAnswer + '</strong>' + (this.numericUnit ? ' ' + this.numericUnit : '')
+      : '<span class="iw-inline-ok">✓ correct answer:</span> <strong>' + this.numericAnswer + '</strong>' + (this.numericUnit ? ' ' + this.numericUnit : '');
+  };
+
   InteractiveWalkthrough.prototype._renderChoices = function () {
     var self = this;
     this.choiceMount.innerHTML = '';
+    if (this._isNumeric) { this._renderNumeric(); return; }
     if (!this.choices.length) {
       this.choiceMount.hidden = true;
       return;
@@ -341,6 +408,27 @@
 
   InteractiveWalkthrough.prototype._checkAnswers = function () {
     if (this.gateState === 'open' || this._checked) return;
+    if (this._isNumeric) {
+      var raw = this.numInput ? this.numInput.value.trim() : '';
+      if (!raw) {
+        this.gateFeedback.className = 'iw-gate-msg iw-gate-hint';
+        this.gateFeedback.textContent = 'Type your answer in the box, then Check.';
+        return;
+      }
+      var v = parseNumericEntry(raw);
+      if (v === null) {
+        this.gateFeedback.className = 'iw-gate-msg iw-gate-hint';
+        this.gateFeedback.textContent = 'Use numbers, a decimal point (.), and/or a negative sign (-) only.';
+        return;
+      }
+      var target = parseFloat(this.numericAnswer);
+      var good = Math.abs(v - target) < 1e-9;
+      this._checked = true;
+      if (this.btnCheck) this.btnCheck.disabled = true;
+      this._applyNumericMarks(good);
+      if (good) this._setCorrect(); else this._setWrong();
+      return;
+    }
     var ok = true;
     var any = false;
     for (var i = 0; i < this.choices.length; i++) {
@@ -442,6 +530,13 @@
 
   InteractiveWalkthrough.prototype._setWrong = function () {
     this.gateState = 'wrong';
+    if (this._isNumeric) {
+      this.gateFeedback.className = 'iw-gate-msg iw-gate-wrong';
+      this.gateFeedback.innerHTML =
+        '<strong>Not quite.</strong> Your entry is marked <span class="iw-inline-bad">✗</span> and the correct value is shown under the box. ' +
+        'Tap <em>Show walkthrough</em> when you want the steps.';
+      return;
+    }
     this._syncChoiceButtons(); // applies per-chip reveal when _checked
     this.gateFeedback.className = 'iw-gate-msg iw-gate-wrong';
     this.gateFeedback.innerHTML =
@@ -456,7 +551,7 @@
   InteractiveWalkthrough.prototype._setCorrect = function () {
     var self = this;
     this.gateState = 'correct';
-    this._syncChoiceButtons(); // applies per-chip reveal when _checked
+    if (!this._isNumeric) this._syncChoiceButtons(); // applies per-chip reveal when _checked
     this.gateFeedback.className = 'iw-gate-msg iw-gate-correct';
     this.gateFeedback.innerHTML = '';
     this.gateFeedback.appendChild(el('p', {
@@ -498,7 +593,7 @@
     this.speaking.hidden = !open;
     this.btnShowWalk.hidden = open;
     // Collapse try-first choices + gate feedback once walkthrough is open (more room for Work so far)
-    if (this.choiceMount) this.choiceMount.hidden = open || !this.choices.length;
+    if (this.choiceMount) this.choiceMount.hidden = open || !this._hasTryFirst();
     if (this.gateFeedback) this.gateFeedback.hidden = open;
     if (this.btnCheck) this.btnCheck.hidden = open;
     this.progress.textContent = open

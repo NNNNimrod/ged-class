@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="ged-students" content="S001">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GED Ready Math, question 15, art store weekly earnings inequality, walkthrough</title>
+<link rel="stylesheet" href="interactive-player.css?v=gr1">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script defer src="interactive-player.js?v=gr1"></script>
+</head>
+<body>
+<nav class="gr-topnav" aria-label="GED Ready walkthroughs">
+<a href="ged-ready-math-walkthrough-hub_2026-12-03.html">All 11 Walkthroughs</a>
+<span class="gr-spacer"></span>
+<a href="interactive_2026-12-03_ged-ready-q14-rational-expression-climbing-time.html">&larr; Prev: Q14</a>
+<a href="interactive_2026-12-03_ged-ready-q16-art-store-rent-per-square-foot.html">Next: Q16 &rarr;</a>
+</nav>
+<div id="iw-app"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  var T = {};
+  ['a','b','c','d','e','f'].forEach(function (k) {
+    T[k] = function (h) { return '<strong class="iw-term iw-term-' + k + '">' + h + '</strong>'; };
+  });
+  /* HTML stacked fraction with optional term colors on numerator / denominator */
+  function SF(num, den, nc, dc, label) {
+    return '<span class="iw-stack-frac" role="img" aria-label="' + (label || 'fraction') + '">' +
+      '<span class="iw-stack-num' + (nc ? ' iw-term iw-term-' + nc : '') + '">' + num + '</span>' +
+      '<span class="iw-stack-bar" aria-hidden="true"></span>' +
+      '<span class="iw-stack-den' + (dc ? ' iw-term iw-term-' + dc : '') + '">' + den + '</span></span>';
+  }
+
+  var TITLE_SHORT = 'art store weekly earnings inequality';
+  /* Colors: b blue = $8.00 per hour, d teal = 35 hours, e amber = 8% commission (0.08), c green = x weekly sales, a purple = more than $400 */
+  var problemHtml =
+    '<div data-verbatim="problem">' +
+    '<p><strong>Question 15</strong></p>' +
+    '<p>Anne owns an art supply store. Anne is analyzing the store\'s expenses and income because she wants to increase the store\'s profits. The expenses include renting 1,250 square feet of space for $13,750 per month. The store has only one employee, who is paid ' + T.b('$8.00 per hour') + ' plus ' + T.e('8% commission') + '. Much of the store\'s income comes from the sales of blank painting canvases and frames. The table shows the prices of the canvases and frames sold at the store.</p>' +
+    '<table class="gr-table"><caption>Art Store Prices</caption>' +
+    '<thead><tr><th>Dimensions (inches)</th><th>Canvas Price</th><th>Frame Price</th></tr></thead><tbody>' +
+    '<tr><td>8 by 10</td><td>$6.43</td><td>$25.48</td></tr>' +
+    '<tr><td>16 by 20</td><td>$11.65</td><td>$49.48</td></tr>' +
+    '<tr><td>18 by 24</td><td>$18.47</td><td>$61.98</td></tr>' +
+    '<tr><td>24 by 36</td><td>$22.80</td><td>$89.98</td></tr>' +
+    '</tbody></table>' +
+    '<p>The store employee works ' + T.d('35 hours') + ' per week. Which inequality can be used to find the dollar value, ' + T.c('\\(x\\)') + ', of weekly sales that the employee must make to earn ' + T.a('more than $400') + ' per week?</p>' +
+    '</div>';
+
+  var slides = [
+    { kind: 'title', kicker: 'Interactive walkthrough', title: 'GED Ready Math, question 15, art store weekly earnings inequality, walkthrough', accent: '#1a1a2e', whyBg: '#ececf3',
+      body: '<div class="iw-goal"><strong>The big idea:</strong> weekly pay = ' + T.b('hourly pay') + ' + ' + T.e('commission') + '. Then compare that pay to ' + T.a('$400') + '.</div>' +
+        '<p>The price table is extra information for this question. You do not need it here.</p>',
+      why: 'GED scenario questions often share one story across several questions. Use only the facts this question needs.',
+      voice: 'GED Ready question 15. Weekly pay is hourly pay plus commission. Then compare that pay to 400 dollars. The price table is not needed for this question. Tap Next after each step.' },
+    { kind: 'step', kicker: 'Step 1', title: 'Hourly pay for the week', num: 1, accent: '#1d4ed8', whyBg: '#e6eeff',
+      body: '<p class="big">' + T.d('35') + ' hours × ' + T.b('$8') + ' per hour = ' + T.d('35') + '(' + T.b('8') + ') = $280</p>',
+      why: 'The ' + T.b('$8.00 per hour') + ' is paid for each of the ' + T.d('35 hours') + ', so multiply.',
+      voice: 'Step 1. Hourly pay. 35 hours times 8 dollars an hour is 280 dollars.',
+      work: T.d('35') + '(' + T.b('8') + ') = 280' },
+    { kind: 'step', kicker: 'Step 2', title: 'Commission on sales', num: 2, accent: '#a35a00', whyBg: '#fff1dc',
+      body: '<p class="big">' + T.e('8%') + ' of ' + T.c('x') + ' = ' + T.e('0.08') + T.c('x') + '</p>',
+      why: 'Commission is a percent of sales. Change ' + T.e('8%') + ' to a decimal by moving the point two places left: 8% = ' + T.e('0.08') + '.',
+      voice: 'Step 2. Commission is 8 percent of the sales x. As a decimal, that is 0.08 times x.',
+      work: T.e('0.08') + T.c('x') },
+    { kind: 'step', kicker: 'Step 3', title: 'Weekly pay and the inequality sign', num: 3, accent: '#7a3fb3', whyBg: '#f1e8fb',
+      body: '<p class="big">weekly pay = ' + T.d('35') + '(' + T.b('8') + ') + ' + T.e('0.08') + T.c('x') + '</p>' +
+        '<p style="text-align:center">' + T.a('"more than $400"') + ' → <strong>&gt; 400</strong></p>' +
+        '<p class="big">' + T.d('35') + '(' + T.b('8') + ') + ' + T.e('0.08') + T.c('x') + ' ' + T.a('&gt; 400') + '</p>',
+      why: '"More than" means greater than, so the sign is &gt;. The open side of the sign faces the bigger amount, the pay.',
+      voice: 'Step 3. Weekly pay is 35 times 8, plus 0.08 times x. More than 400 means greater than. So 35 times 8 plus 0.08 times x is greater than 400.',
+      work: T.d('35') + '(' + T.b('8') + ') + ' + T.e('0.08') + T.c('x') + ' ' + T.a('&gt; 400') },
+    { kind: 'step', kicker: 'Step 4', title: 'Why the other choices are traps', num: 4, accent: '#b42318', whyBg: '#fde8e6',
+      body: '<ul style="margin:.4em 0;padding-left:1.2em;line-height:1.8">' +
+        '<li>A. 35(8) + 0.08x &lt; 400 (sign backward: that is less than $400)</li>' +
+        '<li><strong>B. 35(8) + 0.08x &gt; 400</strong> (correct)</li>' +
+        '<li>C. 35(0.08) + 8x &lt; 400 (swapped the hourly pay and the commission, and the sign is backward)</li>' +
+        '<li>D. 35(0.08) + 8x &gt; 400 (swapped the hourly pay and the commission)</li>' +
+        '</ul>',
+      why: 'The ' + T.b('$8') + ' goes with the ' + T.d('hours') + '. The ' + T.e('0.08') + ' goes with the ' + T.c('sales x') + '.',
+      voice: 'Step 4. The traps. ay has the sign backward. see and dee swapped the hourly pay and the commission. bee is correct.',
+      work: T.b('8') + ' with hours, ' + T.e('0.08') + ' with ' + T.c('x') },
+    { kind: 'answer', kicker: 'Step 5 (check and answer)', title: 'Does it make sense?', num: 5, accent: '#0f7a3d', whyBg: '#e3f6ea',
+      body: '<p>Solve it: 280 + ' + T.e('0.08') + T.c('x') + ' &gt; 400 → ' + T.e('0.08') + T.c('x') + ' &gt; 120 → ' + T.c('x') + ' &gt; $1,500 in sales. That is a reasonable week for a store.</p>' +
+        '<div class="iw-answerbox">Question 15 answer:<div class="iw-forms"><span class="iw-chip iw-chip-ans iw-chip-hi">B. 35(8) + 0.08x &gt; 400</span></div></div>',
+      why: 'Solving the inequality and checking that the number is realistic is a good way to catch a swapped setup.',
+      voice: 'Step 5. Solving it, the employee needs more than 1 thousand 500 dollars in sales. The answer is bee.',
+      work: '<span class="iw-chip iw-chip-ans iw-chip-sm">B</span>' }
+  ];
+
+  var CONFIG = {
+    problem: problemHtml, slides: slides, choiceMode: 'single', autoplay: true, muted: false,
+    choices: [
+      { id: 'A', label: '\\(35(8) + 0.08x < 400\\)', correct: false },
+      { id: 'B', label: '\\(35(8) + 0.08x > 400\\)', correct: true },
+      { id: 'C', label: '\\(35(0.08) + 8x < 400\\)', correct: false },
+      { id: 'D', label: '\\(35(0.08) + 8x > 400\\)', correct: false }
+    ],
+    buildNotes: '<p>Color roles: ' + T.d('35 hours') + ', ' + T.b('$8 per hour') + ', ' + T.e('8% commission (0.08)') + ', ' + T.c('x weekly sales') + ', ' + T.a('more than $400') + '. Price table is part of the shared scenario (not needed for this question). Math checked in Python: 35 × 8 = 280; x &gt; 1,500.</p>'
+  };
+
+  InteractiveWalkthrough.mount(document.getElementById('iw-app'), CONFIG);
+  /* Typeset the problem pane, choices and build notes once MathJax is ready (needed before the walkthrough opens) */
+  (function ts(tries) {
+    if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+      MathJax.startup.promise.then(function () {
+        return MathJax.typesetPromise([document.getElementById('iw-problem-panel'), document.getElementById('iw-build-notes')]);
+      }).catch(function () {});
+    } else if (tries < 50) { setTimeout(function () { ts(tries + 1); }, 200); }
+  })(0);
+});
+</script>
+</body>
+</html>
