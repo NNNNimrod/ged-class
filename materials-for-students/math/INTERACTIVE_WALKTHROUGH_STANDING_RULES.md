@@ -80,7 +80,7 @@ For **any** distribution step, show **branching arrows** from the front factor t
 
 ## 9. Voiceover — letter names
 
-TTS must pronounce letters as **letter names**. Capital **A** = **"ay"**, never schwa **"uh"**. Applies to **choice A**, **answer A**, and variable/letter **A**. Audit all choice letters: B→bee, C→see, D→dee. Do **not** rewrite the English article “a” or letters inside words. Implemented in `speakMath()`; also fix hand-written `voice:` strings when they say “A through D”, etc.
+TTS must pronounce letters as **letter names**. Capital **A** is spoken as **"ayy"** (IPA /eɪ/, the letter name "A"). Never use the spelling **"ay"**: many browser TTS voices read "ay" as the dictionary word *ay* (/aɪ/), which sounds like "I" or "eye". Never schwa **"uh"**. Do not use **"A."** (a period after the letter) to force the letter name; it can add an awkward mid-sentence pause. Applies to **choice A**, **answer A**, and variable/letter **A**. Audit all choice letters: A→ayy, B→bee, C→see, D→dee. Do **not** rewrite the English article “a” or letters inside words. Implemented in `speakMath()` (including a pass that rewrites a leftover standalone "ay" to "ayy"). Hand-written `voice:` strings must also use "ayy", never "ay", when they name choice A or say “A through D”, etc.
 
 ## 10. Voiceover — math pronunciation
 

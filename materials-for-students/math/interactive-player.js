@@ -21,7 +21,7 @@
  * Standing rules (required for every interactive page):
  *   INTERACTIVE_WALKTHROUGH_STANDING_RULES.md (same folder)
  *
- * Voice: every utterance passes through speakMath() so 4x → "four x", 0.4 → "zero point four", choice A → "choice ay", etc.
+ * Voice: every utterance passes through speakMath() so 4x → "four x", 0.4 → "zero point four", choice A → "choice ayy", etc.
  */
 (function (global) {
   'use strict';
@@ -128,17 +128,23 @@
     // Remaining bare integers → words (Step 4 → Step four; minus 6 → minus six)
     s = s.replace(/\b(\d+)\b/g, function (_, n) { return numWords(n); });
 
-    // Letter names: capital A must be "ay" (never schwa "uh"). Don't touch article "a" or mid-word.
+    // Letter names: capital A must be "ayy" (IPA /eɪ/), never the spelling "ay"
+    // (many TTS voices read "ay" as the dictionary word "ay" /aɪ/, which sounds like "eye")
+    // and never schwa "uh". Don't use "A." (awkward pause). Don't touch article "a" or mid-word.
     // Phrases first, then bare standalone A / B / C / D as choice letters.
-    s = s.replace(/\b(choice|answer|option|letter|pick|matches?)\s+A\b/gi, function (_, w) {
-      return w + ' ay';
+    // Trigger words may be any case, but the letter must be capital A (never the article "a").
+    s = s.replace(/\b([Cc]hoice|[Aa]nswer|[Oo]ption|[Ll]etter|[Pp]ick|[Mm]atches?)\s+A\b/g, function (_, w) {
+      return w + ' ayy';
     });
-    s = s.replace(/\bA\s+through\s+D\b/gi, 'ay through dee');
-    s = s.replace(/\bA\s+and\s+B\b/gi, 'ay and bee');
-    s = s.replace(/\bA\s*,\s*B\s*,\s*C\b/gi, 'ay, bee, see');
+    s = s.replace(/\bA\s+[Tt]hrough\s+D\b/g, 'ayy through dee');
+    s = s.replace(/\bA\s+[Aa]nd\s+B\b/g, 'ayy and bee');
+    s = s.replace(/\bA\s*,\s*B\s*,\s*C\b/g, 'ayy, bee, see');
     s = s.replace(/\b([ABCD])\b/g, function (_, L) {
-      return ({ A: 'ay', B: 'bee', C: 'see', D: 'dee' })[L] || L;
+      return ({ A: 'ayy', B: 'bee', C: 'see', D: 'dee' })[L] || L;
     });
+    // Hand-written voice strings may still say "ay"; rewrite that bare word so it is not spoken as "eye".
+    // Do not use a case-insensitive \bay\b: that would also rewrite the article "a".
+    s = s.replace(/\b(?:ay|Ay|AY)\b/g, 'ayy');
 
     // Collapse whitespace
     s = s.replace(/\s+/g, ' ').trim();
