@@ -9,7 +9,7 @@
  *   slides: array of slide objects
  *   choices: optional [{id, label, correct}] — choose-first gate (MC or FIB chips)
  *   choiceMode: 'single' (default) | 'multi' — multi = pick all correct chips then Check
- *             | 'numeric' — typed fill-in-the-blank box + Check (uses numericAnswer)
+ *             | 'numeric' (typed fill-in-the-blank box + Check, uses numericAnswer)
  *   numericAnswer: for choiceMode 'numeric', the exact correct value as a string (e.g. '1.5')
  *   numericUnit: optional short unit label shown after the box (e.g. 'miles per minute')
  *   buildNotes: HTML/string shown in Build notes below nav (not in Why it works)
