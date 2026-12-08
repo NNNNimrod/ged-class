@@ -49,10 +49,10 @@ document.addEventListener('DOMContentLoaded', function () {
       why: 'The words "each edge" tell you all twelve edges are 5 feet.',
       voice: 'Step 1. The crate is a cube with every edge 5 feet.',
       work: 'cube, edge ' + T.a('e = 5') },
-    { kind: 'step', kicker: 'Step 2', title: 'Area of the base', num: 2, accent: '#a35a00', whyBg: '#fff1dc',
+    { kind: 'step', kicker: 'Step 2', title: 'Area of the Base', num: 2, accent: '#a35a00', whyBg: '#fff1dc',
       body: '<p class="big">' + T.e('B') + ' = ' + T.a('5') + ' × ' + T.a('5') + ' = ' + T.e('25') + ' square feet</p>',
       why: 'The bottom of the crate is a 5 by 5 square.',
-      voice: 'Step 2. The base is 5 by 5, so its area is 25 square feet.',
+      voice: 'Step 2. The Base is 5 by 5, so its area is 25 square feet.',
       work: T.e('B') + ' = ' + T.a('5') + ' × ' + T.a('5') + ' = ' + T.e('25') },
     { kind: 'step', kicker: 'Step 3', title: 'Multiply by the height', num: 3, accent: '#b42318', whyBg: '#fde8e6',
       body: '<p class="big">V = ' + T.e('25') + ' × ' + T.a('5') + ' = ' + T.f('125') + ' cubic feet</p>' +
@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', function () {
       { id: 'C', label: '125', correct: true },
       { id: 'D', label: '150', correct: false }
     ],
-    buildNotes: '<p>Color roles: ' + T.a('edge 5 feet') + ', ' + T.e('base area 25') + ', ' + T.f('volume 125') + '. The book has no drawing for this question; the cube in step 1 is an original SVG teaching aid only. Math checked in Python: 5³ = 125, 6 × 25 = 150.</p>'
+    buildNotes: '<p>Color roles: ' + T.a('edge 5 feet') + ', ' + T.e('Base area 25') + ', ' + T.f('volume 125') + '. The book has no drawing for this question; the cube in step 1 is an original SVG teaching aid only. Math checked in Python: 5³ = 125, 6 × 25 = 150.</p>'
   };
 
   InteractiveWalkthrough.mount(document.getElementById('iw-app'), CONFIG);

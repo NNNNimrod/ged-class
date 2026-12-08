@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   var TITLE_SHORT = 'swimming pool volume and scoops';
-  /* Colors: d teal = 12 ft across (diameter), b blue = radius 6, c green = height 3 ft, e amber = base area, f red = volume, a purple = 20 cubic feet per scoop */
+  /* Colors: d teal = 12 ft across (diameter), b blue = radius 6, c green = height 3 ft, e amber = Base area, f red = volume, a purple = 20 cubic feet per scoop */
   var problemHtml =
     '<div data-verbatim="problem">' +
     '<p>Question 9 refers to the following drawing.</p>' +
@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', function () {
       why: 'The formula needs the ' + T.b('radius') + ', center to edge, which is half of the ' + T.d('diameter') + '.',
       voice: 'Step 1. 12 feet goes all the way across, so it is the diameter. The radius is 6 feet. The height is 3 feet.',
       work: T.b('r') + ' = ' + T.d('12') + ' ÷ 2 = ' + T.b('6') + ', ' + T.c('h = 3') },
-    { kind: 'step', kicker: 'Step 2', title: 'Area of the circle base', num: 2, accent: '#a35a00', whyBg: '#fff1dc',
+    { kind: 'step', kicker: 'Step 2', title: 'Area of the circle Base', num: 2, accent: '#a35a00', whyBg: '#fff1dc',
       body: '<p class="big">' + T.e('B') + ' = \\(\\pi\\) × ' + T.b('6') + '² = 3.14 × 36 = ' + T.e('113.04') + '</p>',
       why: T.b('6') + '² = 6 × 6 = 36. Then 3.14 × 36 = 113.04 square feet.',
       voice: 'Step 2. The circle area is pi times 6 squared. 6 squared is 36, and 3.14 times 36 is 113.04 square feet.',
@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', function () {
       { id: 'C', label: '17', correct: true },
       { id: 'D', label: '36', correct: false }
     ],
-    buildNotes: '<p>Color roles: ' + T.d('diameter 12 ft') + ', ' + T.b('radius 6') + ', ' + T.c('height 3 ft') + ', ' + T.e('base area 113.04') + ', ' + T.f('volume 339.12') + ', ' + T.a('20 cubic feet per scoop') + '. Pool diagram is an original SVG drawn to scale (12 across, 3 tall, with a ladder as on the page). Math checked in Python: 3.14 × 36 × 3 = 339.12; 339.12 ÷ 20 = 16.956 (exact pi gives 16.96).</p>'
+    buildNotes: '<p>Color roles: ' + T.d('diameter 12 ft') + ', ' + T.b('radius 6') + ', ' + T.c('height 3 ft') + ', ' + T.e('Base area 113.04') + ', ' + T.f('volume 339.12') + ', ' + T.a('20 cubic feet per scoop') + '. Pool diagram is an original SVG drawn to scale (12 across, 3 tall, with a ladder as on the page). Math checked in Python: 3.14 × 36 × 3 = 339.12; 339.12 ÷ 20 = 16.956 (exact pi gives 16.96).</p>'
   };
 
   InteractiveWalkthrough.mount(document.getElementById('iw-app'), CONFIG);

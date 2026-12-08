@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   var TITLE_SHORT = 'volume of a cube with decimal edges';
-  /* Colors: a purple = edge 1.5, e amber = base area 2.25, f red = volume 3.375 / 3 */
+  /* Colors: a purple = edge 1.5, e amber = Base area 2.25, f red = volume 3.375 / 3 */
   var problemHtml =
     '<div data-verbatim="problem">' +
     '<p><strong>A. Find the volume of each object to the nearest whole unit.</strong></p>' +
@@ -51,10 +51,10 @@ document.addEventListener('DOMContentLoaded', function () {
       why: 'All three edges match, so you only need the one number.',
       voice: 'Step 1. All three edges are 1.5, so the edge is 1.5.',
       work: 'cube, edge ' + T.a('e = 1.5') },
-    { kind: 'step', kicker: 'Step 2', title: 'Area of the base', num: 2, accent: '#a35a00', whyBg: '#fff1dc',
-      body: "<svg class=\"gr-fig\" viewBox=\"0 0 272 210\" width=\"200\" role=\"img\" aria-label=\"Cube with edges 1.5, top face shaded\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif\"><polygon points=\"40.0,50.0 160.0,50.0 212.0,20.0 92.0,20.0\" fill=\"#fde9c8\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"160.0,50.0 160.0,170.0 212.0,140.0 212.0,20.0\" fill=\"#e6e9f2\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"40.0,50.0 160.0,50.0 160.0,170.0 40.0,170.0\" fill=\"#f7f8fc\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"100.0\" y=\"192.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#1d4ed8\">1.5</text><text x=\"200.0\" y=\"169.0\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#7a3fb3\">1.5</text><text x=\"220.0\" y=\"85.0\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#0f7a3d\">1.5</text><text x=\"126.0\" y=\"40.0\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7a4a00\">base</text></svg>" + '<p class="big">' + T.e('B') + ' = ' + T.a('1.5') + ' × ' + T.a('1.5') + ' = ' + T.e('2.25') + '</p>',
+    { kind: 'step', kicker: 'Step 2', title: 'Area of the Base', num: 2, accent: '#a35a00', whyBg: '#fff1dc',
+      body: "<svg class=\"gr-fig\" viewBox=\"0 0 272 210\" width=\"200\" role=\"img\" aria-label=\"Cube with edges 1.5, top face shaded\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif\"><polygon points=\"40.0,50.0 160.0,50.0 212.0,20.0 92.0,20.0\" fill=\"#fde9c8\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"160.0,50.0 160.0,170.0 212.0,140.0 212.0,20.0\" fill=\"#e6e9f2\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"40.0,50.0 160.0,50.0 160.0,170.0 40.0,170.0\" fill=\"#f7f8fc\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"100.0\" y=\"192.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#1d4ed8\">1.5</text><text x=\"200.0\" y=\"169.0\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#7a3fb3\">1.5</text><text x=\"220.0\" y=\"85.0\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#0f7a3d\">1.5</text><text x=\"126.0\" y=\"40.0\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7a4a00\">Base</text></svg>" + '<p class="big">' + T.e('B') + ' = ' + T.a('1.5') + ' × ' + T.a('1.5') + ' = ' + T.e('2.25') + '</p>',
       why: '15 × 15 = 225, and there are two decimal places in total, so 1.5 × 1.5 = 2.25.',
-      voice: 'Step 2. The base is 1.5 by 1.5. 1.5 times 1.5 is 2.25.',
+      voice: 'Step 2. The Base is 1.5 by 1.5. 1.5 times 1.5 is 2.25.',
       work: T.e('B') + ' = ' + T.a('1.5') + ' × ' + T.a('1.5') + ' = ' + T.e('2.25') },
     { kind: 'step', kicker: 'Step 3', title: 'Multiply by the height', num: 3, accent: '#b42318', whyBg: '#fde8e6',
       body: '<p class="big">V = ' + T.e('2.25') + ' × ' + T.a('1.5') + ' = ' + T.f('3.375') + '</p>',
@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var CONFIG = {
     problem: problemHtml, slides: slides, choiceMode: 'numeric', numericAnswer: '3', numericUnit: 'cubic units',
     autoplay: true, muted: false,
-    buildNotes: '<p>Color roles: ' + T.a('edge 1.5') + ', ' + T.e('base area 2.25') + ', ' + T.f('volume 3.375, rounded to 3') + '. Diagram is an original SVG cube with labels placed as on the page (front bottom edge, depth edge, right vertical edge). Math checked in Python: 1.5³ = 3.375.</p>'
+    buildNotes: '<p>Color roles: ' + T.a('edge 1.5') + ', ' + T.e('Base area 2.25') + ', ' + T.f('volume 3.375, rounded to 3') + '. Diagram is an original SVG cube with labels placed as on the page (front bottom edge, depth edge, right vertical edge). Math checked in Python: 1.5³ = 3.375.</p>'
   };
 
   InteractiveWalkthrough.mount(document.getElementById('iw-app'), CONFIG);

@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   var TITLE_SHORT = 'height of a box from its volume';
-  /* Colors: a purple = 4 ft (one edge), b blue = 4 ft (other edge), e amber = base area 16, f red = volume 80, c green = height */
+  /* Colors: a purple = 4 ft (one edge), b blue = 4 ft (other edge), e amber = Base area 16, f red = volume 80, c green = height */
   var problemHtml =
     '<div data-verbatim="problem">' +
     '<p>Question 7 refers to the following drawing.</p>' +
@@ -44,19 +44,19 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var slides = [
     { kind: 'title', kicker: 'Interactive walkthrough', title: 'Lesson 6 Volume, page 399, problems 7, walkthrough', accent: '#1a1a2e', whyBg: '#ececf3',
-      body: '<div class="iw-goal"><strong>The big idea:</strong> you know the ' + T.f('volume') + ' and the base. Work backward: ' + T.c('height') + ' = ' + T.f('volume') + ' ÷ ' + T.e('base area') + '.</div>',
-      why: 'Volume = base × height. If you know two of the three, division finds the missing one.',
-      voice: 'Question 7. You know the volume and the base. Work backward: the height equals the volume divided by the base area. Tap Next after each step.' },
+      body: '<div class="iw-goal"><strong>The big idea:</strong> you know the ' + T.f('volume') + ' and the Base. Work backward: ' + T.c('height') + ' = ' + T.f('volume') + ' ÷ ' + T.e('Base area') + '.</div>',
+      why: 'Volume = Base × height. If you know two of the three, division finds the missing one.',
+      voice: 'Question 7. You know the volume and the Base. Work backward: the height equals the volume divided by the Base area. Tap Next after each step.' },
     { kind: 'step', kicker: 'Step 1', title: 'What do we know?', num: 1, accent: '#7a3fb3', whyBg: '#f1e8fb',
       body: "<svg class=\"gr-fig\" viewBox=\"0 0 300 310\" width=\"250\" role=\"img\" aria-label=\"Open box: bottom edges 4 ft and 4 ft, unknown height h marked\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif\"><polygon points=\"50.0,108.0 140.1,56.0 230.1,108.0 140.1,160.0\" fill=\"#d9dce6\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"140.1\" y1=\"56.0\" x2=\"140.1\" y2=\"127.5\" stroke=\"#4a4a5a\" stroke-width=\"1.2\"/><polygon points=\"50.0,108.0 16.0,148.0 20.0,106.0\" fill=\"#e6e9f2\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"140.1,56.0 134.1,16.0 221.1,62.8 230.1,108.0\" fill=\"#e6e9f2\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"50.0,108.0 140.1,160.0 140.1,290.0 50.0,238.0\" fill=\"#f7f8fc\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"140.1,160.0 230.1,108.0 230.1,238.0 140.1,290.0\" fill=\"#eef1f8\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"140.1,160.0 230.1,108.0 252.1,148.0 162.1,200.0\" fill=\"#e6e9f2\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"87.0\" y=\"286.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#7a3fb3\">4 ft</text><text x=\"193.1\" y=\"286.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#1d4ed8\">4 ft</text><line x1=\"239.1\" y1=\"108.0\" x2=\"253.1\" y2=\"108.0\" stroke=\"#0f7a3d\" stroke-width=\"1.6\"/><line x1=\"239.1\" y1=\"238.0\" x2=\"253.1\" y2=\"238.0\" stroke=\"#0f7a3d\" stroke-width=\"1.6\"/><line x1=\"246.1\" y1=\"108.0\" x2=\"246.1\" y2=\"238.0\" stroke=\"#0f7a3d\" stroke-width=\"2\"/><text x=\"254.1\" y=\"178.0\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#0f7a3d\">h = ?</text></svg>" +
         '<div class="iw-chips"><span class="iw-chip">length ' + T.a('4 ft') + '</span><span class="iw-chip">width ' + T.b('4 ft') + '</span><span class="iw-chip">volume ' + T.f('80') + '</span><span class="iw-chip">' + T.c('h = ?') + '</span></div>',
-      why: 'The two 4 ft edges are along the bottom, so they make the base. The height is the edge going up, which is not labeled.',
+      why: 'The two 4 ft edges are along the bottom, so they make the Base. The height is the edge going up, which is not labeled.',
       voice: 'Step 1. The length and width are both 4 feet. The volume is 80 cubic feet. The height is unknown.',
       work: T.a('4') + ', ' + T.b('4') + ', V = ' + T.f('80') + ', ' + T.c('h = ?') },
-    { kind: 'step', kicker: 'Step 2', title: 'Area of the base', num: 2, accent: '#a35a00', whyBg: '#fff1dc',
+    { kind: 'step', kicker: 'Step 2', title: 'Area of the Base', num: 2, accent: '#a35a00', whyBg: '#fff1dc',
       body: '<p class="big">' + T.e('B') + ' = ' + T.a('4') + ' × ' + T.b('4') + ' = ' + T.e('16') + ' square feet</p>',
       why: 'The bottom of the box is a 4 by 4 square, so 16 cubes of 1 cubic foot fit in one layer.',
-      voice: 'Step 2. The base is 4 by 4, so its area is 16 square feet.',
+      voice: 'Step 2. The Base is 4 by 4, so its area is 16 square feet.',
       work: T.e('B') + ' = ' + T.a('4') + ' × ' + T.b('4') + ' = ' + T.e('16') },
     { kind: 'step', kicker: 'Step 3', title: 'Divide to find the height', num: 3, accent: '#0f7a3d', whyBg: '#e3f6ea',
       body: '<p class="big">' + T.f('80') + ' = ' + T.e('16') + ' × ' + T.c('h') + '</p>' +
@@ -68,12 +68,12 @@ document.addEventListener('DOMContentLoaded', function () {
       body: '<ul style="margin:.4em 0;padding-left:1.2em;line-height:1.8">' +
         '<li><strong>A. 5</strong> (correct)</li>' +
         '<li>B. 10 (added the edges instead of multiplying: 4 + 4 = 8, and 80 ÷ 8 = 10)</li>' +
-        '<li>C. 16 (that is the area of the base, not the height)</li>' +
+        '<li>C. 16 (that is the area of the Base, not the height)</li>' +
         '<li>D. 20 (divided by only one edge: 80 ÷ 4 = 20)</li>' +
         '</ul>',
-      why: 'Divide the volume by the whole base area, length × width, not by one edge or by their sum.',
-      voice: 'Step 4. The traps. bee added the edges instead of multiplying. see is the base area, not the height. dee divided by only one edge. ayy is correct.',
-      work: 'traps: 4 + 4, base area, one edge' },
+      why: 'Divide the volume by the whole Base area, length × width, not by one edge or by their sum.',
+      voice: 'Step 4. The traps. bee added the edges instead of multiplying. see is the Base area, not the height. dee divided by only one edge. ayy is correct.',
+      work: 'traps: 4 + 4, Base area, one edge' },
     { kind: 'answer', kicker: 'Step 5 (check and answer)', title: 'Does it make sense?', num: 5, accent: '#0f7a3d', whyBg: '#e3f6ea',
       body: '<p>Check: ' + T.a('4') + ' × ' + T.b('4') + ' × ' + T.c('5') + ' = ' + T.f('80') + ' ✓</p>' +
         '<div class="iw-answerbox">Question 7 answer:<div class="iw-forms"><span class="iw-chip iw-chip-ans iw-chip-hi">A. 5</span></div></div>',
@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded', function () {
       { id: 'C', label: '16', correct: false },
       { id: 'D', label: '20', correct: false }
     ],
-    buildNotes: '<p>Color roles: ' + T.a('length 4 ft') + ', ' + T.b('width 4 ft') + ', ' + T.e('base area 16') + ', ' + T.f('volume 80') + ', ' + T.c('height 5') + '. Box diagram is an original SVG drawn corner first; its height is drawn as 5 ft against the 4 ft edges so the proportions match the answer. Math checked in Python: 80 ÷ 16 = 5.</p>'
+    buildNotes: '<p>Color roles: ' + T.a('length 4 ft') + ', ' + T.b('width 4 ft') + ', ' + T.e('Base area 16') + ', ' + T.f('volume 80') + ', ' + T.c('height 5') + '. Box diagram is an original SVG drawn corner first; its height is drawn as 5 ft against the 4 ft edges so the proportions match the answer. Math checked in Python: 80 ÷ 16 = 5.</p>'
   };
 
   InteractiveWalkthrough.mount(document.getElementById('iw-app'), CONFIG);

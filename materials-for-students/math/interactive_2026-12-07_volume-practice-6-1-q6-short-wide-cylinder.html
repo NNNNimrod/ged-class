@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   var TITLE_SHORT = 'volume of a short wide cylinder';
-  /* Colors: b blue = radius 5, c green = height 3, e amber = base area 78.5, f red = volume */
+  /* Colors: b blue = radius 5, c green = height 3, e amber = Base area 78.5, f red = volume */
   var problemHtml =
     '<div data-verbatim="problem">' +
     '<p><strong>A. Find the volume of each object to the nearest whole unit.</strong></p>' +
@@ -43,17 +43,17 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var slides = [
     { kind: 'title', kicker: 'Interactive walkthrough', title: 'Lesson 6 Volume, page 399, problems 6, walkthrough', accent: '#1a1a2e', whyBg: '#ececf3',
-      body: '<div class="iw-goal"><strong>The big idea:</strong> cylinder volume = area of the circle base × height, \\(V = \\pi r^2 h\\).</div>',
+      body: '<div class="iw-goal"><strong>The big idea:</strong> cylinder volume = area of the circle Base × height, \\(V = \\pi r^2 h\\).</div>',
       why: 'A cylinder is like a stack of identical circles. The circle area tells you how much is in one layer.',
-      voice: 'Problem 6. Cylinder volume equals the area of the circle base times the height. Tap Next after each step.' },
+      voice: 'Problem 6. Cylinder volume equals the area of the circle Base times the height. Tap Next after each step.' },
     { kind: 'step', kicker: 'Step 1', title: 'Radius and height', num: 1, accent: '#1d4ed8', whyBg: '#e6eeff',
       body: '<p>The ' + T.b('5') + ' goes from the center dot to the edge of the circle, so it is the ' + T.b('radius') + '. The ' + T.c('3') + ' is the ' + T.c('height') + '.</p>' +
         '<div class="iw-chips"><span class="iw-chip">' + T.b('r = 5') + '</span><span class="iw-chip">' + T.c('h = 3') + '</span></div>',
       why: 'Center to edge is the radius. Do not halve it; it is already the radius.',
       voice: 'Step 1. The 5 goes from the center to the edge, so the radius is 5. The height is 3.',
       work: T.b('r = 5') + ', ' + T.c('h = 3') },
-    { kind: 'step', kicker: 'Step 2', title: 'Area of the circle base', num: 2, accent: '#a35a00', whyBg: '#fff1dc',
-      body: "<svg class=\"gr-fig\" viewBox=\"0 0 330 163\" width=\"260\" role=\"img\" aria-label=\"Short wide cylinder with the circular top base shaded: radius 5, height 3\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif\"><path d=\"M40.0 56.4 V122.4 A110.0 26.4 0 0 0 260.0 122.4 V56.4\" fill=\"#eef1f8\" stroke=\"#1a1a2e\" stroke-width=\"2\"/><ellipse cx=\"150.0\" cy=\"56.4\" rx=\"110.0\" ry=\"26.4\" fill=\"#fde9c8\" stroke=\"#1a1a2e\" stroke-width=\"2\"/><circle cx=\"150.0\" cy=\"56.4\" r=\"3.5\" fill=\"#1a1a2e\"/><line x1=\"150.0\" y1=\"56.4\" x2=\"260.0\" y2=\"56.4\" stroke=\"#1d4ed8\" stroke-width=\"3\"/><path d=\"M298.0 50.4 C270.0 26.4 210.5 30.4 209.0 51.4\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/><path d=\"M209.0 53.4 l-5 -9 l9 1 z\" fill=\"#1d4ed8\"/><text x=\"302.0\" y=\"56.4\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#1d4ed8\">5</text><line x1=\"17.0\" y1=\"56.4\" x2=\"31.0\" y2=\"56.4\" stroke=\"#0f7a3d\" stroke-width=\"1.6\"/><line x1=\"17.0\" y1=\"122.4\" x2=\"31.0\" y2=\"122.4\" stroke=\"#0f7a3d\" stroke-width=\"1.6\"/><line x1=\"24.0\" y1=\"56.4\" x2=\"24.0\" y2=\"122.4\" stroke=\"#0f7a3d\" stroke-width=\"2\"/><text x=\"16.0\" y=\"94.4\" text-anchor=\"end\" font-size=\"15\" font-weight=\"800\" fill=\"#0f7a3d\">3</text><text x=\"100.5\" y=\"61.4\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7a4a00\">base</text></svg>" + '<p class="big">' + T.e('B') + ' = \\(\\pi\\) × ' + T.b('5') + '² = 3.14 × 25 = ' + T.e('78.5') + '</p>',
+    { kind: 'step', kicker: 'Step 2', title: 'Area of the circle Base', num: 2, accent: '#a35a00', whyBg: '#fff1dc',
+      body: "<svg class=\"gr-fig\" viewBox=\"0 0 330 163\" width=\"260\" role=\"img\" aria-label=\"Short wide cylinder with the circular top Base shaded: radius 5, height 3\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif\"><path d=\"M40.0 56.4 V122.4 A110.0 26.4 0 0 0 260.0 122.4 V56.4\" fill=\"#eef1f8\" stroke=\"#1a1a2e\" stroke-width=\"2\"/><ellipse cx=\"150.0\" cy=\"56.4\" rx=\"110.0\" ry=\"26.4\" fill=\"#fde9c8\" stroke=\"#1a1a2e\" stroke-width=\"2\"/><circle cx=\"150.0\" cy=\"56.4\" r=\"3.5\" fill=\"#1a1a2e\"/><line x1=\"150.0\" y1=\"56.4\" x2=\"260.0\" y2=\"56.4\" stroke=\"#1d4ed8\" stroke-width=\"3\"/><path d=\"M298.0 50.4 C270.0 26.4 210.5 30.4 209.0 51.4\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/><path d=\"M209.0 53.4 l-5 -9 l9 1 z\" fill=\"#1d4ed8\"/><text x=\"302.0\" y=\"56.4\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#1d4ed8\">5</text><line x1=\"17.0\" y1=\"56.4\" x2=\"31.0\" y2=\"56.4\" stroke=\"#0f7a3d\" stroke-width=\"1.6\"/><line x1=\"17.0\" y1=\"122.4\" x2=\"31.0\" y2=\"122.4\" stroke=\"#0f7a3d\" stroke-width=\"1.6\"/><line x1=\"24.0\" y1=\"56.4\" x2=\"24.0\" y2=\"122.4\" stroke=\"#0f7a3d\" stroke-width=\"2\"/><text x=\"16.0\" y=\"94.4\" text-anchor=\"end\" font-size=\"15\" font-weight=\"800\" fill=\"#0f7a3d\">3</text><text x=\"100.5\" y=\"61.4\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7a4a00\">Base</text></svg>" + '<p class="big">' + T.e('B') + ' = \\(\\pi\\) × ' + T.b('5') + '² = 3.14 × 25 = ' + T.e('78.5') + '</p>',
       why: T.b('5') + '² = 5 × 5 = 25. Then 3.14 × 25 = 78.5.',
       voice: 'Step 2. The circle area is pi times 5 squared. 5 squared is 25, and 3.14 times 25 is 78.5.',
       work: T.e('B') + ' = 3.14 × 25 = ' + T.e('78.5') },
@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var CONFIG = {
     problem: problemHtml, slides: slides, choiceMode: 'numeric', numericAnswer: '236', numericUnit: 'cubic units',
     autoplay: true, muted: false,
-    buildNotes: '<p>Color roles: ' + T.b('radius 5') + ', ' + T.c('height 3') + ', ' + T.e('base area 78.5') + ', ' + T.f('volume 236') + '. Diagram is an original SVG drawn to scale (10 across, 3 tall). Math checked in Python: 3.14 × 25 × 3 = 235.5, rounds to 236 (exact pi gives 235.62).</p>'
+    buildNotes: '<p>Color roles: ' + T.b('radius 5') + ', ' + T.c('height 3') + ', ' + T.e('Base area 78.5') + ', ' + T.f('volume 236') + '. Diagram is an original SVG drawn to scale (10 across, 3 tall). Math checked in Python: 3.14 × 25 × 3 = 235.5, rounds to 236 (exact pi gives 235.62).</p>'
   };
 
   InteractiveWalkthrough.mount(document.getElementById('iw-app'), CONFIG);

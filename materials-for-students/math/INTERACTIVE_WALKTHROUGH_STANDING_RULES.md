@@ -178,3 +178,12 @@ Non-button chips and step numbers elsewhere stay flat (no drop shadows / fake 3D
 ## 19. Typed (fill-in-the-blank) answers
 
 For a GED "type your answer in the box" item, use `choiceMode: 'numeric'` with `numericAnswer: '1.5'` (and optional `numericUnit`). The player shows a typed box plus **Check**, accepts only numbers, a decimal point, and a negative sign, and compares the value exactly (1.5 and 1.50 both count). Same gate as chips: no reveal before Check; after Check the box is marked ✓ or ✗ and the correct value is shown (like a missed chip); try-first collapses when the walkthrough opens. Added 2026-12-03 (player `?v=gr1`); existing chip pages are unchanged.
+
+## 20. "Base" with a capital B when it means the area of the base
+
+Facts, 2026-12-07: "Where base means 'area' spell it with a capital B. Base."
+
+- In volume work (V = Bh), write **Base** (capital B) wherever the word stands for the B in V = Bh, the area of the base: "area of the Base", "area of the circle Base", "Base × height", "Base times height", "Base area 40", "the Base is 4 by 4, so its area is 16", and the "Base" label on a shaded base face in a diagram.
+- Keep lowercase **base** where it names a base edge or side length ("the base is 4 ft long", "base edges 7 and 6").
+- Never change Kaplan wording inside the verbatim problem block of a page.
+- Voice strings: match the same capitalization for consistency (capitalization does not change speech).

@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   var TITLE_SHORT = 'volume of a box standing on end';
-  /* Colors: a purple = 7, b blue = 6, c green = height 10, e amber = base area 42, f red = volume 420 */
+  /* Colors: a purple = 7, b blue = 6, c green = height 10, e amber = Base area 42, f red = volume 420 */
   var problemHtml =
     '<div data-verbatim="problem">' +
     '<p><strong>A. Find the volume of each object to the nearest whole unit.</strong></p>' +
@@ -42,19 +42,19 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var slides = [
     { kind: 'title', kicker: 'Interactive walkthrough', title: 'Lesson 6 Volume, page 399, problems 4, walkthrough', accent: '#1a1a2e', whyBg: '#ececf3',
-      body: '<div class="iw-goal"><strong>The big idea:</strong> this is a rectangular prism standing on its end and turned so a corner faces you. Volume is still base × height.</div>',
-      why: 'Turning a box does not change how much it holds. Find the two edges of the base and the edge that goes up.',
-      voice: 'Problem 4. This is a box standing on end, turned so a corner faces you. Volume is still base times height. Tap Next after each step.' },
+      body: '<div class="iw-goal"><strong>The big idea:</strong> this is a rectangular prism standing on its end and turned so a corner faces you. Volume is still Base × height.</div>',
+      why: 'Turning a box does not change how much it holds. Find the two edges of the Base and the edge that goes up.',
+      voice: 'Problem 4. This is a box standing on end, turned so a corner faces you. Volume is still Base times height. Tap Next after each step.' },
     { kind: 'step', kicker: 'Step 1', title: 'Read the edges', num: 1, accent: '#7a3fb3', whyBg: '#f1e8fb',
       body: '<p>The ' + T.a('7') + ' and the ' + T.b('6') + ' are edges of the top face. The ' + T.c('10') + ' runs straight up and down.</p>' +
         '<div class="iw-chips"><span class="iw-chip">base edges ' + T.a('7') + ' and ' + T.b('6') + '</span><span class="iw-chip">height ' + T.c('10') + '</span></div>',
       why: 'The top face is a rectangle seen at a slant, so it looks like a diamond. Its sides are still 7 and 6.',
       voice: 'Step 1. The 7 and the 6 are edges of the top face. The 10 is the height.',
-      work: 'base ' + T.a('7') + ' by ' + T.b('6') + ', height ' + T.c('10') },
-    { kind: 'step', kicker: 'Step 2', title: 'Area of the base', num: 2, accent: '#a35a00', whyBg: '#fff1dc',
-      body: "<svg class=\"gr-fig\" viewBox=\"0 0 226 250\" width=\"200\" role=\"img\" aria-label=\"Box standing on end with the 7 by 6 top base shaded, height 10\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif\"><polygon points=\"108.8,104.5 176.4,65.5 97.5,20.0 30.0,59.0\" fill=\"#fde9c8\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"30.0,59.0 108.8,104.5 108.8,234.5 30.0,189.0\" fill=\"#f7f8fc\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"108.8,104.5 176.4,65.5 176.4,195.5 108.8,234.5\" fill=\"#e6e9f2\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"73.4\" y=\"105.8\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#7a3fb3\">7</text><text x=\"138.6\" y=\"109.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#1d4ed8\">6</text><text x=\"186.4\" y=\"135.5\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#0f7a3d\">10</text><text x=\"97.5\" y=\"67.2\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7a4a00\">base</text></svg>" + '<p class="big">' + T.e('B') + ' = ' + T.a('7') + ' × ' + T.b('6') + ' = ' + T.e('42') + '</p>',
+      work: 'Base ' + T.a('7') + ' by ' + T.b('6') + ', height ' + T.c('10') },
+    { kind: 'step', kicker: 'Step 2', title: 'Area of the Base', num: 2, accent: '#a35a00', whyBg: '#fff1dc',
+      body: "<svg class=\"gr-fig\" viewBox=\"0 0 226 250\" width=\"200\" role=\"img\" aria-label=\"Box standing on end with the 7 by 6 top Base shaded, height 10\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif\"><polygon points=\"108.8,104.5 176.4,65.5 97.5,20.0 30.0,59.0\" fill=\"#fde9c8\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"30.0,59.0 108.8,104.5 108.8,234.5 30.0,189.0\" fill=\"#f7f8fc\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"108.8,104.5 176.4,65.5 176.4,195.5 108.8,234.5\" fill=\"#e6e9f2\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"73.4\" y=\"105.8\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#7a3fb3\">7</text><text x=\"138.6\" y=\"109.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#1d4ed8\">6</text><text x=\"186.4\" y=\"135.5\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#0f7a3d\">10</text><text x=\"97.5\" y=\"67.2\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7a4a00\">Base</text></svg>" + '<p class="big">' + T.e('B') + ' = ' + T.a('7') + ' × ' + T.b('6') + ' = ' + T.e('42') + '</p>',
       why: 'The shaded top is the same rectangle as the bottom it stands on.',
-      voice: 'Step 2. The base is 7 by 6, so its area is 42.',
+      voice: 'Step 2. The Base is 7 by 6, so its area is 42.',
       work: T.e('B') + ' = ' + T.a('7') + ' × ' + T.b('6') + ' = ' + T.e('42') },
     { kind: 'step', kicker: 'Step 3', title: 'Multiply by the height', num: 3, accent: '#b42318', whyBg: '#fde8e6',
       body: '<p class="big">V = ' + T.e('42') + ' × ' + T.c('10') + ' = ' + T.f('420') + '</p>',
@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var CONFIG = {
     problem: problemHtml, slides: slides, choiceMode: 'numeric', numericAnswer: '420', numericUnit: 'cubic units',
     autoplay: true, muted: false,
-    buildNotes: '<p>Color roles: ' + T.a('edge 7') + ', ' + T.b('edge 6') + ', ' + T.c('height 10') + ', ' + T.e('base area 42') + ', ' + T.f('volume 420') + '. Diagram is an original SVG drawn corner first, to scale (7 and 6 along the slanted top edges, 10 tall). Math checked in Python: 7 × 6 × 10 = 420.</p>'
+    buildNotes: '<p>Color roles: ' + T.a('edge 7') + ', ' + T.b('edge 6') + ', ' + T.c('height 10') + ', ' + T.e('Base area 42') + ', ' + T.f('volume 420') + '. Diagram is an original SVG drawn corner first, to scale (7 and 6 along the slanted top edges, 10 tall). Math checked in Python: 7 × 6 × 10 = 420.</p>'
   };
 
   InteractiveWalkthrough.mount(document.getElementById('iw-app'), CONFIG);

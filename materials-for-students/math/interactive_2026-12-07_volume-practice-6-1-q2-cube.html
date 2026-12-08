@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   var TITLE_SHORT = 'volume of a cube';
-  /* Colors: a purple = edge 3, e amber = base area 9, f red = volume 27 */
+  /* Colors: a purple = edge 3, e amber = Base area 9, f red = volume 27 */
   var problemHtml =
     '<div data-verbatim="problem">' +
     '<p><strong>A. Find the volume of each object to the nearest whole unit.</strong></p>' +
@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var slides = [
     { kind: 'title', kicker: 'Interactive walkthrough', title: 'Lesson 6 Volume, page 399, problems 2, walkthrough', accent: '#1a1a2e', whyBg: '#ececf3',
       body: '<div class="iw-goal"><strong>The big idea:</strong> every edge of this box is 3, so it is a <strong>cube</strong>. Volume of a cube = edge³.</div>',
-      why: 'A cube is a rectangular prism whose length, width, and height are all the same. So edge × edge × edge is the same as base × height.',
+      why: 'A cube is a rectangular prism whose length, width, and height are all the same. So edge × edge × edge is the same as Base × height.',
       voice: 'Problem 2. Every edge is 3, so this is a cube. The volume of a cube is the edge cubed. Tap Next after each step.' },
     { kind: 'step', kicker: 'Step 1', title: 'Spot the cube', num: 1, accent: '#7a3fb3', whyBg: '#f1e8fb',
       body: '<div class="iw-chips"><span class="iw-chip">length ' + T.a('3') + '</span><span class="iw-chip">width ' + T.a('3') + '</span><span class="iw-chip">height ' + T.a('3') + '</span></div>' +
@@ -51,10 +51,10 @@ document.addEventListener('DOMContentLoaded', function () {
       why: 'When all three edges are equal you only need one number, the edge.',
       voice: 'Step 1. The length, width, and height are all 3. So the edge is 3.',
       work: 'cube, edge ' + T.a('e = 3') },
-    { kind: 'step', kicker: 'Step 2', title: 'Area of the base', num: 2, accent: '#a35a00', whyBg: '#fff1dc',
-      body: "<svg class=\"gr-fig\" viewBox=\"0 0 272 210\" width=\"200\" role=\"img\" aria-label=\"Cube with edges 3, 3 and 3, top face shaded\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif\"><polygon points=\"40.0,50.0 160.0,50.0 212.0,20.0 92.0,20.0\" fill=\"#fde9c8\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"160.0,50.0 160.0,170.0 212.0,140.0 212.0,20.0\" fill=\"#e6e9f2\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"40.0,50.0 160.0,50.0 160.0,170.0 40.0,170.0\" fill=\"#f7f8fc\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"100.0\" y=\"192.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#1d4ed8\">3</text><text x=\"200.0\" y=\"169.0\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#7a3fb3\">3</text><text x=\"32.0\" y=\"115.0\" text-anchor=\"end\" font-size=\"15\" font-weight=\"800\" fill=\"#0f7a3d\">3</text><text x=\"126.0\" y=\"40.0\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7a4a00\">base</text></svg>" + '<p class="big">' + T.e('B') + ' = ' + T.a('3') + ' × ' + T.a('3') + ' = ' + T.e('9') + '</p>',
+    { kind: 'step', kicker: 'Step 2', title: 'Area of the Base', num: 2, accent: '#a35a00', whyBg: '#fff1dc',
+      body: "<svg class=\"gr-fig\" viewBox=\"0 0 272 210\" width=\"200\" role=\"img\" aria-label=\"Cube with edges 3, 3 and 3, top face shaded\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif\"><polygon points=\"40.0,50.0 160.0,50.0 212.0,20.0 92.0,20.0\" fill=\"#fde9c8\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"160.0,50.0 160.0,170.0 212.0,140.0 212.0,20.0\" fill=\"#e6e9f2\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"40.0,50.0 160.0,50.0 160.0,170.0 40.0,170.0\" fill=\"#f7f8fc\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"100.0\" y=\"192.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#1d4ed8\">3</text><text x=\"200.0\" y=\"169.0\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#7a3fb3\">3</text><text x=\"32.0\" y=\"115.0\" text-anchor=\"end\" font-size=\"15\" font-weight=\"800\" fill=\"#0f7a3d\">3</text><text x=\"126.0\" y=\"40.0\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7a4a00\">Base</text></svg>" + '<p class="big">' + T.e('B') + ' = ' + T.a('3') + ' × ' + T.a('3') + ' = ' + T.e('9') + '</p>',
       why: 'The shaded face is a 3 by 3 square. 9 small cubes fit in one layer.',
-      voice: 'Step 2. The base is a 3 by 3 square, so its area is 9.',
+      voice: 'Step 2. The Base is a 3 by 3 square, so its area is 9.',
       work: T.e('B') + ' = ' + T.a('3') + ' × ' + T.a('3') + ' = ' + T.e('9') },
     { kind: 'step', kicker: 'Step 3', title: 'Multiply by the height', num: 3, accent: '#b42318', whyBg: '#fde8e6',
       body: '<p class="big">V = ' + T.e('9') + ' × ' + T.a('3') + ' = ' + T.f('27') + '</p>' +
@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var CONFIG = {
     problem: problemHtml, slides: slides, choiceMode: 'numeric', numericAnswer: '27', numericUnit: 'cubic units',
     autoplay: true, muted: false,
-    buildNotes: '<p>Color roles: ' + T.a('edge 3') + ', ' + T.e('base area 9') + ', ' + T.f('volume 27') + '. Diagram is an original SVG cube (front face 3 by 3, depth edge drawn at half length). Math checked in Python: 3³ = 27.</p>'
+    buildNotes: '<p>Color roles: ' + T.a('edge 3') + ', ' + T.e('Base area 9') + ', ' + T.f('volume 27') + '. Diagram is an original SVG cube (front face 3 by 3, depth edge drawn at half length). Math checked in Python: 3³ = 27.</p>'
   };
 
   InteractiveWalkthrough.mount(document.getElementById('iw-app'), CONFIG);

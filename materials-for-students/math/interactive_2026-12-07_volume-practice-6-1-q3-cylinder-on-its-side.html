@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   var TITLE_SHORT = 'volume of a cylinder on its side';
-  /* Colors: d teal = diameter 6, b blue = radius 3, c green = height (length) 5, e amber = base area 28.26, f red = volume */
+  /* Colors: d teal = diameter 6, b blue = radius 3, c green = height (length) 5, e amber = Base area 28.26, f red = volume */
   var problemHtml =
     '<div data-verbatim="problem">' +
     '<p><strong>A. Find the volume of each object to the nearest whole unit.</strong></p>' +
@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', function () {
       why: 'Turn the drawing in your head so a circle sits on the table. Then the 5 is how tall it stands.',
       voice: 'Step 2. The 5 runs from one circle to the other, so the height is 5.',
       work: T.c('h = 5') },
-    { kind: 'step', kicker: 'Step 3', title: 'Area of the circle base', num: 3, accent: '#a35a00', whyBg: '#fff1dc',
+    { kind: 'step', kicker: 'Step 3', title: 'Area of the circle Base', num: 3, accent: '#a35a00', whyBg: '#fff1dc',
       body: '<p class="big">' + T.e('B') + ' = \\(\\pi\\) × ' + T.b('3') + '² = 3.14 × 9 = ' + T.e('28.26') + '</p>',
       why: 'Square the radius first: ' + T.b('3') + '² = 3 × 3 = 9 (not 3 × 2). Then multiply by 3.14.',
       voice: 'Step 3. The area of the circle is pi times 3 squared. 3 squared is 9, and 3.14 times 9 is 28.26.',
@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var CONFIG = {
     problem: problemHtml, slides: slides, choiceMode: 'numeric', numericAnswer: '141', numericUnit: 'cubic units',
     autoplay: true, muted: false,
-    buildNotes: '<p>Color roles: ' + T.d('diameter 6') + ', ' + T.b('radius 3') + ', ' + T.c('height 5') + ', ' + T.e('base area 28.26') + ', ' + T.f('volume 141') + '. The 6 is read as the diameter because its line spans the whole circular end. Diagram is an original SVG drawn to scale (6 across, 5 long). Math checked in Python: 3.14 × 9 × 5 = 141.3 (with exact pi, 141.37).</p>'
+    buildNotes: '<p>Color roles: ' + T.d('diameter 6') + ', ' + T.b('radius 3') + ', ' + T.c('height 5') + ', ' + T.e('Base area 28.26') + ', ' + T.f('volume 141') + '. The 6 is read as the diameter because its line spans the whole circular end. Diagram is an original SVG drawn to scale (6 across, 5 long). Math checked in Python: 3.14 × 9 × 5 = 141.3 (with exact pi, 141.37).</p>'
   };
 
   InteractiveWalkthrough.mount(document.getElementById('iw-app'), CONFIG);
