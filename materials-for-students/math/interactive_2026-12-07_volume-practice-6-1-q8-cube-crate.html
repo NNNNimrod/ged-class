@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 6 Volume, page 399, problems 8, walkthrough</title>
+<link rel="stylesheet" href="interactive-player.css?v=gr2">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script defer src="interactive-player.js?v=gr2"></script>
+</head>
+<body>
+<nav class="gr-topnav" aria-label="Practice 6.1 walkthroughs">
+<a href="volume-practice-6-1-walkthrough-hub_2026-12-07.html">All 9 Walkthroughs</a>
+<span class="gr-spacer"></span>
+<a href="interactive_2026-12-07_volume-practice-6-1-q7-box-height-from-volume.html">&larr; Prev: #7</a>
+<a href="interactive_2026-12-07_volume-practice-6-1-q9-pool-volume-scoops.html">Next: #9 &rarr;</a>
+</nav>
+<div id="iw-app"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  var T = {};
+  ['a','b','c','d','e','f'].forEach(function (k) {
+    T[k] = function (h) { return '<strong class="iw-term iw-term-' + k + '">' + h + '</strong>'; };
+  });
+  /* HTML stacked fraction with optional term colors on numerator / denominator */
+  function SF(num, den, nc, dc, label) {
+    return '<span class="iw-stack-frac" role="img" aria-label="' + (label || 'fraction') + '">' +
+      '<span class="iw-stack-num' + (nc ? ' iw-term iw-term-' + nc : '') + '">' + num + '</span>' +
+      '<span class="iw-stack-bar" aria-hidden="true"></span>' +
+      '<span class="iw-stack-den' + (dc ? ' iw-term iw-term-' + dc : '') + '">' + den + '</span></span>';
+  }
+
+  var TITLE_SHORT = 'volume of a cube shaped crate';
+  /* Colors: a purple = edge 5 feet, e amber = face area 25, f red = volume 125 */
+  var problemHtml =
+    '<div data-verbatim="problem">' +
+    '<p><strong>8.</strong> A wooden crate measures ' + T.a('5 feet') + ' along each edge. What is the crate\'s ' + T.f('volume') + ' in cubic feet?</p>' +
+    '</div>';
+
+  var slides = [
+    { kind: 'title', kicker: 'Interactive walkthrough', title: 'Lesson 6 Volume, page 399, problems 8, walkthrough', accent: '#1a1a2e', whyBg: '#ececf3',
+      body: '<div class="iw-goal"><strong>The big idea:</strong> "5 feet along each edge" means every edge is the same, so the crate is a cube. V = edge³.</div>',
+      why: 'There is no drawing, so picture it: a box whose length, width, and height are all 5 feet.',
+      voice: 'Question 8. Every edge is 5 feet, so the crate is a cube. Volume equals the edge cubed. Tap Next after each step.' },
+    { kind: 'step', kicker: 'Step 1', title: 'Picture the cube', num: 1, accent: '#7a3fb3', whyBg: '#f1e8fb',
+      body: "<svg class=\"gr-fig\" viewBox=\"0 0 272 210\" width=\"210\" role=\"img\" aria-label=\"Crate drawn as a cube with every edge 5 ft\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif\"><polygon points=\"40.0,50.0 160.0,50.0 212.0,20.0 92.0,20.0\" fill=\"#eef1f8\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"160.0,50.0 160.0,170.0 212.0,140.0 212.0,20.0\" fill=\"#e6e9f2\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"40.0,50.0 160.0,50.0 160.0,170.0 40.0,170.0\" fill=\"#f7f8fc\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"100.0\" y=\"192.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#7a3fb3\">5 ft</text><text x=\"200.0\" y=\"169.0\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#7a3fb3\">5 ft</text><text x=\"32.0\" y=\"115.0\" text-anchor=\"end\" font-size=\"15\" font-weight=\"800\" fill=\"#7a3fb3\">5 ft</text></svg>" + '<p class="big">' + T.a('e = 5') + ' feet</p>',
+      why: 'The words "each edge" tell you all twelve edges are 5 feet.',
+      voice: 'Step 1. The crate is a cube with every edge 5 feet.',
+      work: 'cube, edge ' + T.a('e = 5') },
+    { kind: 'step', kicker: 'Step 2', title: 'Area of the base', num: 2, accent: '#a35a00', whyBg: '#fff1dc',
+      body: '<p class="big">' + T.e('B') + ' = ' + T.a('5') + ' × ' + T.a('5') + ' = ' + T.e('25') + ' square feet</p>',
+      why: 'The bottom of the crate is a 5 by 5 square.',
+      voice: 'Step 2. The base is 5 by 5, so its area is 25 square feet.',
+      work: T.e('B') + ' = ' + T.a('5') + ' × ' + T.a('5') + ' = ' + T.e('25') },
+    { kind: 'step', kicker: 'Step 3', title: 'Multiply by the height', num: 3, accent: '#b42318', whyBg: '#fde8e6',
+      body: '<p class="big">V = ' + T.e('25') + ' × ' + T.a('5') + ' = ' + T.f('125') + ' cubic feet</p>' +
+        '<p class="big">Same thing: ' + T.a('5') + '³ = 5 × 5 × 5 = ' + T.f('125') + '</p>',
+      why: 'Five layers of 25 cubes make 125 cubes.',
+      voice: 'Step 3. 25 times 5 is 125. That is 5 cubed. The volume is 125 cubic feet.',
+      work: 'V = ' + T.a('5') + '³ = ' + T.f('125') },
+    { kind: 'step', kicker: 'Step 4', title: 'Why the other choices are traps', num: 4, accent: '#b42318', whyBg: '#fde8e6',
+      body: '<ul style="margin:.4em 0;padding-left:1.2em;line-height:1.8">' +
+        '<li>A. 15 (multiplied 5 × 3 instead of 5 × 5 × 5)</li>' +
+        '<li>B. 25 (only one face: 5 × 5 is an area, not a volume)</li>' +
+        '<li><strong>C. 125</strong> (correct)</li>' +
+        '<li>D. 150 (added up the areas of all 6 faces: 6 × 25, which measures the outside, not the space inside)</li>' +
+        '</ul>',
+      why: 'The little 3 in 5³ means use 5 as a factor three times. Volume needs all three edges multiplied.',
+      voice: 'Step 4. The traps. ayy multiplied 5 times 3. bee is only one face. dee added up all 6 faces, which measures the outside. see is correct.',
+      work: 'traps: 5 × 3, one face, 6 faces' },
+    { kind: 'answer', kicker: 'Step 5 (answer)', title: 'Volume of the crate', num: 5, accent: '#0f7a3d', whyBg: '#e3f6ea',
+      body: '<div class="iw-answerbox">Question 8 answer:<div class="iw-forms"><span class="iw-chip iw-chip-ans iw-chip-hi">C. 125</span></div></div>',
+      why: 'Volume is in cubic feet because you are counting 1 foot by 1 foot by 1 foot cubes.',
+      voice: 'Step 5. The answer is see, 125 cubic feet.',
+      work: '<span class="iw-chip iw-chip-ans iw-chip-sm">C. 125</span>' }
+  ];
+
+  var CONFIG = {
+    problem: problemHtml, slides: slides, choiceMode: 'single', autoplay: true, muted: false,
+    choices: [
+      { id: 'A', label: '15', correct: false },
+      { id: 'B', label: '25', correct: false },
+      { id: 'C', label: '125', correct: true },
+      { id: 'D', label: '150', correct: false }
+    ],
+    buildNotes: '<p>Color roles: ' + T.a('edge 5 feet') + ', ' + T.e('base area 25') + ', ' + T.f('volume 125') + '. The book has no drawing for this question; the cube in step 1 is an original SVG teaching aid only. Math checked in Python: 5³ = 125, 6 × 25 = 150.</p>'
+  };
+
+  InteractiveWalkthrough.mount(document.getElementById('iw-app'), CONFIG);
+  /* Typeset the problem pane, choices and build notes once MathJax is ready (needed before the walkthrough opens) */
+  (function ts(tries) {
+    if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+      MathJax.startup.promise.then(function () {
+        return MathJax.typesetPromise([document.getElementById('iw-problem-panel'), document.getElementById('iw-build-notes')]);
+      }).catch(function () {});
+    } else if (tries < 50) { setTimeout(function () { ts(tries + 1); }, 200); }
+  })(0);
+});
+</script>
+</body>
+</html>

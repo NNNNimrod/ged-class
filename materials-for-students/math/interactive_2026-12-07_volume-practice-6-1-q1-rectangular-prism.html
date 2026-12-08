@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 6 Volume, page 399, problems 1, walkthrough</title>
+<link rel="stylesheet" href="interactive-player.css?v=gr2">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script defer src="interactive-player.js?v=gr2"></script>
+</head>
+<body>
+<nav class="gr-topnav" aria-label="Practice 6.1 walkthroughs">
+<a href="volume-practice-6-1-walkthrough-hub_2026-12-07.html">All 9 Walkthroughs</a>
+<span class="gr-spacer"></span>
+<span class="gr-off">&larr; Prev</span>
+<a href="interactive_2026-12-07_volume-practice-6-1-q2-cube.html">Next: #2 &rarr;</a>
+</nav>
+<div id="iw-app"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  var T = {};
+  ['a','b','c','d','e','f'].forEach(function (k) {
+    T[k] = function (h) { return '<strong class="iw-term iw-term-' + k + '">' + h + '</strong>'; };
+  });
+  /* HTML stacked fraction with optional term colors on numerator / denominator */
+  function SF(num, den, nc, dc, label) {
+    return '<span class="iw-stack-frac" role="img" aria-label="' + (label || 'fraction') + '">' +
+      '<span class="iw-stack-num' + (nc ? ' iw-term iw-term-' + nc : '') + '">' + num + '</span>' +
+      '<span class="iw-stack-bar" aria-hidden="true"></span>' +
+      '<span class="iw-stack-den' + (dc ? ' iw-term iw-term-' + dc : '') + '">' + den + '</span></span>';
+  }
+
+  var TITLE_SHORT = 'volume of a rectangular prism';
+  /* Colors: b blue = 5 (front edge), a purple = 8 (depth), c green = height 4, e amber = base area 40, f red = volume 160 */
+  var problemHtml =
+    '<div data-verbatim="problem">' +
+    '<p><strong>A. Find the volume of each object to the nearest whole unit.</strong></p>' +
+    '<p><strong>1.</strong></p>' +
+    '</div>' + "<svg class=\"gr-fig\" viewBox=\"0 0 303 204\" width=\"240\" role=\"img\" aria-label=\"Rectangular prism: front edge 5, depth edge 8, height 4\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif\"><polygon points=\"40.0,68.0 160.0,68.0 243.1,20.0 123.1,20.0\" fill=\"#eef1f8\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"160.0,68.0 160.0,164.0 243.1,116.0 243.1,20.0\" fill=\"#e6e9f2\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"40.0,68.0 160.0,68.0 160.0,164.0 40.0,164.0\" fill=\"#f7f8fc\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"100.0\" y=\"186.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#1d4ed8\">5</text><text x=\"215.6\" y=\"154.0\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#7a3fb3\">8</text><text x=\"32.0\" y=\"121.0\" text-anchor=\"end\" font-size=\"15\" font-weight=\"800\" fill=\"#0f7a3d\">4</text></svg>";
+
+  var slides = [
+    { kind: 'title', kicker: 'Interactive walkthrough', title: 'Lesson 6 Volume, page 399, problems 1, walkthrough', accent: '#1a1a2e', whyBg: '#ececf3',
+      body: '<div class="iw-goal"><strong>The big idea:</strong> volume = area of the base × height.</div>' +
+        '<p>This box shape is a <strong>rectangular prism</strong>. Its top and bottom are identical rectangles, so either one can be the base.</p>',
+      why: 'Volume counts how many 1 by 1 by 1 cubes would fill the shape. The base tells you how many cubes fit in one layer, and the height tells you how many layers.',
+      voice: 'Problem 1. Volume equals the area of the base times the height. Tap Next after each step.' },
+    { kind: 'step', kicker: 'Step 1', title: 'Read the three edges', num: 1, accent: '#1d4ed8', whyBg: '#e6eeff',
+      body: '<div class="iw-chips"><span class="iw-chip">length ' + T.b('5') + '</span><span class="iw-chip">width ' + T.a('8') + '</span><span class="iw-chip">height ' + T.c('4') + '</span></div>' +
+        '<p>The ' + T.a('8') + ' edge goes back into the page. It is drawn shorter than it really is so the box looks 3D.</p>',
+      why: 'A rectangular prism always needs three measurements: length, width, and height. Each edge in the drawing gives one of them.',
+      voice: 'Step 1. The length is 5, the width going back is 8, and the height is 4.',
+      work: 'length ' + T.b('5') + ', width ' + T.a('8') + ', height ' + T.c('4') },
+    { kind: 'step', kicker: 'Step 2', title: 'Area of the base', num: 2, accent: '#a35a00', whyBg: '#fff1dc',
+      body: "<svg class=\"gr-fig\" viewBox=\"0 0 303 204\" width=\"240\" role=\"img\" aria-label=\"Rectangular prism with the top base shaded: 5 by 8 base, height 4\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif\"><polygon points=\"40.0,68.0 160.0,68.0 243.1,20.0 123.1,20.0\" fill=\"#fde9c8\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"160.0,68.0 160.0,164.0 243.1,116.0 243.1,20.0\" fill=\"#e6e9f2\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"40.0,68.0 160.0,68.0 160.0,164.0 40.0,164.0\" fill=\"#f7f8fc\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"100.0\" y=\"186.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#1d4ed8\">5</text><text x=\"215.6\" y=\"154.0\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#7a3fb3\">8</text><text x=\"32.0\" y=\"121.0\" text-anchor=\"end\" font-size=\"15\" font-weight=\"800\" fill=\"#0f7a3d\">4</text><text x=\"141.6\" y=\"49.0\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7a4a00\">base</text></svg>" + '<p class="big">' + T.e('B') + ' = ' + T.b('5') + ' × ' + T.a('8') + ' = ' + T.e('40') + '</p>',
+      why: 'The shaded top is the same rectangle as the bottom. 40 cubes fit in one layer.',
+      voice: 'Step 2. The base is 5 by 8, so its area is 5 times 8, which is 40.',
+      work: T.e('B') + ' = ' + T.b('5') + ' × ' + T.a('8') + ' = ' + T.e('40') },
+    { kind: 'step', kicker: 'Step 3', title: 'Multiply by the height', num: 3, accent: '#b42318', whyBg: '#fde8e6',
+      body: '<p class="big">V = ' + T.e('B') + ' × ' + T.c('h') + '</p>' +
+        '<p class="big">V = ' + T.e('40') + ' × ' + T.c('4') + ' = ' + T.f('160') + '</p>',
+      why: 'Four layers of 40 cubes each make 160 cubes. The order does not matter: 5 × 8 × 4 gives 160 too.',
+      voice: 'Step 3. Multiply the base by the height. 40 times 4 is 160.',
+      work: 'V = ' + T.e('40') + ' × ' + T.c('4') + ' = ' + T.f('160') },
+    { kind: 'answer', kicker: 'Step 4 (check and answer)', title: 'Volume of the prism', num: 4, accent: '#0f7a3d', whyBg: '#e3f6ea',
+      body: '<p>Check another order: ' + T.b('5') + ' × ' + T.c('4') + ' = 20, and 20 × ' + T.a('8') + ' = ' + T.f('160') + ' ✓</p>' +
+        '<p>160 is already a whole number, so no rounding is needed.</p>' +
+        '<div class="iw-answerbox">Problem 1 answer:<div class="iw-forms"><span class="iw-chip iw-chip-ans iw-chip-hi">' + T.f('160') + ' cubic units</span></div></div>',
+      why: 'Volume is always in cubic units, because you are counting cubes. Watch out for adding the edges (5 + 8 + 4 = 17); that is not volume.',
+      voice: 'Step 4. Check: 5 times 4 is 20, and 20 times 8 is 160. The volume is 160 cubic units.',
+      work: '<span class="iw-chip iw-chip-ans iw-chip-sm">' + T.f('160') + '</span>' }
+  ];
+
+  var CONFIG = {
+    problem: problemHtml, slides: slides, choiceMode: 'numeric', numericAnswer: '160', numericUnit: 'cubic units',
+    autoplay: true, muted: false,
+    buildNotes: '<p>Color roles: ' + T.b('length 5') + ', ' + T.a('width 8') + ', ' + T.c('height 4') + ', ' + T.e('base area 40') + ', ' + T.f('volume 160') + '. Diagram is an original SVG drawn to scale (front face 5 by 4, the 8 edge drawn at half length, as in any 3D sketch). Math checked in Python: 5 × 8 × 4 = 160.</p>'
+  };
+
+  InteractiveWalkthrough.mount(document.getElementById('iw-app'), CONFIG);
+  /* Typeset the problem pane, choices and build notes once MathJax is ready (needed before the walkthrough opens) */
+  (function ts(tries) {
+    if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+      MathJax.startup.promise.then(function () {
+        return MathJax.typesetPromise([document.getElementById('iw-problem-panel'), document.getElementById('iw-build-notes')]);
+      }).catch(function () {});
+    } else if (tries < 50) { setTimeout(function () { ts(tries + 1); }, 200); }
+  })(0);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 6 Volume, page 399, problems 5, walkthrough</title>
+<link rel="stylesheet" href="interactive-player.css?v=gr2">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script defer src="interactive-player.js?v=gr2"></script>
+</head>
+<body>
+<nav class="gr-topnav" aria-label="Practice 6.1 walkthroughs">
+<a href="volume-practice-6-1-walkthrough-hub_2026-12-07.html">All 9 Walkthroughs</a>
+<span class="gr-spacer"></span>
+<a href="interactive_2026-12-07_volume-practice-6-1-q4-box-standing-on-end.html">&larr; Prev: #4</a>
+<a href="interactive_2026-12-07_volume-practice-6-1-q6-short-wide-cylinder.html">Next: #6 &rarr;</a>
+</nav>
+<div id="iw-app"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  var T = {};
+  ['a','b','c','d','e','f'].forEach(function (k) {
+    T[k] = function (h) { return '<strong class="iw-term iw-term-' + k + '">' + h + '</strong>'; };
+  });
+  /* HTML stacked fraction with optional term colors on numerator / denominator */
+  function SF(num, den, nc, dc, label) {
+    return '<span class="iw-stack-frac" role="img" aria-label="' + (label || 'fraction') + '">' +
+      '<span class="iw-stack-num' + (nc ? ' iw-term iw-term-' + nc : '') + '">' + num + '</span>' +
+      '<span class="iw-stack-bar" aria-hidden="true"></span>' +
+      '<span class="iw-stack-den' + (dc ? ' iw-term iw-term-' + dc : '') + '">' + den + '</span></span>';
+  }
+
+  var TITLE_SHORT = 'volume of a cube with decimal edges';
+  /* Colors: a purple = edge 1.5, e amber = base area 2.25, f red = volume 3.375 / 3 */
+  var problemHtml =
+    '<div data-verbatim="problem">' +
+    '<p><strong>A. Find the volume of each object to the nearest whole unit.</strong></p>' +
+    '<p><strong>5.</strong></p>' +
+    '</div>' + "<svg class=\"gr-fig\" viewBox=\"0 0 272 210\" width=\"200\" role=\"img\" aria-label=\"Cube with edges 1.5, 1.5 and 1.5\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif\"><polygon points=\"40.0,50.0 160.0,50.0 212.0,20.0 92.0,20.0\" fill=\"#eef1f8\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"160.0,50.0 160.0,170.0 212.0,140.0 212.0,20.0\" fill=\"#e6e9f2\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"40.0,50.0 160.0,50.0 160.0,170.0 40.0,170.0\" fill=\"#f7f8fc\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"100.0\" y=\"192.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#1d4ed8\">1.5</text><text x=\"200.0\" y=\"169.0\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#7a3fb3\">1.5</text><text x=\"220.0\" y=\"85.0\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#0f7a3d\">1.5</text></svg>";
+
+  var slides = [
+    { kind: 'title', kicker: 'Interactive walkthrough', title: 'Lesson 6 Volume, page 399, problems 5, walkthrough', accent: '#1a1a2e', whyBg: '#ececf3',
+      body: '<div class="iw-goal"><strong>The big idea:</strong> every edge is 1.5, so this is a cube. V = edge³, then round to a whole number.</div>',
+      why: 'Decimals work the same way as whole numbers in the volume formula. Just keep track of the decimal point.',
+      voice: 'Problem 5. Every edge is 1.5, so this is a cube. Volume is the edge cubed. Then round to a whole number. Tap Next after each step.' },
+    { kind: 'step', kicker: 'Step 1', title: 'Spot the cube', num: 1, accent: '#7a3fb3', whyBg: '#f1e8fb',
+      body: '<div class="iw-chips"><span class="iw-chip">length ' + T.a('1.5') + '</span><span class="iw-chip">width ' + T.a('1.5') + '</span><span class="iw-chip">height ' + T.a('1.5') + '</span></div>' +
+        '<p class="big">' + T.a('e = 1.5') + '</p>',
+      why: 'All three edges match, so you only need the one number.',
+      voice: 'Step 1. All three edges are 1.5, so the edge is 1.5.',
+      work: 'cube, edge ' + T.a('e = 1.5') },
+    { kind: 'step', kicker: 'Step 2', title: 'Area of the base', num: 2, accent: '#a35a00', whyBg: '#fff1dc',
+      body: "<svg class=\"gr-fig\" viewBox=\"0 0 272 210\" width=\"200\" role=\"img\" aria-label=\"Cube with edges 1.5, top face shaded\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif\"><polygon points=\"40.0,50.0 160.0,50.0 212.0,20.0 92.0,20.0\" fill=\"#fde9c8\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"160.0,50.0 160.0,170.0 212.0,140.0 212.0,20.0\" fill=\"#e6e9f2\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"40.0,50.0 160.0,50.0 160.0,170.0 40.0,170.0\" fill=\"#f7f8fc\" stroke=\"#1a1a2e\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"100.0\" y=\"192.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#1d4ed8\">1.5</text><text x=\"200.0\" y=\"169.0\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#7a3fb3\">1.5</text><text x=\"220.0\" y=\"85.0\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#0f7a3d\">1.5</text><text x=\"126.0\" y=\"40.0\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7a4a00\">base</text></svg>" + '<p class="big">' + T.e('B') + ' = ' + T.a('1.5') + ' × ' + T.a('1.5') + ' = ' + T.e('2.25') + '</p>',
+      why: '15 × 15 = 225, and there are two decimal places in total, so 1.5 × 1.5 = 2.25.',
+      voice: 'Step 2. The base is 1.5 by 1.5. 1.5 times 1.5 is 2.25.',
+      work: T.e('B') + ' = ' + T.a('1.5') + ' × ' + T.a('1.5') + ' = ' + T.e('2.25') },
+    { kind: 'step', kicker: 'Step 3', title: 'Multiply by the height', num: 3, accent: '#b42318', whyBg: '#fde8e6',
+      body: '<p class="big">V = ' + T.e('2.25') + ' × ' + T.a('1.5') + ' = ' + T.f('3.375') + '</p>',
+      why: '225 × 15 = 3,375, and there are three decimal places in total, so the answer is 3.375.',
+      voice: 'Step 3. 2.25 times 1.5 is 3.375.',
+      work: 'V = ' + T.e('2.25') + ' × ' + T.a('1.5') + ' = ' + T.f('3.375') },
+    { kind: 'step', kicker: 'Step 4', title: 'Round to the nearest whole unit', num: 4, accent: '#1d4ed8', whyBg: '#e6eeff',
+      body: '<p class="big">' + T.f('3.375') + ' ≈ <strong>' + T.f('3') + '</strong></p>',
+      why: 'Look only at the tenths digit. It is 3, which is less than 5, so round down to 3.',
+      voice: 'Step 4. Round 3.375 to the nearest whole number. The tenths digit is 3, so round down to 3.',
+      work: T.f('3.375') + ' ≈ ' + T.f('3') },
+    { kind: 'answer', kicker: 'Step 5 (check and answer)', title: 'Volume of the cube', num: 5, accent: '#0f7a3d', whyBg: '#e3f6ea',
+      body: '<p>Does it make sense? A cube with edge 1 holds 1, and a cube with edge 2 holds 8. Edge 1.5 is in between, and so is ' + T.f('3.375') + '. ✓</p>' +
+        '<p>Trap: 1.5 × 3 = 4.5 is not 1.5³. The little 3 means multiply 1.5 by itself three times.</p>' +
+        '<div class="iw-answerbox">Problem 5 answer:<div class="iw-forms"><span class="iw-chip iw-chip-ans iw-chip-hi">' + T.f('3') + ' cubic units</span></div></div>',
+      why: 'Comparing with easy whole-number cubes is a quick way to catch a decimal slip.',
+      voice: 'Step 5. A cube with edge 1 holds 1, and edge 2 holds 8, so 3.375 makes sense. Rounded, the volume is 3 cubic units.',
+      work: '<span class="iw-chip iw-chip-ans iw-chip-sm">' + T.f('3') + '</span>' }
+  ];
+
+  var CONFIG = {
+    problem: problemHtml, slides: slides, choiceMode: 'numeric', numericAnswer: '3', numericUnit: 'cubic units',
+    autoplay: true, muted: false,
+    buildNotes: '<p>Color roles: ' + T.a('edge 1.5') + ', ' + T.e('base area 2.25') + ', ' + T.f('volume 3.375, rounded to 3') + '. Diagram is an original SVG cube with labels placed as on the page (front bottom edge, depth edge, right vertical edge). Math checked in Python: 1.5³ = 3.375.</p>'
+  };
+
+  InteractiveWalkthrough.mount(document.getElementById('iw-app'), CONFIG);
+  /* Typeset the problem pane, choices and build notes once MathJax is ready (needed before the walkthrough opens) */
+  (function ts(tries) {
+    if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+      MathJax.startup.promise.then(function () {
+        return MathJax.typesetPromise([document.getElementById('iw-problem-panel'), document.getElementById('iw-build-notes')]);
+      }).catch(function () {});
+    } else if (tries < 50) { setTimeout(function () { ts(tries + 1); }, 200); }
+  })(0);
+});
+</script>
+</body>
+</html>
