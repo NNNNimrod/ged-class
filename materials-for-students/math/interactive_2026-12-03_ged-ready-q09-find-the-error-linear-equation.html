@@ -3,19 +3,30 @@
 <head><meta name="ged-students" content="S001">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GED Ready Math, question 9, find the error in solving an equation, walkthrough</title>
+<title>Math practice, question 9, find the error in solving an equation, walkthrough</title>
 <link rel="stylesheet" href="interactive-player.css?v=gr2">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 <script defer src="interactive-player.js?v=gr2"></script>
+<style>
+.gr-skills{max-width:1100px;margin:0 auto;padding:8px 14px 0;box-sizing:border-box}
+.gr-skills-in{border-left:4px solid #1d4ed8;background:#eef2ff;padding:6px 10px;font-size:.85em;line-height:1.4;color:var(--ink,#1a1a2e)}
+.gr-skills p{margin:2px 0;overflow-wrap:anywhere}
+@media (max-width:640px){.gr-skills{padding:6px 8px 0}.gr-skills-in{font-size:.8em}}
+.iw-calc-line{margin:.6em 0 .2em;line-height:2.1}
+.iw-calc-label{font-weight:800;color:#1a1a2e}
+.iw-key{display:inline-block;min-width:1.5em;padding:.05em .45em;margin:0 .08em;border:1.5px solid #6b7280;border-radius:6px;background:#f3f4f6;color:#111827;font-family:inherit;font-weight:700;font-size:.95em;line-height:1.5;text-align:center;white-space:nowrap}
+.iw-key-res{font-weight:700}
+</style>
 </head>
 <body>
-<nav class="gr-topnav" aria-label="GED Ready walkthroughs">
+<nav class="gr-topnav" aria-label="Math practice walkthroughs">
 <a href="ged-ready-math-walkthrough-hub_2026-12-03.html">All 11 Walkthroughs</a>
 <span class="gr-spacer"></span>
 <a href="interactive_2026-12-03_ged-ready-q08-graph-linear-equation.html">&larr; Prev: Q8</a>
 <a href="interactive_2026-12-03_ged-ready-q10-cone-height-from-volume.html">Next: Q10 &rarr;</a>
 </nav>
+<section class="gr-skills" aria-label="Standards for this problem"><div class="gr-skills-in"><p><strong>CASAS skill:</strong> M2.2.9 Use inverse operations and properties of equality to justify steps used in simplifying and solving more complex linear equations</p><p><strong>CRSS skill:</strong> A.REI.1 Explain each step in solving a simple equation as following from the equality of numbers asserted at the previous step</p></div></section>
 <div id="iw-app"></div>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -54,11 +65,11 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   var slides = [
-    { kind: 'title', kicker: 'Interactive walkthrough', title: 'GED Ready Math, question 9, find the error in solving an equation, walkthrough', accent: '#1a1a2e', whyBg: '#ececf3',
+    { kind: 'title', kicker: 'Interactive walkthrough', title: 'Math practice, question 9, find the error in solving an equation, walkthrough', accent: '#1a1a2e', whyBg: '#ececf3',
       body: '<div class="iw-goal"><strong>The big idea:</strong> redo each step yourself and compare. The first step that does not match is the error.</div>' +
         '<p>Check Step 1, then Step 2, and so on. Stop at the first mistake.</p>',
       why: 'Later steps can follow correctly from a wrong line, so the error is the <strong>first</strong> step that breaks the rules.',
-      voice: 'GED Ready question 9. Redo each step yourself and compare. The first step that does not match is the error. Tap Next after each step.' },
+      voice: 'Math practice, question 9. Redo each step yourself and compare. The first step that does not match is the error. Tap Next after each step.' },
     { kind: 'step', kicker: 'Step 1', title: 'Check Step 1: distribute the 3', num: 1, accent: '#7a3fb3', whyBg: '#f1e8fb',
       body: '<p class="iw-distribute-caption">Branching arrows = distribute</p>' + distSvg +
         '<p class="big">' + T.a('3') + '(' + T.b('x') + ' + ' + T.c('6') + ') = ' + T.a('3') + '·' + T.b('x') + ' + ' + T.a('3') + '·' + T.c('6') + ' = 3x + ' + T.d('18') + '</p>' +

@@ -3,19 +3,30 @@
 <head><meta name="ged-students" content="S001">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GED Ready Math, question 2, surface area of a sphere, walkthrough</title>
+<title>Math practice, question 2, surface area of a sphere, walkthrough</title>
 <link rel="stylesheet" href="interactive-player.css?v=gr2">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 <script defer src="interactive-player.js?v=gr2"></script>
+<style>
+.gr-skills{max-width:1100px;margin:0 auto;padding:8px 14px 0;box-sizing:border-box}
+.gr-skills-in{border-left:4px solid #1d4ed8;background:#eef2ff;padding:6px 10px;font-size:.85em;line-height:1.4;color:var(--ink,#1a1a2e)}
+.gr-skills p{margin:2px 0;overflow-wrap:anywhere}
+@media (max-width:640px){.gr-skills{padding:6px 8px 0}.gr-skills-in{font-size:.8em}}
+.iw-calc-line{margin:.6em 0 .2em;line-height:2.1}
+.iw-calc-label{font-weight:800;color:#1a1a2e}
+.iw-key{display:inline-block;min-width:1.5em;padding:.05em .45em;margin:0 .08em;border:1.5px solid #6b7280;border-radius:6px;background:#f3f4f6;color:#111827;font-family:inherit;font-weight:700;font-size:.95em;line-height:1.5;text-align:center;white-space:nowrap}
+.iw-key-res{font-weight:700}
+</style>
 </head>
 <body>
-<nav class="gr-topnav" aria-label="GED Ready walkthroughs">
+<nav class="gr-topnav" aria-label="Math practice walkthroughs">
 <a href="ged-ready-math-walkthrough-hub_2026-12-03.html">All 11 Walkthroughs</a>
 <span class="gr-spacer"></span>
 <span class="gr-off">&larr; Prev</span>
 <a href="interactive_2026-12-03_ged-ready-q03-budget-inequality.html">Next: Q3 &rarr;</a>
 </nav>
+<section class="gr-skills" aria-label="Standards for this problem"><div class="gr-skills-in"><p><strong>CASAS skill:</strong> M4.3.6 Calculate volume and surface area of rectangular and other common shapes, using a given formula</p><p><strong>CRSS skill:</strong> 7.G.6 Solve real-world and mathematical problems involving area, volume and surface area of two- and three- dimensional objects composed of triangles, quadrilaterals, polygons, cubes, and right prisms</p></div></section>
 <div id="iw-app"></div>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -43,11 +54,11 @@ document.addEventListener('DOMContentLoaded', function () {
     '<p style="font-size:.85em;color:var(--muted)">Formula sheet: \\(SA = 4\\pi r^2\\), use \\(\\pi \\approx 3.14\\)</p>';
 
   var slides = [
-    { kind: 'title', kicker: 'Interactive walkthrough', title: 'GED Ready Math, question 2, surface area of a sphere, walkthrough', accent: '#1a1a2e', whyBg: '#ececf3',
+    { kind: 'title', kicker: 'Interactive walkthrough', title: 'Math practice, question 2, surface area of a sphere, walkthrough', accent: '#1a1a2e', whyBg: '#ececf3',
       body: '<div class="iw-goal"><strong>The big idea:</strong> the sphere formula uses the ' + T.b('radius') + ', but the problem gives the ' + T.d('diameter') + '. Cut the diameter in half first.</div>' +
         '<p>You will find the ' + T.b('radius') + ', square it, and multiply by 4 and by \\(\\pi\\).</p>',
       why: 'Most mistakes on sphere and circle problems come from using the diameter where the formula wants the radius.',
-      voice: 'GED Ready question 2. The sphere formula uses the radius, but the problem gives the diameter. Cut the diameter in half first. Tap Next after each step.' },
+      voice: 'Math practice, question 2. The sphere formula uses the radius, but the problem gives the diameter. Cut the diameter in half first. Tap Next after each step.' },
     { kind: 'step', kicker: 'Step 1', title: 'What is it asking?', num: 1, accent: '#7a3fb3', whyBg: '#f1e8fb',
       body: '<p>It wants the ' + T.a('surface area') + ' of a sphere, rounded to the ' + T.f('nearest square inch') + '.</p>' +
         '<p>Surface area is the outside skin of the ball, so the units are square inches.</p>',
