@@ -13,6 +13,10 @@
 .gr-skills-in{border-left:4px solid #1d4ed8;background:#eef2ff;padding:6px 10px;font-size:.85em;line-height:1.4;color:var(--ink,#1a1a2e)}
 .gr-skills p{margin:2px 0;overflow-wrap:anywhere}
 @media (max-width:640px){.gr-skills{padding:6px 8px 0}.gr-skills-in{font-size:.8em}}
+.iw-calc-line{margin:.6em 0 .2em;line-height:2.1}
+.iw-calc-label{font-weight:800;color:#1a1a2e}
+.iw-key{display:inline-block;min-width:1.5em;padding:.05em .45em;margin:0 .08em;border:1.5px solid #6b7280;border-radius:6px;background:#f3f4f6;color:#111827;font-family:inherit;font-weight:700;font-size:.95em;line-height:1.5;text-align:center;white-space:nowrap}
+.iw-key-res{font-weight:700}
 </style>
 </head>
 <body>
@@ -39,6 +43,14 @@ document.addEventListener('DOMContentLoaded', function () {
       '<span class="iw-stack-den' + (dc ? ' iw-term iw-term-' + dc : '') + '">' + den + '</span></span>';
   }
 
+  /* TI-30XS key boxes (rule 21): keystrokes as one string; each key label is its own token separated by spaces, e.g. '5 × 8 enter' */
+  function K(k) { return '<kbd class="iw-key">' + k + '</kbd>'; }
+  function KEYS(seq) { return seq.split(' ').map(K).join(' '); }
+  function CALC(seq, resultHtml) {
+    return '<p class="iw-calc-line"><span class="iw-calc-label">Calculator input:</span> ' + KEYS(seq) +
+      (resultHtml ? ' <span class="iw-key-res">shows ' + resultHtml + '</span>' : '') + '</p>';
+  }
+
   var TITLE_SHORT = 'volume of a short wide cylinder';
   /* Colors: b blue = radius 5, c green = height 3, e amber = Base area 78.5, f red = volume */
   var problemHtml =
@@ -60,21 +72,24 @@ document.addEventListener('DOMContentLoaded', function () {
       voice: 'Step 1. The 5 goes from the center to the edge, so the radius is 5. The height is 3.',
       work: T.b('r = 5') + ', ' + T.c('h = 3') },
     { kind: 'step', kicker: 'Step 2', title: 'Area of the circle Base', num: 2, accent: '#a35a00', whyBg: '#fff1dc',
-      body: "<svg class=\"gr-fig\" viewBox=\"0 0 330 163\" width=\"260\" role=\"img\" aria-label=\"Short wide cylinder with the circular top Base shaded: radius 5, height 3\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif\"><path d=\"M40.0 56.4 V122.4 A110.0 26.4 0 0 0 260.0 122.4 V56.4\" fill=\"#eef1f8\" stroke=\"#1a1a2e\" stroke-width=\"2\"/><ellipse cx=\"150.0\" cy=\"56.4\" rx=\"110.0\" ry=\"26.4\" fill=\"#fde9c8\" stroke=\"#1a1a2e\" stroke-width=\"2\"/><circle cx=\"150.0\" cy=\"56.4\" r=\"3.5\" fill=\"#1a1a2e\"/><line x1=\"150.0\" y1=\"56.4\" x2=\"260.0\" y2=\"56.4\" stroke=\"#1d4ed8\" stroke-width=\"3\"/><path d=\"M298.0 50.4 C270.0 26.4 210.5 30.4 209.0 51.4\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/><path d=\"M209.0 53.4 l-5 -9 l9 1 z\" fill=\"#1d4ed8\"/><text x=\"302.0\" y=\"56.4\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#1d4ed8\">5</text><line x1=\"17.0\" y1=\"56.4\" x2=\"31.0\" y2=\"56.4\" stroke=\"#0f7a3d\" stroke-width=\"1.6\"/><line x1=\"17.0\" y1=\"122.4\" x2=\"31.0\" y2=\"122.4\" stroke=\"#0f7a3d\" stroke-width=\"1.6\"/><line x1=\"24.0\" y1=\"56.4\" x2=\"24.0\" y2=\"122.4\" stroke=\"#0f7a3d\" stroke-width=\"2\"/><text x=\"16.0\" y=\"94.4\" text-anchor=\"end\" font-size=\"15\" font-weight=\"800\" fill=\"#0f7a3d\">3</text><text x=\"100.5\" y=\"61.4\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7a4a00\">Base</text></svg>" + '<p class="big">' + T.e('B') + ' = \\(\\pi\\) × ' + T.b('5') + '² = 3.14 × 25 = ' + T.e('78.5') + '</p>',
+      body: "<svg class=\"gr-fig\" viewBox=\"0 0 330 163\" width=\"260\" role=\"img\" aria-label=\"Short wide cylinder with the circular top Base shaded: radius 5, height 3\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif\"><path d=\"M40.0 56.4 V122.4 A110.0 26.4 0 0 0 260.0 122.4 V56.4\" fill=\"#eef1f8\" stroke=\"#1a1a2e\" stroke-width=\"2\"/><ellipse cx=\"150.0\" cy=\"56.4\" rx=\"110.0\" ry=\"26.4\" fill=\"#fde9c8\" stroke=\"#1a1a2e\" stroke-width=\"2\"/><circle cx=\"150.0\" cy=\"56.4\" r=\"3.5\" fill=\"#1a1a2e\"/><line x1=\"150.0\" y1=\"56.4\" x2=\"260.0\" y2=\"56.4\" stroke=\"#1d4ed8\" stroke-width=\"3\"/><path d=\"M298.0 50.4 C270.0 26.4 210.5 30.4 209.0 51.4\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/><path d=\"M209.0 53.4 l-5 -9 l9 1 z\" fill=\"#1d4ed8\"/><text x=\"302.0\" y=\"56.4\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#1d4ed8\">5</text><line x1=\"17.0\" y1=\"56.4\" x2=\"31.0\" y2=\"56.4\" stroke=\"#0f7a3d\" stroke-width=\"1.6\"/><line x1=\"17.0\" y1=\"122.4\" x2=\"31.0\" y2=\"122.4\" stroke=\"#0f7a3d\" stroke-width=\"1.6\"/><line x1=\"24.0\" y1=\"56.4\" x2=\"24.0\" y2=\"122.4\" stroke=\"#0f7a3d\" stroke-width=\"2\"/><text x=\"16.0\" y=\"94.4\" text-anchor=\"end\" font-size=\"15\" font-weight=\"800\" fill=\"#0f7a3d\">3</text><text x=\"100.5\" y=\"61.4\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7a4a00\">Base</text></svg>" + '<p class="big">' + T.e('B') + ' = \\(\\pi\\) × ' + T.b('5') + '² = 3.14 × 25 = ' + T.e('78.5') + '</p>' +
+        CALC('π × 5 x² enter', 'about 78.54'),
       why: T.b('5') + '² = 5 × 5 = 25. Then 3.14 × 25 = 78.5.',
-      voice: 'Step 2. The circle area is pi times 5 squared. 5 squared is 25, and 3.14 times 25 is 78.5.',
+      voice: 'Step 2. The circle area is pi times 5 squared. 5 squared is 25, and 3.14 times 25 is 78.5. Calculator input: type pi, times, 5, x squared, enter. It shows about 78.54.',
       work: T.e('B') + ' = 3.14 × 25 = ' + T.e('78.5') },
     { kind: 'step', kicker: 'Step 3', title: 'Multiply by the height', num: 3, accent: '#b42318', whyBg: '#fde8e6',
       body: '<p class="big">V = ' + T.e('78.5') + ' × ' + T.c('3') + ' = ' + T.f('235.5') + '</p>' +
-        '<p style="text-align:center">To the nearest whole unit: ' + T.f('235.5') + ' rounds up to <strong>' + T.f('236') + '</strong></p>',
+        '<p style="text-align:center">To the nearest whole unit: ' + T.f('235.5') + ' rounds up to <strong>' + T.f('236') + '</strong></p>' +
+        CALC('π × 5 x² × 3 enter', 'about 235.62, which rounds to 236'),
       why: 'The tenths digit is exactly 5, and 5 or more rounds up.',
-      voice: 'Step 3. 78.5 times 3 is 235.5. The tenths digit is 5, so round up to 236.',
+      voice: 'Step 3. 78.5 times 3 is 235.5. The tenths digit is 5, so round up to 236. Calculator input: type pi, times, 5, x squared, times 3, enter. It shows about 235.62, which rounds to 236.',
       work: 'V = ' + T.e('78.5') + ' × ' + T.c('3') + ' = ' + T.f('235.5') + ' ≈ ' + T.f('236') },
     { kind: 'answer', kicker: 'Step 4 (check and answer)', title: 'Volume of the cylinder', num: 4, accent: '#0f7a3d', whyBg: '#e3f6ea',
       body: '<p>Trap: forgetting to square gives 3.14 × 5 × 3 = 47.1, much too small for a container 10 across.</p>' +
+        CALC('π × 5 × 3 enter', 'about 47.12') +
         '<div class="iw-answerbox">Problem 6 answer:<div class="iw-forms"><span class="iw-chip iw-chip-ans iw-chip-hi">' + T.f('236') + ' cubic units</span></div></div>',
       why: 'If you use the pi key on a calculator you get 235.6, which also rounds to 236.',
-      voice: 'Step 4. Forgetting to square the radius gives 47.1, which is much too small. The volume is 236 cubic units.',
+      voice: 'Step 4. Forgetting to square the radius gives 47.1, which is much too small. The volume is 236 cubic units. Calculator input for the trap: type pi, times, 5, times 3, enter. It shows about 47.12.',
       work: '<span class="iw-chip iw-chip-ans iw-chip-sm">' + T.f('236') + '</span>' }
   ];
 

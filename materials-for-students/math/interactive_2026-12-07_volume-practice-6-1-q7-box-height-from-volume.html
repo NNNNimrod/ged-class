@@ -13,6 +13,10 @@
 .gr-skills-in{border-left:4px solid #1d4ed8;background:#eef2ff;padding:6px 10px;font-size:.85em;line-height:1.4;color:var(--ink,#1a1a2e)}
 .gr-skills p{margin:2px 0;overflow-wrap:anywhere}
 @media (max-width:640px){.gr-skills{padding:6px 8px 0}.gr-skills-in{font-size:.8em}}
+.iw-calc-line{margin:.6em 0 .2em;line-height:2.1}
+.iw-calc-label{font-weight:800;color:#1a1a2e}
+.iw-key{display:inline-block;min-width:1.5em;padding:.05em .45em;margin:0 .08em;border:1.5px solid #6b7280;border-radius:6px;background:#f3f4f6;color:#111827;font-family:inherit;font-weight:700;font-size:.95em;line-height:1.5;text-align:center;white-space:nowrap}
+.iw-key-res{font-weight:700}
 </style>
 </head>
 <body>
@@ -39,6 +43,14 @@ document.addEventListener('DOMContentLoaded', function () {
       '<span class="iw-stack-den' + (dc ? ' iw-term iw-term-' + dc : '') + '">' + den + '</span></span>';
   }
 
+  /* TI-30XS key boxes (rule 21): keystrokes as one string; each key label is its own token separated by spaces, e.g. '5 × 8 enter' */
+  function K(k) { return '<kbd class="iw-key">' + k + '</kbd>'; }
+  function KEYS(seq) { return seq.split(' ').map(K).join(' '); }
+  function CALC(seq, resultHtml) {
+    return '<p class="iw-calc-line"><span class="iw-calc-label">Calculator input:</span> ' + KEYS(seq) +
+      (resultHtml ? ' <span class="iw-key-res">shows ' + resultHtml + '</span>' : '') + '</p>';
+  }
+
   var TITLE_SHORT = 'height of a box from its volume';
   /* Colors: a purple = 4 ft (one edge), b blue = 4 ft (other edge), e amber = Base area 16, f red = volume 80, c green = height */
   var problemHtml =
@@ -61,15 +73,17 @@ document.addEventListener('DOMContentLoaded', function () {
       voice: 'Step 1. The length and width are both 4 feet. The volume is 80 cubic feet. The height is unknown.',
       work: T.a('4') + ', ' + T.b('4') + ', V = ' + T.f('80') + ', ' + T.c('h = ?') },
     { kind: 'step', kicker: 'Step 2', title: 'Area of the Base', num: 2, accent: '#a35a00', whyBg: '#fff1dc',
-      body: '<p class="big">' + T.e('B') + ' = ' + T.a('4') + ' × ' + T.b('4') + ' = ' + T.e('16') + ' square feet</p>',
+      body: '<p class="big">' + T.e('B') + ' = ' + T.a('4') + ' × ' + T.b('4') + ' = ' + T.e('16') + ' square feet</p>' +
+        CALC('4 x² enter', '16'),
       why: 'The bottom of the box is a 4 by 4 square, so 16 cubes of 1 cubic foot fit in one layer.',
-      voice: 'Step 2. The Base is 4 by 4, so its area is 16 square feet.',
+      voice: 'Step 2. The Base is 4 by 4, so its area is 16 square feet. Calculator input: type 4, x squared, enter. It shows 16.',
       work: T.e('B') + ' = ' + T.a('4') + ' × ' + T.b('4') + ' = ' + T.e('16') },
     { kind: 'step', kicker: 'Step 3', title: 'Divide to find the height', num: 3, accent: '#0f7a3d', whyBg: '#e3f6ea',
       body: '<p class="big">' + T.f('80') + ' = ' + T.e('16') + ' × ' + T.c('h') + '</p>' +
-        '<div class="iw-frac-work-row"><span>' + T.c('h') + ' =</span>' + SF('80', '16', 'f', 'e', '80 over 16') + '<span class="iw-frac-eq">=</span><span>' + T.c('5') + '</span></div>',
+        '<div class="iw-frac-work-row"><span>' + T.c('h') + ' =</span>' + SF('80', '16', 'f', 'e', '80 over 16') + '<span class="iw-frac-eq">=</span><span>' + T.c('5') + '</span></div>' +
+        CALC('80 ÷ 16 enter', '5'),
       why: 'How many layers of 16 make 80? 16 × 5 = 80, so 5 layers. Each layer is 1 foot tall.',
-      voice: 'Step 3. 80 equals 16 times h. Divide 80 by 16 to get 5. The height is 5 feet.',
+      voice: 'Step 3. 80 equals 16 times h. Divide 80 by 16 to get 5. The height is 5 feet. Calculator input: type 80 divided by 16, enter. It shows 5.',
       work: T.c('h') + ' = ' + T.f('80') + ' ÷ ' + T.e('16') + ' = ' + T.c('5') },
     { kind: 'step', kicker: 'Step 4', title: 'Why the other choices are traps', num: 4, accent: '#b42318', whyBg: '#fde8e6',
       body: '<ul style="margin:.4em 0;padding-left:1.2em;line-height:1.8">' +
@@ -83,9 +97,10 @@ document.addEventListener('DOMContentLoaded', function () {
       work: 'traps: 4 + 4, Base area, one edge' },
     { kind: 'answer', kicker: 'Step 5 (check and answer)', title: 'Does it make sense?', num: 5, accent: '#0f7a3d', whyBg: '#e3f6ea',
       body: '<p>Check: ' + T.a('4') + ' × ' + T.b('4') + ' × ' + T.c('5') + ' = ' + T.f('80') + ' ✓</p>' +
+        CALC('4 × 4 × 5 enter', '80') +
         '<div class="iw-answerbox">Question 7 answer:<div class="iw-forms"><span class="iw-chip iw-chip-ans iw-chip-hi">A. 5</span></div></div>',
       why: 'Putting your answer back into V = length × width × height should give the volume in the problem.',
-      voice: 'Step 5. Check: 4 times 4 times 5 is 80. The answer is ayy, 5 feet.',
+      voice: 'Step 5. Check: 4 times 4 times 5 is 80. The answer is ayy, 5 feet. Calculator input for the check: type 4 times 4 times 5, enter. It shows 80.',
       work: '<span class="iw-chip iw-chip-ans iw-chip-sm">A. 5</span>' }
   ];
 
