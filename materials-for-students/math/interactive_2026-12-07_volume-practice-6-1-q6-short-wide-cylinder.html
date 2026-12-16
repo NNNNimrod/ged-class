@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', function () {
     '<p><strong>A. Find the volume of each object to the nearest whole unit.</strong></p>' +
     '<p><strong>6.</strong></p>' +
     '</div>' + "<svg class=\"gr-fig\" viewBox=\"0 0 330 163\" width=\"260\" role=\"img\" aria-label=\"Short wide cylinder: radius 5 from the center of the top to the edge, height 3\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif\"><path d=\"M40.0 56.4 V122.4 A110.0 26.4 0 0 0 260.0 122.4 V56.4\" fill=\"#eef1f8\" stroke=\"#1a1a2e\" stroke-width=\"2\"/><ellipse cx=\"150.0\" cy=\"56.4\" rx=\"110.0\" ry=\"26.4\" fill=\"#f7f8fc\" stroke=\"#1a1a2e\" stroke-width=\"2\"/><circle cx=\"150.0\" cy=\"56.4\" r=\"3.5\" fill=\"#1a1a2e\"/><line x1=\"150.0\" y1=\"56.4\" x2=\"260.0\" y2=\"56.4\" stroke=\"#1d4ed8\" stroke-width=\"3\"/><path d=\"M298.0 50.4 C270.0 26.4 210.5 30.4 209.0 51.4\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/><path d=\"M209.0 53.4 l-5 -9 l9 1 z\" fill=\"#1d4ed8\"/><text x=\"302.0\" y=\"56.4\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#1d4ed8\">5</text><line x1=\"17.0\" y1=\"56.4\" x2=\"31.0\" y2=\"56.4\" stroke=\"#0f7a3d\" stroke-width=\"1.6\"/><line x1=\"17.0\" y1=\"122.4\" x2=\"31.0\" y2=\"122.4\" stroke=\"#0f7a3d\" stroke-width=\"1.6\"/><line x1=\"24.0\" y1=\"56.4\" x2=\"24.0\" y2=\"122.4\" stroke=\"#0f7a3d\" stroke-width=\"2\"/><text x=\"16.0\" y=\"94.4\" text-anchor=\"end\" font-size=\"15\" font-weight=\"800\" fill=\"#0f7a3d\">3</text></svg>" +
-    '<p style="font-size:.85em;color:var(--muted)">Use \\(V = \\pi r^2 h\\) and \\(\\pi \\approx 3.14\\)</p>';
+    '<p style="font-size:.85em;color:var(--muted)">Use \\(V = \\pi r^2 h\\). Keep \\(\\pi\\) as the symbol and use the \\(\\pi\\) key on the calculator.</p>';
 
   var slides = [
     { kind: 'title', kicker: 'Interactive walkthrough', title: 'Lesson 6 Volume, page 399, problems 6, walkthrough', accent: '#1a1a2e', whyBg: '#ececf3',
@@ -72,31 +72,31 @@ document.addEventListener('DOMContentLoaded', function () {
       voice: 'Step 1. The 5 goes from the center to the edge, so the radius is 5. The height is 3.',
       work: T.b('r = 5') + ', ' + T.c('h = 3') },
     { kind: 'step', kicker: 'Step 2', title: 'Area of the circle Base', num: 2, accent: '#a35a00', whyBg: '#fff1dc',
-      body: "<svg class=\"gr-fig\" viewBox=\"0 0 330 163\" width=\"260\" role=\"img\" aria-label=\"Short wide cylinder with the circular top Base shaded: radius 5, height 3\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif\"><path d=\"M40.0 56.4 V122.4 A110.0 26.4 0 0 0 260.0 122.4 V56.4\" fill=\"#eef1f8\" stroke=\"#1a1a2e\" stroke-width=\"2\"/><ellipse cx=\"150.0\" cy=\"56.4\" rx=\"110.0\" ry=\"26.4\" fill=\"#fde9c8\" stroke=\"#1a1a2e\" stroke-width=\"2\"/><circle cx=\"150.0\" cy=\"56.4\" r=\"3.5\" fill=\"#1a1a2e\"/><line x1=\"150.0\" y1=\"56.4\" x2=\"260.0\" y2=\"56.4\" stroke=\"#1d4ed8\" stroke-width=\"3\"/><path d=\"M298.0 50.4 C270.0 26.4 210.5 30.4 209.0 51.4\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/><path d=\"M209.0 53.4 l-5 -9 l9 1 z\" fill=\"#1d4ed8\"/><text x=\"302.0\" y=\"56.4\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#1d4ed8\">5</text><line x1=\"17.0\" y1=\"56.4\" x2=\"31.0\" y2=\"56.4\" stroke=\"#0f7a3d\" stroke-width=\"1.6\"/><line x1=\"17.0\" y1=\"122.4\" x2=\"31.0\" y2=\"122.4\" stroke=\"#0f7a3d\" stroke-width=\"1.6\"/><line x1=\"24.0\" y1=\"56.4\" x2=\"24.0\" y2=\"122.4\" stroke=\"#0f7a3d\" stroke-width=\"2\"/><text x=\"16.0\" y=\"94.4\" text-anchor=\"end\" font-size=\"15\" font-weight=\"800\" fill=\"#0f7a3d\">3</text><text x=\"100.5\" y=\"61.4\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7a4a00\">Base</text></svg>" + '<p class="big">' + T.e('B') + ' = \\(\\pi\\) × ' + T.b('5') + '² = 3.14 × 25 = ' + T.e('78.5') + '</p>' +
+      body: "<svg class=\"gr-fig\" viewBox=\"0 0 330 163\" width=\"260\" role=\"img\" aria-label=\"Short wide cylinder with the circular top Base shaded: radius 5, height 3\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif\"><path d=\"M40.0 56.4 V122.4 A110.0 26.4 0 0 0 260.0 122.4 V56.4\" fill=\"#eef1f8\" stroke=\"#1a1a2e\" stroke-width=\"2\"/><ellipse cx=\"150.0\" cy=\"56.4\" rx=\"110.0\" ry=\"26.4\" fill=\"#fde9c8\" stroke=\"#1a1a2e\" stroke-width=\"2\"/><circle cx=\"150.0\" cy=\"56.4\" r=\"3.5\" fill=\"#1a1a2e\"/><line x1=\"150.0\" y1=\"56.4\" x2=\"260.0\" y2=\"56.4\" stroke=\"#1d4ed8\" stroke-width=\"3\"/><path d=\"M298.0 50.4 C270.0 26.4 210.5 30.4 209.0 51.4\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/><path d=\"M209.0 53.4 l-5 -9 l9 1 z\" fill=\"#1d4ed8\"/><text x=\"302.0\" y=\"56.4\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#1d4ed8\">5</text><line x1=\"17.0\" y1=\"56.4\" x2=\"31.0\" y2=\"56.4\" stroke=\"#0f7a3d\" stroke-width=\"1.6\"/><line x1=\"17.0\" y1=\"122.4\" x2=\"31.0\" y2=\"122.4\" stroke=\"#0f7a3d\" stroke-width=\"1.6\"/><line x1=\"24.0\" y1=\"56.4\" x2=\"24.0\" y2=\"122.4\" stroke=\"#0f7a3d\" stroke-width=\"2\"/><text x=\"16.0\" y=\"94.4\" text-anchor=\"end\" font-size=\"15\" font-weight=\"800\" fill=\"#0f7a3d\">3</text><text x=\"100.5\" y=\"61.4\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#7a4a00\">Base</text></svg>" + '<p class="big">' + T.e('B') + ' = \\(\\pi\\) × ' + T.b('5') + '² = ' + T.e('25π') + ' ≈ ' + T.e('78.54') + '</p>' +
         CALC('π × 5 x² enter', 'about 78.54'),
-      why: T.b('5') + '² = 5 × 5 = 25. Then 3.14 × 25 = 78.5.',
-      voice: 'Step 2. The circle area is pi times 5 squared. 5 squared is 25, and 3.14 times 25 is 78.5. Calculator input: type pi, times, 5, x squared, enter. It shows about 78.54.',
-      work: T.e('B') + ' = 3.14 × 25 = ' + T.e('78.5') },
+      why: T.b('5') + '² = 5 × 5 = 25. Then multiply by π: 25π is about 78.54.',
+      voice: 'Step 2. The circle area is pi times 5 squared. 5 squared is 25, so the area is 25 pi, about 78.54. Calculator input: type pi, times, 5, x squared, enter. It shows about 78.54.',
+      work: T.e('B') + ' = ' + T.e('25π') + ' ≈ ' + T.e('78.54') },
     { kind: 'step', kicker: 'Step 3', title: 'Multiply by the height', num: 3, accent: '#b42318', whyBg: '#fde8e6',
-      body: '<p class="big">V = ' + T.e('78.5') + ' × ' + T.c('3') + ' = ' + T.f('235.5') + '</p>' +
-        '<p style="text-align:center">To the nearest whole unit: ' + T.f('235.5') + ' rounds up to <strong>' + T.f('236') + '</strong></p>' +
+      body: '<p class="big">V = \\(\\pi\\) × ' + T.b('5') + '² × ' + T.c('3') + ' = ' + T.f('75π') + ' ≈ ' + T.f('235.62') + '</p>' +
+        '<p style="text-align:center">To the nearest whole unit: ' + T.f('235.62') + ' rounds up to <strong>' + T.f('236') + '</strong></p>' +
         CALC('π × 5 x² × 3 enter', 'about 235.62, which rounds to 236'),
-      why: 'The tenths digit is exactly 5, and 5 or more rounds up.',
-      voice: 'Step 3. 78.5 times 3 is 235.5. The tenths digit is 5, so round up to 236. Calculator input: type pi, times, 5, x squared, times 3, enter. It shows about 235.62, which rounds to 236.',
-      work: 'V = ' + T.e('78.5') + ' × ' + T.c('3') + ' = ' + T.f('235.5') + ' ≈ ' + T.f('236') },
+      why: 'The tenths digit is 6, which is 5 or more, so round up.',
+      voice: 'Step 3. Volume equals pi times 5 squared times 3, which is 75 pi, about 235.62. The tenths digit is 6, so round up to 236. Calculator input: type pi, times, 5, x squared, times 3, enter. It shows about 235.62, which rounds to 236.',
+      work: 'V = ' + T.f('75π') + ' ≈ ' + T.f('235.62') + ' ≈ ' + T.f('236') },
     { kind: 'answer', kicker: 'Step 4 (check and answer)', title: 'Volume of the cylinder', num: 4, accent: '#0f7a3d', whyBg: '#e3f6ea',
-      body: '<p>Trap: forgetting to square gives 3.14 × 5 × 3 = 47.1, much too small for a container 10 across.</p>' +
+      body: '<p>Trap: forgetting to square gives π × 5 × 3 = 15π ≈ 47.12, much too small for a container 10 across.</p>' +
         CALC('π × 5 × 3 enter', 'about 47.12') +
         '<div class="iw-answerbox">Problem 6 answer:<div class="iw-forms"><span class="iw-chip iw-chip-ans iw-chip-hi">' + T.f('236') + ' cubic units</span></div></div>',
-      why: 'If you use the pi key on a calculator you get 235.6, which also rounds to 236.',
-      voice: 'Step 4. Forgetting to square the radius gives 47.1, which is much too small. The volume is 236 cubic units. Calculator input for the trap: type pi, times, 5, times 3, enter. It shows about 47.12.',
+      why: 'The calculator uses the full value of π, so it shows about 235.62, which rounds to 236.',
+      voice: 'Step 4. Forgetting to square the radius gives about 47.12, which is much too small. The volume is 236 cubic units. Calculator input for the trap: type pi, times, 5, times 3, enter. It shows about 47.12.',
       work: '<span class="iw-chip iw-chip-ans iw-chip-sm">' + T.f('236') + '</span>' }
   ];
 
   var CONFIG = {
     problem: problemHtml, slides: slides, choiceMode: 'numeric', numericAnswer: '236', numericUnit: 'cubic units',
     autoplay: true, muted: false,
-    buildNotes: '<p>Color roles: ' + T.b('radius 5') + ', ' + T.c('height 3') + ', ' + T.e('Base area 78.5') + ', ' + T.f('volume 236') + '. Diagram is an original SVG drawn to scale (10 across, 3 tall). Math checked in Python: 3.14 × 25 × 3 = 235.5, rounds to 236 (exact pi gives 235.62).</p>'
+    buildNotes: '<p>Color roles: ' + T.b('radius 5') + ', ' + T.c('height 3') + ', ' + T.e('Base area 25π ≈ 78.54') + ', ' + T.f('volume 236') + '. Diagram is an original SVG drawn to scale (10 across, 3 tall). Math checked in Python with the π key value: 25π ≈ 78.54; 75π ≈ 235.62, rounds to 236; trap 15π ≈ 47.12.</p>'
   };
 
   InteractiveWalkthrough.mount(document.getElementById('iw-app'), CONFIG);

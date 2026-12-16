@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', function () {
     '<p>Question 9 refers to the following drawing.</p>' +
     '<p><strong>9.</strong> Linda adds a water stabilizer to her children\'s swimming pool once a week. The instructions tell her to add one scoop of the product for every ' + T.a('20 cubic feet') + ' of water. About how many scoops should she add per week?</p>' +
     '</div>' + "<svg class=\"gr-fig\" viewBox=\"0 0 350 218\" width=\"280\" role=\"img\" aria-label=\"Round pool with a ladder: 12 ft across the top, 3 ft high\" font-family=\"system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif\"><path d=\"M40.0 86.8 V146.8 A120.0 28.8 0 0 0 280.0 146.8 V86.8\" fill=\"#eef1f8\" stroke=\"#1a1a2e\" stroke-width=\"2\"/><ellipse cx=\"160.0\" cy=\"86.8\" rx=\"120.0\" ry=\"28.8\" fill=\"#cfe3f5\" stroke=\"#1a1a2e\" stroke-width=\"2\"/><path d=\"M100.0 70.7 q6 -4 12 0 t12 0 t12 0\" fill=\"none\" stroke=\"#5b86b0\" stroke-width=\"1.2\"/><path d=\"M172.0 66.1 q6 -4 12 0 t12 0 t12 0\" fill=\"none\" stroke=\"#5b86b0\" stroke-width=\"1.2\"/><path d=\"M142.0 93.7 q6 -4 12 0 t12 0 t12 0\" fill=\"none\" stroke=\"#5b86b0\" stroke-width=\"1.2\"/><path d=\"M214.0 89.1 q6 -4 12 0 t12 0 t12 0\" fill=\"none\" stroke=\"#5b86b0\" stroke-width=\"1.2\"/><path d=\"M88.0 98.3 q6 -4 12 0 t12 0 t12 0\" fill=\"none\" stroke=\"#5b86b0\" stroke-width=\"1.2\"/><line x1=\"118.0\" y1=\"107.0\" x2=\"96.0\" y2=\"201.0\" stroke=\"#4a4a5a\" stroke-width=\"2\"/><line x1=\"132.0\" y1=\"107.0\" x2=\"110.0\" y2=\"201.0\" stroke=\"#4a4a5a\" stroke-width=\"2\"/><line x1=\"115.6\" y1=\"117.4\" x2=\"129.6\" y2=\"117.4\" stroke=\"#4a4a5a\" stroke-width=\"1.3\"/><line x1=\"113.1\" y1=\"127.8\" x2=\"127.1\" y2=\"127.8\" stroke=\"#4a4a5a\" stroke-width=\"1.3\"/><line x1=\"110.7\" y1=\"138.3\" x2=\"124.7\" y2=\"138.3\" stroke=\"#4a4a5a\" stroke-width=\"1.3\"/><line x1=\"108.2\" y1=\"148.7\" x2=\"122.2\" y2=\"148.7\" stroke=\"#4a4a5a\" stroke-width=\"1.3\"/><line x1=\"105.8\" y1=\"159.2\" x2=\"119.8\" y2=\"159.2\" stroke=\"#4a4a5a\" stroke-width=\"1.3\"/><line x1=\"103.3\" y1=\"169.6\" x2=\"117.3\" y2=\"169.6\" stroke=\"#4a4a5a\" stroke-width=\"1.3\"/><line x1=\"100.9\" y1=\"180.1\" x2=\"114.9\" y2=\"180.1\" stroke=\"#4a4a5a\" stroke-width=\"1.3\"/><line x1=\"98.4\" y1=\"190.5\" x2=\"112.4\" y2=\"190.5\" stroke=\"#4a4a5a\" stroke-width=\"1.3\"/><line x1=\"40.0\" y1=\"10.0\" x2=\"40.0\" y2=\"26.0\" stroke=\"#0e6e7a\" stroke-width=\"1.6\"/><line x1=\"280.0\" y1=\"10.0\" x2=\"280.0\" y2=\"26.0\" stroke=\"#0e6e7a\" stroke-width=\"1.6\"/><line x1=\"40.0\" y1=\"18.0\" x2=\"280.0\" y2=\"18.0\" stroke=\"#0e6e7a\" stroke-width=\"2\"/><rect x=\"130.0\" y=\"6.0\" width=\"60\" height=\"22\" fill=\"#fff\"/><text x=\"160.0\" y=\"23.0\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"#0e6e7a\">12 ft</text><line x1=\"289.0\" y1=\"86.8\" x2=\"303.0\" y2=\"86.8\" stroke=\"#0f7a3d\" stroke-width=\"1.6\"/><line x1=\"289.0\" y1=\"146.8\" x2=\"303.0\" y2=\"146.8\" stroke=\"#0f7a3d\" stroke-width=\"1.6\"/><line x1=\"296.0\" y1=\"86.8\" x2=\"296.0\" y2=\"146.8\" stroke=\"#0f7a3d\" stroke-width=\"2\"/><text x=\"305.0\" y=\"121.8\" text-anchor=\"start\" font-size=\"15\" font-weight=\"800\" fill=\"#0f7a3d\">3 ft</text></svg>" +
-    '<p style="font-size:.85em;color:var(--muted)">Use \\(V = \\pi r^2 h\\) and \\(\\pi \\approx 3.14\\)</p>';
+    '<p style="font-size:.85em;color:var(--muted)">Use \\(V = \\pi r^2 h\\). Keep \\(\\pi\\) as the symbol and use the \\(\\pi\\) key on the calculator.</p>';
 
   var slides = [
     { kind: 'title', kicker: 'Interactive walkthrough', title: 'Lesson 6 Volume, page 399, problems 9, walkthrough', accent: '#1a1a2e', whyBg: '#ececf3',
@@ -74,36 +74,36 @@ document.addEventListener('DOMContentLoaded', function () {
       voice: 'Step 1. 12 feet goes all the way across, so it is the diameter. The radius is 6 feet. The height is 3 feet. Calculator input: type 12 divided by 2, enter. It shows 6.',
       work: T.b('r') + ' = ' + T.d('12') + ' ÷ 2 = ' + T.b('6') + ', ' + T.c('h = 3') },
     { kind: 'step', kicker: 'Step 2', title: 'Area of the circle Base', num: 2, accent: '#a35a00', whyBg: '#fff1dc',
-      body: '<p class="big">' + T.e('B') + ' = \\(\\pi\\) × ' + T.b('6') + '² = 3.14 × 36 = ' + T.e('113.04') + '</p>' +
+      body: '<p class="big">' + T.e('B') + ' = \\(\\pi\\) × ' + T.b('6') + '² = ' + T.e('36π') + ' ≈ ' + T.e('113.10') + '</p>' +
         CALC('π × 6 x² enter', 'about 113.10'),
-      why: T.b('6') + '² = 6 × 6 = 36. Then 3.14 × 36 = 113.04 square feet.',
-      voice: 'Step 2. The circle area is pi times 6 squared. 6 squared is 36, and 3.14 times 36 is 113.04 square feet. Calculator input: type pi, times, 6, x squared, enter. It shows about 113.10.',
-      work: T.e('B') + ' = 3.14 × 36 = ' + T.e('113.04') },
+      why: T.b('6') + '² = 6 × 6 = 36. Then multiply by π: 36π is about 113.10 square feet.',
+      voice: 'Step 2. The circle area is pi times 6 squared. 6 squared is 36, so the area is 36 pi, about 113.10 square feet. Calculator input: type pi, times, 6, x squared, enter. It shows about 113.10.',
+      work: T.e('B') + ' = ' + T.e('36π') + ' ≈ ' + T.e('113.10') },
     { kind: 'step', kicker: 'Step 3', title: 'Volume of water', num: 3, accent: '#b42318', whyBg: '#fde8e6',
-      body: '<p class="big">V = ' + T.e('113.04') + ' × ' + T.c('3') + ' = ' + T.f('339.12') + ' cubic feet</p>' +
+      body: '<p class="big">V = \\(\\pi\\) × ' + T.b('6') + '² × ' + T.c('3') + ' = ' + T.f('108π') + ' ≈ ' + T.f('339.29') + ' cubic feet</p>' +
         CALC('π × 6 x² × 3 enter', 'about 339.29'),
       why: 'The pool is full to the top, so the water has the same volume as the cylinder.',
-      voice: 'Step 3. Multiply by the height. 113.04 times 3 is 339.12 cubic feet. Calculator input: type pi, times, 6, x squared, times 3, enter. It shows about 339.29.',
-      work: 'V = ' + T.e('113.04') + ' × ' + T.c('3') + ' = ' + T.f('339.12') },
+      voice: 'Step 3. Multiply by the height. Volume equals pi times 6 squared times 3, which is 108 pi, about 339.29 cubic feet. Calculator input: type pi, times, 6, x squared, times 3, enter. It shows about 339.29.',
+      work: 'V = ' + T.f('108π') + ' ≈ ' + T.f('339.29') },
     { kind: 'step', kicker: 'Step 4', title: 'Count the scoops', num: 4, accent: '#7a3fb3', whyBg: '#f1e8fb',
       body: '<p>One scoop for every ' + T.a('20 cubic feet') + ', so divide:</p>' +
-        '<div class="iw-frac-work-row"><span>scoops =</span>' + SF('339.12', '20', 'f', 'a', '339.12 over 20') + '<span class="iw-frac-eq">≈</span><span>16.96</span><span class="iw-frac-eq">≈</span><span><strong>17</strong></span></div>' +
+        '<div class="iw-frac-work-row"><span>scoops =</span>' + SF('339.29', '20', 'f', 'a', '339.29 over 20') + '<span class="iw-frac-eq">≈</span><span>16.96</span><span class="iw-frac-eq">≈</span><span><strong>17</strong></span></div>' +
         CALC('π × 6 x² × 3 ÷ 20 enter', 'about 16.96, which rounds to 17'),
-      why: '"For every 20" means count how many 20s fit. 20 × 17 = 340, which is very close to 339.12.',
-      voice: 'Step 4. One scoop for every 20 cubic feet, so divide 339.12 by 20. That is about 16.96, or about 17 scoops. Calculator input: type pi, times, 6, x squared, times 3, divided by 20, enter. It shows about 16.96, which rounds to 17.',
-      work: T.f('339.12') + ' ÷ ' + T.a('20') + ' ≈ 16.96 ≈ <strong>17</strong>' },
+      why: '"For every 20" means count how many 20s fit. 20 × 17 = 340, which is very close to 339.29.',
+      voice: 'Step 4. One scoop for every 20 cubic feet, so divide 339.29 by 20. That is about 16.96, or about 17 scoops. Calculator input: type pi, times, 6, x squared, times 3, divided by 20, enter. It shows about 16.96, which rounds to 17.',
+      work: T.f('339.29') + ' ÷ ' + T.a('20') + ' ≈ 16.96 ≈ <strong>17</strong>' },
     { kind: 'step', kicker: 'Step 5', title: 'Why the other choices are traps', num: 5, accent: '#b42318', whyBg: '#fde8e6',
       body: '<ul style="margin:.4em 0;padding-left:1.2em;line-height:1.8">' +
-        '<li>A. 3 (did not square the radius: 3.14 × 6 × 3 = 56.52, and 56.52 ÷ 20 ≈ 2.8)</li>' +
-        '<li>B. 6 (used the ' + T.d('diameter') + ' and did not square it: 3.14 × 12 × 3 = 113.04, and 113.04 ÷ 20 ≈ 5.7)</li>' +
+        '<li>A. 3 (did not square the radius: π × 6 × 3 = 18π ≈ 56.55, and 56.55 ÷ 20 ≈ 2.8)</li>' +
+        '<li>B. 6 (used the ' + T.d('diameter') + ' and did not square it: π × 12 × 3 = 36π ≈ 113.10, and 113.10 ÷ 20 ≈ 5.7)</li>' +
         '<li><strong>C. 17</strong> (correct)</li>' +
         '<li>D. 36 (stopped at ' + T.b('6') + '² = 36; that is only part of the circle area, not scoops)</li>' +
         '</ul>',
-      why: 'Every wrong choice skips a step. Radius, square it, times 3.14, times the height, then divide by 20.',
+      why: 'Every wrong choice skips a step. Radius, square it, times π, times the height, then divide by 20.',
       voice: 'Step 5. The traps. ayy did not square the radius. bee used the diameter without squaring. dee stopped at 6 squared. see is correct.',
       work: 'traps: skipped steps' },
     { kind: 'answer', kicker: 'Step 6 (check and answer)', title: 'Does it make sense?', num: 6, accent: '#0f7a3d', whyBg: '#e3f6ea',
-      body: '<p>Check: 17 scoops × ' + T.a('20') + ' = 340 cubic feet, about the ' + T.f('339.12') + ' in the pool. ✓</p>' +
+      body: '<p>Check: 17 scoops × ' + T.a('20') + ' = 340 cubic feet, about the ' + T.f('339.29') + ' in the pool. ✓</p>' +
         CALC('17 × 20 enter', '340') +
         '<div class="iw-answerbox">Question 9 answer:<div class="iw-forms"><span class="iw-chip iw-chip-ans iw-chip-hi">C. 17</span></div></div>',
       why: 'The word "about" in the question tells you to round to the closest whole scoop.',
@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded', function () {
       { id: 'C', label: '17', correct: true },
       { id: 'D', label: '36', correct: false }
     ],
-    buildNotes: '<p>Color roles: ' + T.d('diameter 12 ft') + ', ' + T.b('radius 6') + ', ' + T.c('height 3 ft') + ', ' + T.e('Base area 113.04') + ', ' + T.f('volume 339.12') + ', ' + T.a('20 cubic feet per scoop') + '. Pool diagram is an original SVG drawn to scale (12 across, 3 tall, with a ladder as on the page). Math checked in Python: 3.14 × 36 × 3 = 339.12; 339.12 ÷ 20 = 16.956 (exact pi gives 16.96).</p>'
+    buildNotes: '<p>Color roles: ' + T.d('diameter 12 ft') + ', ' + T.b('radius 6') + ', ' + T.c('height 3 ft') + ', ' + T.e('Base area 36π ≈ 113.10') + ', ' + T.f('volume 108π ≈ 339.29') + ', ' + T.a('20 cubic feet per scoop') + '. Pool diagram is an original SVG drawn to scale (12 across, 3 tall, with a ladder as on the page). Math checked in Python with the π key value: 36π ≈ 113.10; 108π ≈ 339.29; 108π ÷ 20 ≈ 16.96, rounds to 17.</p>'
   };
 
   InteractiveWalkthrough.mount(document.getElementById('iw-app'), CONFIG);
