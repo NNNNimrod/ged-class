@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="ged-students" content="S002">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Science Practice Test, page 618, problems 3, walkthrough</title>
+<link rel="stylesheet" href="../math/interactive-player.css?v=sci1">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script defer src="../math/interactive-player.js?v=gr2"></script>
+<style>
+.gr-skills{max-width:1100px;margin:0 auto;padding:8px 14px 0;box-sizing:border-box}
+.gr-skills-in{border-left:4px solid #1d4ed8;background:#eef2ff;padding:6px 10px;font-size:.85em;line-height:1.4;color:var(--ink,#1a1a2e)}
+.gr-skills p{margin:2px 0;overflow-wrap:anywhere}
+@media (max-width:640px){.gr-skills{padding:6px 8px 0}.gr-skills-in{font-size:.8em}}
+.iw-calc-line{margin:.6em 0 .2em;line-height:2.1}
+.iw-calc-label{font-weight:800;color:#1a1a2e}
+.iw-key{display:inline-block;min-width:1.5em;padding:.05em .45em;margin:0 .08em;border:1.5px solid #6b7280;border-radius:6px;background:#f3f4f6;color:#111827;font-family:inherit;font-weight:700;font-size:.95em;line-height:1.5;text-align:center;white-space:nowrap}
+.iw-key-res{font-weight:700}
+.sci-tbl{border-collapse:collapse;margin:8px auto;font-size:.95em}
+.sci-tbl th,.sci-tbl td{border:1.5px solid #94a3b8;padding:4px 12px;text-align:center;vertical-align:top}
+.sci-tbl th{background:#eef2ff}
+.sci-tbl td.sci-left,.sci-tbl th.sci-left{text-align:left}
+.sci-match{width:100%;margin-top:6px}
+.sci-match td.sci-left{font-size:.9em}
+.sci-sel{font:inherit;font-size:1em;padding:3px 6px;border:2px solid #6b7280;border-radius:6px;background:#fff;max-width:100%}
+.sci-sel.sci-right{border-color:#0f7a3d;background:#e3f6ea}
+.sci-sel.sci-wrong{border-color:#b42318;background:#fde8e6}
+.sci-mk{font-weight:800;margin-left:4px}
+.sci-mk-ok{color:#0f7a3d}.sci-mk-bad{color:#b42318}
+.sci-corr{display:block;font-size:.82em;color:#0f7a3d;font-weight:700}
+</style>
+</head>
+<body>
+<nav class="gr-topnav" aria-label="Science practice walkthroughs, pages 618 to 620">
+<a href="science-practice-p618-620-walkthrough-hub_2026-12-16.html">All 6 Walkthroughs</a>
+<span class="gr-spacer"></span>
+<a href="interactive_2026-12-16_sci-p618-q02-best-title-sleep.html">&larr; Prev: #2</a>
+<a href="interactive_2026-12-16_sci-p619-q04-nitrogen-fixing-bacteria.html">Next: #4 &rarr;</a>
+</nav>
+<section class="gr-skills" aria-label="Standards for this problem"><div class="gr-skills-in"><p><strong>CRSS skill (College and Career Readiness Standard):</strong> 6.SP.5 Summarize numerical data sets in relation to their context, such as by giving quantitative measures of center (median and/or mean).; 6.SP.3 Recognize that a measure of center for a numerical data set summarizes all of its values with a single number, while a measure of variation describes how its values vary with a single number.; 6.EE.7 Solve real-world and mathematical problems by writing and solving equations of the form x + p = q and px = q for cases in which p, q and x are all nonnegative rational numbers. (solving for the missing value)</p><p><strong>CASAS skill (approximate CASAS standard):</strong> M5.2.3 Find summary statistics of a data set, including the mean, median, mode and range, and determine how changes in the extreme values affect each of them. (direct match)</p></div></section>
+<div id="iw-app"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  var T = {};
+  ['a','b','c','d','e','f'].forEach(function (k) {
+    T[k] = function (h) { return '<strong class="iw-term iw-term-' + k + '">' + h + '</strong>'; };
+  });
+  /* HTML stacked fraction with optional term colors on numerator / denominator */
+  function SF(num, den, nc, dc, label) {
+    return '<span class="iw-stack-frac" role="img" aria-label="' + (label || 'fraction') + '">' +
+      '<span class="iw-stack-num' + (nc ? ' iw-term iw-term-' + nc : '') + '">' + num + '</span>' +
+      '<span class="iw-stack-bar" aria-hidden="true"></span>' +
+      '<span class="iw-stack-den' + (dc ? ' iw-term iw-term-' + dc : '') + '">' + den + '</span></span>';
+  }
+
+  /* TI-30XS key boxes (rule 21): keystrokes as one string; each key label is its own token separated by spaces, e.g. '5 × 8 enter' */
+  function K(k) { return '<kbd class="iw-key">' + k + '</kbd>'; }
+  function KEYS(seq) { return seq.split(' ').map(K).join(' '); }
+  function CALC(seq, resultHtml) {
+    return '<p class="iw-calc-line"><span class="iw-calc-label">Calculator input:</span> ' + KEYS(seq) +
+      (resultHtml ? ' <span class="iw-key-res">shows ' + resultHtml + '</span>' : '') + '</p>';
+  }
+
+
+  var TITLE_SHORT = 'missing angle from the mean';
+  /* Colors: e amber = mean 23, b blue = six measurements, c green = the five known angles, f red = liquid F */
+  var TBL = '<table class="sci-tbl" aria-label="Liquid and angle of refraction"><thead><tr><th>Liquid</th><th>Angle of Refraction (degrees)</th></tr></thead><tbody>' +
+    '<tr><td>A</td><td>15</td></tr><tr><td>B</td><td>32</td></tr><tr><td>C</td><td>12</td></tr><tr><td>D</td><td>47</td></tr><tr><td>E</td><td>15</td></tr><tr><td>F</td><td>?</td></tr></tbody></table>';
+  var problemHtml =
+    '<div data-verbatim="problem">' +
+    '<p><strong>3.</strong> You MAY use your calculator on this question.</p>' +
+    '<p>A scientist shines a laser through six beakers, each containing a different liquid substance, and measures the laser beam\'s angle of refraction. The scientist records her measurements for liquids A–E in the table below; her measurement for liquid F is lost.</p>' +
+    '</div>' + TBL +
+    '<div data-verbatim="problem">' +
+    '<p>However, the scientist recalls that the ' + T.e('mean') + ' of all ' + T.b('six') + ' angle measurements was ' + T.e('23 degrees') + '. What must the laser beam\'s angle of refraction through ' + T.f('liquid F') + ' have been?</p>' +
+    '<p>Write your answer in the box below.</p>' +
+    '</div>';
+
+  var slides = [
+    { kind: 'title', kicker: 'Interactive walkthrough', title: 'Science Practice Test, page 618, problems 3, walkthrough', accent: '#1a1a2e', whyBg: '#ececf3',
+      body: '<div class="iw-goal"><strong>What it asks:</strong> we know the ' + T.e('mean') + ' of ' + T.b('six') + ' angles and five of the angles. Find the missing sixth one, ' + T.f('liquid F') + '.</div>' +
+        '<p>A calculator is allowed, so each step shows what to type on the TI-30XS.</p>',
+      why: 'If you know the mean and how many values there are, you can find the total. Then the missing value is what is left.',
+      voice: 'Question 3. What it asks: we know the mean of six angles and five of the angles. Find the missing sixth one, liquid F. Tap Next after each step.' },
+    { kind: 'step', kicker: 'Step 1', title: 'Find the total of all six angles', num: 1, accent: '#a35a00', whyBg: '#fff1dc',
+      body: '<p>Mean = sum ÷ number of values, so sum = mean × number of values.</p>' +
+        '<p class="big">sum = ' + T.e('23') + ' × ' + T.b('6') + ' = ' + T.e('138') + '</p>' +
+        CALC('23 × 6 enter', '138'),
+      why: 'A ' + T.e('mean') + ' of ' + T.e('23') + ' for ' + T.b('six') + ' values means it is as if every value were 23, which totals 138.',
+      voice: 'Step 1. The mean equals the sum divided by the number of values, so the sum equals the mean times the number of values. 23 times 6 is 138. Calculator input: type 23, times, 6, enter. It shows 138.',
+      work: 'sum = ' + T.e('23') + ' × ' + T.b('6') + ' = ' + T.e('138') },
+    { kind: 'step', kicker: 'Step 2', title: 'Add the five known angles', num: 2, accent: '#0f7a3d', whyBg: '#e3f6ea',
+      body: '<p class="big">' + T.c('15 + 32 + 12 + 47 + 15') + ' = ' + T.c('121') + '</p>' +
+        CALC('15 + 32 + 12 + 47 + 15 enter', '121'),
+      why: 'This is the part of the total of 138 that we already have from liquids A through E.',
+      voice: 'Step 2. Add the five known angles: 15 plus 32 plus 12 plus 47 plus 15 is 121. Calculator input: type 15, plus 32, plus 12, plus 47, plus 15, enter. It shows 121.',
+      work: T.c('15 + 32 + 12 + 47 + 15') + ' = ' + T.c('121') },
+    { kind: 'step', kicker: 'Step 3', title: 'Subtract to find liquid F', num: 3, accent: '#b42318', whyBg: '#fde8e6',
+      body: '<p class="big">' + T.f('F') + ' = ' + T.e('138') + ' − ' + T.c('121') + ' = ' + T.f('17') + '</p>' +
+        CALC('138 − 121 enter', '17'),
+      why: T.f('Liquid F') + ' is whatever is left to bring the total from 121 up to 138.',
+      voice: 'Step 3. Subtract to find liquid F: 138 minus 121 is 17. Calculator input: type 138, minus, 121, enter. It shows 17.',
+      work: T.f('F') + ' = ' + T.e('138') + ' − ' + T.c('121') + ' = ' + T.f('17') },
+    { kind: 'answer', kicker: 'Step 4 (check and answer)', title: 'Check with the mean', num: 4, accent: '#0f7a3d', whyBg: '#e3f6ea',
+      body: '<p>Put 17 back in: (' + T.c('121') + ' + ' + T.f('17') + ') ÷ ' + T.b('6') + ' = 138 ÷ 6 = ' + T.e('23') + '. That matches the mean.</p>' +
+        CALC('( 121 + 17 ) ÷ 6 enter', '23') +
+        '<div class="iw-answerbox">Question 3 answer:<div class="iw-forms"><span class="iw-chip iw-chip-ans iw-chip-hi">' + T.f('17') + ' degrees</span></div></div>',
+      why: 'The six angles have to total 138, the other five total 121, and 138 − 121 = 17. The check gives back the mean, so the answer holds.',
+      voice: 'Step 4. Check: 121 plus 17, divided by 6, is 23, which matches the mean. Calculator input: type open parenthesis, 121, plus 17, close parenthesis, divided by 6, enter. It shows 23. The answer is 17 degrees.',
+      work: '<span class="iw-chip iw-chip-ans iw-chip-sm">' + T.f('17') + '</span>' }
+  ];
+
+  var CONFIG = {
+    problem: problemHtml, slides: slides, choiceMode: 'numeric', numericAnswer: '17', numericUnit: 'degrees',
+    autoplay: true, muted: false,
+    buildNotes: '<p>Color roles: ' + T.e('mean 23') + ', ' + T.b('six measurements') + ', ' + T.c('five known angles (total 121)') + ', ' + T.f('liquid F (17)') + '. The table is rebuilt as an HTML table with the same values (A 15, B 32, C 12, D 47, E 15, F ?). Typed answer box (rule 19). Calculator allowed, so each step has a TI-30XS Calculator input line (rule 21). Math checked in Python: 23 × 6 = 138; 15 + 32 + 12 + 47 + 15 = 121; 138 − 121 = 17; (121 + 17) ÷ 6 = 23. Framework tag: [SCI | P.c.2 | SP.8.a | 2 | FIB | CALC].</p>'
+  };
+
+  var iw = InteractiveWalkthrough.mount(document.getElementById('iw-app'), CONFIG);
+  if (CONFIG.matchRows) { installMatchGate(iw, CONFIG.matchRows, CONFIG.matchActs); }
+  /* Typeset the problem pane, choices and build notes once MathJax is ready (needed before the walkthrough opens) */
+  (function ts(tries) {
+    if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+      MathJax.startup.promise.then(function () {
+        return MathJax.typesetPromise([document.getElementById('iw-problem-panel'), document.getElementById('iw-build-notes')]);
+      }).catch(function () {});
+    } else if (tries < 50) { setTimeout(function () { ts(tries + 1); }, 200); }
+  })(0);
+});
+</script>
+</body>
+</html>

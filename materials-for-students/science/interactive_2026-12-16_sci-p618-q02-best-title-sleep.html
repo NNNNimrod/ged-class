@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="ged-students" content="S002">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Science Practice Test, page 618, problems 2, walkthrough</title>
+<link rel="stylesheet" href="../math/interactive-player.css?v=sci1">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script defer src="../math/interactive-player.js?v=gr2"></script>
+<style>
+.gr-skills{max-width:1100px;margin:0 auto;padding:8px 14px 0;box-sizing:border-box}
+.gr-skills-in{border-left:4px solid #1d4ed8;background:#eef2ff;padding:6px 10px;font-size:.85em;line-height:1.4;color:var(--ink,#1a1a2e)}
+.gr-skills p{margin:2px 0;overflow-wrap:anywhere}
+@media (max-width:640px){.gr-skills{padding:6px 8px 0}.gr-skills-in{font-size:.8em}}
+.iw-calc-line{margin:.6em 0 .2em;line-height:2.1}
+.iw-calc-label{font-weight:800;color:#1a1a2e}
+.iw-key{display:inline-block;min-width:1.5em;padding:.05em .45em;margin:0 .08em;border:1.5px solid #6b7280;border-radius:6px;background:#f3f4f6;color:#111827;font-family:inherit;font-weight:700;font-size:.95em;line-height:1.5;text-align:center;white-space:nowrap}
+.iw-key-res{font-weight:700}
+.sci-tbl{border-collapse:collapse;margin:8px auto;font-size:.95em}
+.sci-tbl th,.sci-tbl td{border:1.5px solid #94a3b8;padding:4px 12px;text-align:center;vertical-align:top}
+.sci-tbl th{background:#eef2ff}
+.sci-tbl td.sci-left,.sci-tbl th.sci-left{text-align:left}
+.sci-match{width:100%;margin-top:6px}
+.sci-match td.sci-left{font-size:.9em}
+.sci-sel{font:inherit;font-size:1em;padding:3px 6px;border:2px solid #6b7280;border-radius:6px;background:#fff;max-width:100%}
+.sci-sel.sci-right{border-color:#0f7a3d;background:#e3f6ea}
+.sci-sel.sci-wrong{border-color:#b42318;background:#fde8e6}
+.sci-mk{font-weight:800;margin-left:4px}
+.sci-mk-ok{color:#0f7a3d}.sci-mk-bad{color:#b42318}
+.sci-corr{display:block;font-size:.82em;color:#0f7a3d;font-weight:700}
+</style>
+</head>
+<body>
+<nav class="gr-topnav" aria-label="Science practice walkthroughs, pages 618 to 620">
+<a href="science-practice-p618-620-walkthrough-hub_2026-12-16.html">All 6 Walkthroughs</a>
+<span class="gr-spacer"></span>
+<a href="interactive_2026-12-16_sci-p618-q01-airplane-lift.html">&larr; Prev: #1</a>
+<a href="interactive_2026-12-16_sci-p618-q03-laser-mean-missing-angle.html">Next: #3 &rarr;</a>
+</nav>
+<section class="gr-skills" aria-label="Standards for this problem"><div class="gr-skills-in"><p><strong>CRSS skill (College and Career Readiness Standard):</strong> R2 Determine central ideas or themes of a text and analyze their development; summarize the key supporting details and ideas.</p><p><strong>CASAS skill (approximate CASAS standard):</strong> RDG 3.11 Identify the main idea of a simple text or the central ideas or themes of a complex text. (direct match); RDG 4.1 Determine a theme or central idea of a text and explain how it is supported and conveyed through particular details. (direct match)</p></div></section>
+<div id="iw-app"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  var T = {};
+  ['a','b','c','d','e','f'].forEach(function (k) {
+    T[k] = function (h) { return '<strong class="iw-term iw-term-' + k + '">' + h + '</strong>'; };
+  });
+  /* HTML stacked fraction with optional term colors on numerator / denominator */
+  function SF(num, den, nc, dc, label) {
+    return '<span class="iw-stack-frac" role="img" aria-label="' + (label || 'fraction') + '">' +
+      '<span class="iw-stack-num' + (nc ? ' iw-term iw-term-' + nc : '') + '">' + num + '</span>' +
+      '<span class="iw-stack-bar" aria-hidden="true"></span>' +
+      '<span class="iw-stack-den' + (dc ? ' iw-term iw-term-' + dc : '') + '">' + den + '</span></span>';
+  }
+
+  /* TI-30XS key boxes (rule 21): keystrokes as one string; each key label is its own token separated by spaces, e.g. '5 × 8 enter' */
+  function K(k) { return '<kbd class="iw-key">' + k + '</kbd>'; }
+  function KEYS(seq) { return seq.split(' ').map(K).join(' '); }
+  function CALC(seq, resultHtml) {
+    return '<p class="iw-calc-line"><span class="iw-calc-label">Calculator input:</span> ' + KEYS(seq) +
+      (resultHtml ? ' <span class="iw-key-res">shows ' + resultHtml + '</span>' : '') + '</p>';
+  }
+
+
+  var TITLE_SHORT = 'best title for the sleep paragraph';
+  /* Colors: a purple = several reasons, b blue = First to Fourth reasons, c green = best title */
+  var problemHtml =
+    '<div data-verbatim="problem">' +
+    '<p><strong>2.</strong> Sleep may have evolved in humans for ' + T.a('several reasons') + '. ' + T.b('First') + ', people were unable to hunt, gather food, or travel in the dark. ' + T.b('Second') + ', sleep provides an opportunity to repair our body\'s cells, especially those in the brain. ' + T.b('Third') + ', our body temperature is lower during sleep, which conserves energy. ' + T.b('Fourth') + ', during deep sleep the pituitary gland releases a growth hormone, so sleep may play a role in growth.</p>' +
+    '<p>Which of the following is the best title for this paragraph?</p>' +
+    '</div>';
+
+  var slides = [
+    { kind: 'title', kicker: 'Interactive walkthrough', title: 'Science Practice Test, page 618, problems 2, walkthrough', accent: '#1a1a2e', whyBg: '#ececf3',
+      body: '<div class="iw-goal"><strong>What it asks:</strong> which title fits the whole paragraph? A good title names the main idea, not just one detail.</div>',
+      why: 'A title that fits only one sentence leaves out the rest of the paragraph.',
+      voice: 'Question 2. What it asks: which title fits the whole paragraph? A good title names the main idea, not just one detail. Tap Next after each step.' },
+    { kind: 'step', kicker: 'Step 1', title: 'Read the first sentence', num: 1, accent: '#7a3fb3', whyBg: '#f1e8fb',
+      body: '<p>The first sentence says sleep may have evolved "for ' + T.a('several reasons') + '."</p>',
+      why: 'The first sentence often states the main idea. Here it promises a list of reasons.',
+      voice: 'Step 1. The first sentence says sleep may have evolved for several reasons. The first sentence often states the main idea.',
+      work: 'topic: ' + T.a('several reasons') + ' sleep evolved' },
+    { kind: 'step', kicker: 'Step 2', title: 'Notice the structure', num: 2, accent: '#1d4ed8', whyBg: '#e6edfd',
+      body: '<div class="iw-chips"><span class="iw-chip">' + T.b('First') + ': dark</span><span class="iw-chip">' + T.b('Second') + ': repair cells</span><span class="iw-chip">' + T.b('Third') + ': save energy</span><span class="iw-chip">' + T.b('Fourth') + ': growth</span></div>' +
+        '<p>Each signal word (' + T.b('First, Second, Third, Fourth') + ') starts a different reason we sleep.</p>',
+      why: 'A list of reasons all supports one big idea: why we sleep.',
+      voice: 'Step 2. First, Second, Third, Fourth. Each signal word starts a different reason we sleep. A list of reasons all supports one big idea: why we sleep.',
+      work: T.b('First, Second, Third, Fourth') + ': four reasons' },
+    { kind: 'step', kicker: 'Step 3', title: 'Test each title against the whole paragraph', num: 3, accent: '#b42318', whyBg: '#fde8e6',
+      body: '<ul style="margin:.4em 0;padding-left:1.2em;line-height:1.8">' +
+        '<li>A. "Sleep and Growth" (only covers the ' + T.b('Fourth') + ' reason)</li>' +
+        '<li>B. "Our Brains During Sleep" (only covers part of the ' + T.b('Second') + ' reason)</li>' +
+        '<li><strong>C. "Why We Sleep"</strong> (covers all four reasons)</li>' +
+        '<li>D. "The Role of Deep Sleep" (only about deep sleep, which is the ' + T.b('Fourth') + ' reason)</li>' +
+        '</ul>',
+      why: 'Ask of each title: does it cover every reason, or just one? Only a title about reasons in general can cover all four.',
+      voice: 'Step 3. Test each title. ayy, Sleep and Growth, only covers the fourth reason. bee, Our Brains During Sleep, only covers part of the second reason. dee, The Role of Deep Sleep, is only about the fourth reason. see, Why We Sleep, covers all four reasons.',
+      work: 'A: 4th only; B: part of 2nd; D: 4th only; C: all four' },
+    { kind: 'answer', kicker: 'Step 4 (answer)', title: 'The best title', num: 4, accent: '#0f7a3d', whyBg: '#e3f6ea',
+      body: '<div class="iw-answerbox">Question 2 answer:<div class="iw-forms"><span class="iw-chip iw-chip-ans iw-chip-hi">C. ' + T.c('"Why We Sleep"') + '</span></div></div>' +
+        '<p>It is the only title broad enough to cover every reason in the paragraph. The others each name only one detail.</p>',
+      why: 'The main idea is the ' + T.a('several reasons') + ' we sleep, and "Why We Sleep" asks exactly that.',
+      voice: 'Step 4. The answer is see, Why We Sleep. It is the only title broad enough to cover every reason in the paragraph.',
+      work: '<span class="iw-chip iw-chip-ans iw-chip-sm">C. ' + T.c('"Why We Sleep"') + '</span>' }
+  ];
+
+  var CONFIG = {
+    problem: problemHtml, slides: slides, choiceMode: 'single', autoplay: true, muted: false,
+    choices: [
+      { id: 'A', label: '"Sleep and Growth"', correct: false },
+      { id: 'B', label: '"Our Brains During Sleep"', correct: false },
+      { id: 'C', label: '"Why We Sleep"', correct: true },
+      { id: 'D', label: '"The Role of Deep Sleep"', correct: false }
+    ],
+    buildNotes: '<p>Color roles: ' + T.a('several reasons') + ', ' + T.b('First, Second, Third, Fourth') + ', ' + T.c('best title') + '. Framework tag: [SCI | L.a.1 | SP.1.a | 2 | MC4 | NA]. No calculator is used on this question.</p>'
+  };
+
+  var iw = InteractiveWalkthrough.mount(document.getElementById('iw-app'), CONFIG);
+  if (CONFIG.matchRows) { installMatchGate(iw, CONFIG.matchRows, CONFIG.matchActs); }
+  /* Typeset the problem pane, choices and build notes once MathJax is ready (needed before the walkthrough opens) */
+  (function ts(tries) {
+    if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+      MathJax.startup.promise.then(function () {
+        return MathJax.typesetPromise([document.getElementById('iw-problem-panel'), document.getElementById('iw-build-notes')]);
+      }).catch(function () {});
+    } else if (tries < 50) { setTimeout(function () { ts(tries + 1); }, 200); }
+  })(0);
+});
+</script>
+</body>
+</html>

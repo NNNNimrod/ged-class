@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="ged-students" content="S002">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Science Practice Test, page 620, problems 8, walkthrough</title>
+<link rel="stylesheet" href="../math/interactive-player.css?v=sci1">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script defer src="../math/interactive-player.js?v=gr2"></script>
+<style>
+.gr-skills{max-width:1100px;margin:0 auto;padding:8px 14px 0;box-sizing:border-box}
+.gr-skills-in{border-left:4px solid #1d4ed8;background:#eef2ff;padding:6px 10px;font-size:.85em;line-height:1.4;color:var(--ink,#1a1a2e)}
+.gr-skills p{margin:2px 0;overflow-wrap:anywhere}
+@media (max-width:640px){.gr-skills{padding:6px 8px 0}.gr-skills-in{font-size:.8em}}
+.iw-calc-line{margin:.6em 0 .2em;line-height:2.1}
+.iw-calc-label{font-weight:800;color:#1a1a2e}
+.iw-key{display:inline-block;min-width:1.5em;padding:.05em .45em;margin:0 .08em;border:1.5px solid #6b7280;border-radius:6px;background:#f3f4f6;color:#111827;font-family:inherit;font-weight:700;font-size:.95em;line-height:1.5;text-align:center;white-space:nowrap}
+.iw-key-res{font-weight:700}
+.sci-tbl{border-collapse:collapse;margin:8px auto;font-size:.95em}
+.sci-tbl th,.sci-tbl td{border:1.5px solid #94a3b8;padding:4px 12px;text-align:center;vertical-align:top}
+.sci-tbl th{background:#eef2ff}
+.sci-tbl td.sci-left,.sci-tbl th.sci-left{text-align:left}
+.sci-match{width:100%;margin-top:6px}
+.sci-match td.sci-left{font-size:.9em}
+.sci-sel{font:inherit;font-size:1em;padding:3px 6px;border:2px solid #6b7280;border-radius:6px;background:#fff;max-width:100%}
+.sci-sel.sci-right{border-color:#0f7a3d;background:#e3f6ea}
+.sci-sel.sci-wrong{border-color:#b42318;background:#fde8e6}
+.sci-mk{font-weight:800;margin-left:4px}
+.sci-mk-ok{color:#0f7a3d}.sci-mk-bad{color:#b42318}
+.sci-corr{display:block;font-size:.82em;color:#0f7a3d;font-weight:700}
+</style>
+</head>
+<body>
+<nav class="gr-topnav" aria-label="Science practice walkthroughs, pages 618 to 620">
+<a href="science-practice-p618-620-walkthrough-hub_2026-12-16.html">All 6 Walkthroughs</a>
+<span class="gr-spacer"></span>
+<a href="interactive_2026-12-16_sci-p620-q07-solubility-graph.html">&larr; Prev: #7</a>
+<span class="gr-off">Next &rarr;</span>
+</nav>
+<section class="gr-skills" aria-label="Standards for this problem"><div class="gr-skills-in"><p><strong>CRSS skill (College and Career Readiness Standard):</strong> R3 Analyze how and why individuals, events, and ideas develop and interact over the course of a text. (partial match); R5 Analyze the structure of texts, including how specific sentences, paragraphs, and larger portions of the text (e.g., a section, chapter, scene, or stanza) relate to each other and the whole. (partial match)</p><p><strong>CASAS skill (approximate CASAS standard):</strong> RDG 2.3 Interpret accurately a range of general academic (e.g., indicate, procedure, evidence), technical (e.g., phlebotomist), and domain-specific words and phrases (e.g., endangered species, peace treaty) in context, including collocations (e.g., count on, happen to). (weak match: no close CASAS match; this is the nearest)</p></div></section>
+<div id="iw-app"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  var T = {};
+  ['a','b','c','d','e','f'].forEach(function (k) {
+    T[k] = function (h) { return '<strong class="iw-term iw-term-' + k + '">' + h + '</strong>'; };
+  });
+  /* HTML stacked fraction with optional term colors on numerator / denominator */
+  function SF(num, den, nc, dc, label) {
+    return '<span class="iw-stack-frac" role="img" aria-label="' + (label || 'fraction') + '">' +
+      '<span class="iw-stack-num' + (nc ? ' iw-term iw-term-' + nc : '') + '">' + num + '</span>' +
+      '<span class="iw-stack-bar" aria-hidden="true"></span>' +
+      '<span class="iw-stack-den' + (dc ? ' iw-term iw-term-' + dc : '') + '">' + den + '</span></span>';
+  }
+
+  /* TI-30XS key boxes (rule 21): keystrokes as one string; each key label is its own token separated by spaces, e.g. '5 × 8 enter' */
+  function K(k) { return '<kbd class="iw-key">' + k + '</kbd>'; }
+  function KEYS(seq) { return seq.split(' ').map(K).join(' '); }
+  function CALC(seq, resultHtml) {
+    return '<p class="iw-calc-line"><span class="iw-calc-label">Calculator input:</span> ' + KEYS(seq) +
+      (resultHtml ? ' <span class="iw-key-res">shows ' + resultHtml + '</span>' : '') + '</p>';
+  }
+
+
+  /* Matching gate for question 8 (five dropdowns, one per step). Same gate rules as the shared player:
+     choosing a letter only selects; Check submits; no reveal before Check; after Check every row is marked. */
+  function installMatchGate(iw, rows, acts) {
+    iw.choiceMount.innerHTML = '';
+    iw.choiceMount.hidden = false;
+    iw._hasTryFirst = function () { return true; };
+    var prompt = document.createElement('p');
+    prompt.className = 'iw-choice-prompt';
+    prompt.textContent = 'Try first: choose an action (A to E) for each step, then Check.';
+    iw.choiceMount.appendChild(prompt);
+    var tbl = document.createElement('table');
+    tbl.className = 'sci-tbl sci-match';
+    tbl.innerHTML = '<thead><tr><th class="sci-left">Step of the Scientific Method</th><th>The Scientist\'s Action</th></tr></thead>';
+    var tb = document.createElement('tbody');
+    var sels = [];
+    rows.forEach(function (r, i) {
+      var tr = document.createElement('tr');
+      var td1 = document.createElement('td'); td1.className = 'sci-left'; td1.innerHTML = r.label;
+      var td2 = document.createElement('td');
+      var sel = document.createElement('select');
+      sel.className = 'sci-sel'; sel.id = 'sci-sel-' + (i + 1);
+      sel.setAttribute('aria-label', 'Action for step ' + (i + 1));
+      var o0 = document.createElement('option'); o0.value = ''; o0.textContent = 'Choose'; sel.appendChild(o0);
+      acts.forEach(function (a) { var o = document.createElement('option'); o.value = a; o.textContent = a; sel.appendChild(o); });
+      sel.addEventListener('change', function () {
+        if (iw._checked) return;
+        iw.gateFeedback.innerHTML = ''; iw.gateFeedback.className = '';
+      });
+      td2.appendChild(sel);
+      var mk = document.createElement('span'); mk.className = 'sci-mk'; mk.setAttribute('aria-hidden', 'true'); td2.appendChild(mk);
+      var corr = document.createElement('span'); corr.className = 'sci-corr'; corr.hidden = true; td2.appendChild(corr);
+      sels.push({ sel: sel, mk: mk, corr: corr, ans: r.ans });
+      tr.appendChild(td1); tr.appendChild(td2); tb.appendChild(tr);
+    });
+    tbl.appendChild(tb);
+    iw.choiceMount.appendChild(tbl);
+    var chk = document.createElement('button');
+    chk.type = 'button'; chk.className = 'iw-pill iw-pill-check'; chk.textContent = 'Check';
+    iw.btnCheck = chk;
+    chk.addEventListener('click', function () {
+      if (iw.gateState === 'open' || iw._checked) return;
+      if (sels.some(function (s) { return !s.sel.value; })) {
+        iw.gateFeedback.className = 'iw-gate-msg iw-gate-hint';
+        iw.gateFeedback.textContent = 'Choose an action for every step, then Check.';
+        return;
+      }
+      iw._checked = true; chk.disabled = true;
+      var allRight = true;
+      sels.forEach(function (s) {
+        var ok = s.sel.value === s.ans;
+        if (!ok) allRight = false;
+        s.sel.disabled = true;
+        s.sel.classList.add(ok ? 'sci-right' : 'sci-wrong');
+        s.mk.textContent = ok ? '✓' : '✗';
+        s.mk.classList.add(ok ? 'sci-mk-ok' : 'sci-mk-bad');
+        if (!ok) { s.corr.hidden = false; s.corr.textContent = '✓ correct: ' + s.ans; }
+      });
+      if (allRight) { iw._setCorrect(); }
+      else {
+        iw.gateState = 'wrong';
+        iw.gateFeedback.className = 'iw-gate-msg iw-gate-wrong';
+        iw.gateFeedback.innerHTML = '<strong>Not quite.</strong> Each step is marked: <span class="iw-inline-ok">✓ correct</span> or <span class="iw-inline-bad">✗ wrong pick</span>, and the correct letter is shown under a wrong pick. Tap <em>Show walkthrough</em> when you want the steps.';
+      }
+    });
+    iw.choiceMount.appendChild(chk);
+  }
+
+  var TITLE_SHORT = 'match actions to steps of the scientific method';
+  /* Letters A to E name the scientist's actions. */
+  var TBL = "<table class=\"sci-tbl\"><thead><tr><th class=\"sci-left\">Step of the Scientific Method</th><th>The Scientist's Action</th></tr></thead><tbody><tr><td class=\"sci-left\">Step 1. Formulate a question about a phenomenon</td><td></td></tr><tr><td class=\"sci-left\">Step 2. Collect data</td><td></td></tr><tr><td class=\"sci-left\">Step 3. Form a hypothesis</td><td></td></tr><tr><td class=\"sci-left\">Step 4. Test the hypothesis through an experiment</td><td></td></tr><tr><td class=\"sci-left\">Step 5. Draw a conclusion</td><td></td></tr></tbody></table>";
+  var ACTS = "<p><strong>The Scientist's Actions:</strong></p><ul style=\"padding-left:1.2em;line-height:1.6\"><li><strong>A.</strong> For 6 weeks, the scientist used water at 75 degrees to water plants in Group A and used water at 55 degrees to water plants in Group B. He recorded their growth during this period.</li><li><strong>B.</strong> The scientist wondered whether water at different temperatures might affect houseplants differently.</li><li><strong>C.</strong> The scientist researched the growth rate of plants at various greenhouses, some of which use cool water and some of which use warm water to water their plants.</li><li><strong>D.</strong> At the end of 6 weeks, the plants in Group A were, on average, 2\" taller than plants in Group B. The scientist interpreted this to mean that warm water is better for plants than cool water.</li><li><strong>E.</strong> The scientist guessed that warm water might be better for plants than cool water.</li></ul>";
+  var problemHtml =
+    '<div data-verbatim="problem">' +
+    '<p><strong>8.</strong> <strong>Directions:</strong> Following the scientific method, a researcher conducted an experiment using houseplants. Match each action the scientist took to the step in the scientific method below.</p>' +
+    '</div>' + TBL +
+    '<div data-verbatim="problem">' + ACTS + '</div>';
+  function act(k, text) { return '<strong>' + k + '.</strong> ' + text; }
+
+  var slides = [
+    { kind: 'title', kicker: 'Interactive walkthrough', title: 'Science Practice Test, page 620, problems 8, walkthrough', accent: '#1a1a2e', whyBg: '#ececf3',
+      body: '<div class="iw-goal"><strong>What it asks:</strong> match each action (A to E) to the step of the scientific method it belongs to.</div>' +
+        '<p>Put the actions in the order a scientist would do them: wonder, look up information, guess, test, decide.</p>',
+      why: 'Each step of the scientific method has a job. Match each action to the job it does.',
+      voice: 'Question 8. What it asks: match each action, ayy to ee, to the step of the scientific method it belongs to. Tap Next after each step.' },
+    { kind: 'step', kicker: 'Step 1', title: 'Step 1: Formulate a question', num: 1, accent: '#7a3fb3', whyBg: '#f1e8fb',
+      body: '<p>' + act('B', 'The scientist <em>wondered</em> whether water at different temperatures might affect houseplants differently.') + '</p>' +
+        '<p class="big">Step 1 matches <strong>B</strong></p>',
+      why: 'Wondering is how a question starts. B asks something without answering it yet.',
+      voice: 'Step 1. Formulate a question. bee says the scientist wondered whether water at different temperatures might affect houseplants differently. Wondering is how a question starts, so Step 1 matches bee.',
+      work: 'Step 1 (question): <strong>B</strong>' },
+    { kind: 'step', kicker: 'Step 2', title: 'Step 2: Collect data', num: 2, accent: '#1d4ed8', whyBg: '#e6edfd',
+      body: '<p>' + act('C', 'The scientist <em>researched</em> the growth rate of plants at various greenhouses.') + '</p>' +
+        '<p class="big">Step 2 matches <strong>C</strong></p>' +
+        '<p>Watch the trap: C is gathering information from what others have done. It is not his own experiment. His own experiment is A.</p>',
+      why: 'Collecting data means gathering information. Looking up what greenhouses do is research, which comes before a guess.',
+      voice: 'Step 2. Collect data. see says the scientist researched the growth rate of plants at various greenhouses. Research gathers information. Watch the trap: see is not his own experiment. His own experiment is ayy. Step 2 matches see.',
+      work: 'Step 2 (collect data): <strong>C</strong>' },
+    { kind: 'step', kicker: 'Step 3', title: 'Step 3: Form a hypothesis', num: 3, accent: '#0e6e7a', whyBg: '#e0f4f6',
+      body: '<p>' + act('E', 'The scientist <em>guessed</em> that warm water might be better for plants than cool water.') + '</p>' +
+        '<p class="big">Step 3 matches <strong>E</strong></p>',
+      why: 'A hypothesis is a testable guess about what will happen. The word "guessed" points to it.',
+      voice: 'Step 3. Form a hypothesis. ee says the scientist guessed that warm water might be better for plants than cool water. A hypothesis is a testable guess, so Step 3 matches ee.',
+      work: 'Step 3 (hypothesis): <strong>E</strong>' },
+    { kind: 'step', kicker: 'Step 4', title: 'Step 4: Test the hypothesis through an experiment', num: 4, accent: '#a35a00', whyBg: '#fff1dc',
+      body: '<p>' + act('A', 'For 6 weeks, the scientist used water at 75 degrees for Group A and water at 55 degrees for Group B, and recorded their growth.') + '</p>' +
+        '<p class="big">Step 4 matches <strong>A</strong></p>' +
+        '<p>Two groups, treated differently (warm water and cool water), with the results recorded: that is a controlled experiment.</p>',
+      why: 'Testing means doing the experiment yourself and recording what happens. Only A describes him running his own test.',
+      voice: 'Step 4. Test the hypothesis through an experiment. ayy says that for 6 weeks the scientist used water at 75 degrees for Group ayy and water at 55 degrees for Group bee, and recorded their growth. That is his own controlled experiment, so Step 4 matches ayy.',
+      work: 'Step 4 (experiment): <strong>A</strong>' },
+    { kind: 'step', kicker: 'Step 5', title: 'Step 5: Draw a conclusion', num: 5, accent: '#b42318', whyBg: '#fde8e6',
+      body: '<p>' + act('D', 'At the end of 6 weeks, the plants in Group A were, on average, 2" taller than plants in Group B. The scientist <em>interpreted</em> this to mean that warm water is better.') + '</p>' +
+        '<p class="big">Step 5 matches <strong>D</strong></p>',
+      why: 'A conclusion comes at the end and says what the results mean. "Interpreted" and "at the end of 6 weeks" point to it.',
+      voice: 'Step 5. Draw a conclusion. dee says that at the end of 6 weeks the plants in Group ayy were on average 2 inches taller, and the scientist interpreted this to mean warm water is better. That is a conclusion, so Step 5 matches dee.',
+      work: 'Step 5 (conclusion): <strong>D</strong>' },
+    { kind: 'answer', kicker: 'Step 6 (answer)', title: 'All five matches', num: 6, accent: '#0f7a3d', whyBg: '#e3f6ea',
+      body: '<table class="sci-tbl"><thead><tr><th class="sci-left">Step of the Scientific Method</th><th>The Scientist\'s Action</th></tr></thead><tbody>' +
+        '<tr><td class="sci-left">Step 1. Formulate a question about a phenomenon</td><td><strong>B</strong></td></tr>' +
+        '<tr><td class="sci-left">Step 2. Collect data</td><td><strong>C</strong></td></tr>' +
+        '<tr><td class="sci-left">Step 3. Form a hypothesis</td><td><strong>E</strong></td></tr>' +
+        '<tr><td class="sci-left">Step 4. Test the hypothesis through an experiment</td><td><strong>A</strong></td></tr>' +
+        '<tr><td class="sci-left">Step 5. Draw a conclusion</td><td><strong>D</strong></td></tr></tbody></table>' +
+        '<div class="iw-answerbox">Question 8 answer:<div class="iw-forms"><span class="iw-chip iw-chip-ans iw-chip-hi">Step 1: B, Step 2: C, Step 3: E, Step 4: A, Step 5: D</span></div></div>',
+      why: 'In order, the scientist wonders (B), researches (C), guesses (E), experiments (A), and interprets the results (D).',
+      voice: 'Step 6. The answers: Step 1 matches bee, Step 2 matches see, Step 3 matches ee, Step 4 matches ayy, and Step 5 matches dee.',
+      work: '<span class="iw-chip iw-chip-ans iw-chip-sm">B, C, E, A, D</span>' }
+  ];
+
+  var CONFIG = {
+    problem: problemHtml, slides: slides, choiceMode: 'match', requireChoice: true, autoplay: true, muted: false,
+    matchActs: ['A', 'B', 'C', 'D', 'E'],
+    matchRows: [
+      { label: 'Step 1. Formulate a question about a phenomenon', ans: 'B' },
+      { label: 'Step 2. Collect data', ans: 'C' },
+      { label: 'Step 3. Form a hypothesis', ans: 'E' },
+      { label: 'Step 4. Test the hypothesis through an experiment', ans: 'A' },
+      { label: 'Step 5. Draw a conclusion', ans: 'D' }
+    ],
+    buildNotes: '<p>The matching table and the list of actions are rebuilt as HTML (not an image). The try first gate uses five dropdowns, one per step, each choosing A to E; Check submits, nothing is revealed before Check, and after Check each row is marked right or wrong. Answer order checked against the steps: B (wondered: question), C (researched: collect data), E (guessed: hypothesis), A (6 week two group test: experiment), D (interpreted the results: conclusion). Framework tag: [SCI | SP.2.d | SP.2.d | 2 | DnD | NA] (science practice item on the order of investigation steps; no single content topic fits best). No calculator is used on this question.</p>'
+  };
+
+  var iw = InteractiveWalkthrough.mount(document.getElementById('iw-app'), CONFIG);
+  if (CONFIG.matchRows) { installMatchGate(iw, CONFIG.matchRows, CONFIG.matchActs); }
+  /* Typeset the problem pane, choices and build notes once MathJax is ready (needed before the walkthrough opens) */
+  (function ts(tries) {
+    if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+      MathJax.startup.promise.then(function () {
+        return MathJax.typesetPromise([document.getElementById('iw-problem-panel'), document.getElementById('iw-build-notes')]);
+      }).catch(function () {});
+    } else if (tries < 50) { setTimeout(function () { ts(tries + 1); }, 200); }
+  })(0);
+});
+</script>
+</body>
+</html>
